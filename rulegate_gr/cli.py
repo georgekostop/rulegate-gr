@@ -3,7 +3,7 @@ rulegate-gr gate <url>   -> same scan, exit 1 if any blocker fails (for CI)
 rulegate-gr gate --serve ./public [path]  -> serve a static site locally and gate it
 
 Options: --pages N, --settle ms, --observe ms, --timeout ms, --retries N, --max-seconds S, --mobile,
-         --include-subdomains, --no-robots, --json FILE, --html FILE, --config rulegate.yml,
+         --include-subdomains, --no-robots, --json FILE, --html FILE, --simple FILE, --config rulegate.yml,
          --anonymize [--label DOMAIN] [--redact WORD]: the report does not name the scanned site
 A ./rulegate.yml in the working directory is picked up automatically.
 """
@@ -20,6 +20,7 @@ from playwright.sync_api import Error as PWError
 from . import config as cfgmod
 from .anonymize import anonymize
 from .report_html import render
+from .report_simple import render_simple
 from .scanner import ScanTimeout, __version__, scan
 from .serve import LocalSite
 
@@ -177,6 +178,10 @@ def _run_url(args, url: str, cfg, o: dict) -> int:
         with open(args.html, "w", encoding="utf-8") as f:
             f.write(render(report))
         print(f"HTML report: {args.html}")
+    if getattr(args, "simple", None):
+        with open(args.simple, "w", encoding="utf-8") as f:
+            f.write(render_simple(report))
+        print(f"Απλή αναφορά: {args.simple}")
 
     if args.mode == "gate":
         if report.meta.get("challenge"):
@@ -214,6 +219,8 @@ def main(argv: list[str] | None = None) -> int:
         sp.add_argument("--config", metavar="FILE", help="optional rulegate.yml (default: ./rulegate.yml if present)")
         sp.add_argument("--json", metavar="FILE", help="write JSON report to FILE")
         sp.add_argument("--html", metavar="FILE", help="write self-contained HTML report to FILE")
+        sp.add_argument("--simple", metavar="FILE",
+                        help="write the simple report to FILE: the same findings in plain Greek, for a non-expert reader")
         sp.add_argument("--anonymize", action="store_true",
                         help="do not name the scanned site in the output: its domain becomes --label, its name «site»")
         sp.add_argument("--label", default=None, metavar="DOMAIN",

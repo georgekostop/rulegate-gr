@@ -59,6 +59,15 @@ class Report:
     def blockers(self) -> list[RuleResult]:
         return [r for r in self.results if r.is_blocking]
 
+    @classmethod
+    def from_dict(cls, d: dict) -> "Report":
+        """A saved JSON report back into a Report (to render it again, e.g. as the simple report)."""
+        results = [RuleResult(r["rule_id"], r.get("title", ""), list(r.get("legal_basis") or []), r.get("severity", ""),
+                              r["status"], [Finding(f.get("message", ""), dict(f.get("detail") or {}))
+                                            for f in r.get("findings") or []])
+                   for r in d.get("results") or []]
+        return cls(d.get("url", ""), d.get("final_url", ""), d.get("scanned_at", ""), results, dict(d.get("meta") or {}))
+
     def to_dict(self) -> dict:
         d = asdict(self)
         d["blocked"] = bool(self.blockers)

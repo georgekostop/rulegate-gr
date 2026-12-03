@@ -121,6 +121,8 @@ class Engine:
             d["ui"] = {"label": label, "seconds": round(_now() - t0, 1), "name": name,
                        "local": bool(serve_dir)}
             (out / f"{name}.html").write_text(render(rep), encoding="utf-8")
+            from ..report_simple import render_simple   # plain Greek: served as /report/<name>.apli.html
+            (out / f"{name}.apli.html").write_text(render_simple(rep), encoding="utf-8")
             (out / f"{name}.json").write_text(json.dumps(d, ensure_ascii=False, indent=2), encoding="utf-8")
             from ..laws import annotate
             with self.lock:
@@ -331,6 +333,12 @@ class App:
                 if u.path.startswith("/report/"):
                     name = _safe_name(u.path[len("/report/"):].removesuffix(".html"))
                     p = name and _reports_dir() / f"{name}.html"
+                    src = name and name.endswith(".apli") and _reports_dir() / f"{name[:-5]}.json"
+                    if p and not p.exists() and src and src.exists():   # a report from before the simple one existed
+                        from ..models import Report
+                        from ..report_simple import render_simple
+                        rep = Report.from_dict(json.loads(src.read_text(encoding="utf-8")))
+                        return self._send(200, render_simple(rep).encode("utf-8"), "text/html; charset=utf-8")
                     if not p or not p.exists():
                         return self._send(404, b"not found", "text/plain")
                     return self._send(200, p.read_bytes(), "text/html; charset=utf-8")

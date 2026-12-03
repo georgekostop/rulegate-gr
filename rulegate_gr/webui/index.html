@@ -605,6 +605,7 @@ function renderResult(d) {
       <div class="hero ${h.cls}"><div class="badge-ic"><svg><use href="${h.ic}"/></svg></div>
         <div class="txt"><div class="k">${esc(h.k)}</div><h1>${esc(h.h)}</h1><div class="url">${esc(ui.label && ui.local ? ui.label : d.final_url)} · ${esc(fmtTime(d.scanned_at))}</div><div class="small muted" style="margin-top:4px">${esc(h.sub)}</div></div>
         <div class="acts">${name ? `<a class="btn" href="/report/${encodeURIComponent(name)}.html?t=${TOKEN}" target="_blank"><svg><use href="#i-doc"/></svg>Αναφορά HTML</a>
+          <a class="btn" href="/report/${encodeURIComponent(name)}.apli.html?t=${TOKEN}" target="_blank" title="Τα ίδια ευρήματα σε απλά ελληνικά, για όποιον δεν είναι νομικός ή προγραμματιστής"><svg><use href="#i-doc"/></svg>Απλή αναφορά</a>
           <a class="btn" href="/download/${encodeURIComponent(name)}.json?t=${TOKEN}"><svg><use href="#i-dl"/></svg>JSON</a>` : ""}</div></div>
       <div class="stats"><div class="stat fail"><b>${cnt("fail")}</b><span>Ενδείξεις παραβίασης</span></div><div class="stat warn"><b>${cnt("warn")}</b><span>Προειδοποιήσεις</span></div>
         <div class="stat pass"><b>${cnt("pass")}</b><span>Περνούν</span></div><div class="stat skipped"><b>${cnt("skipped") + cnt("info")}</b><span>Δεν ελέγχθηκαν</span></div></div>
