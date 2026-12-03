@@ -243,12 +243,13 @@ def _launch(p):
         return p.chromium.launch(headless=True, args=args)
 
 
-def _settle(page, settle_ms: int) -> None:
+def _settle(page, settle_ms: int, idle_ms: int = 10000) -> None:
     try:
-        page.wait_for_load_state("networkidle", timeout=10000)
+        page.wait_for_load_state("networkidle", timeout=idle_ms)
     except PWError:
         pass  # long-polling sites never go idle; settle time still applies
-    page.wait_for_timeout(settle_ms)
+    if settle_ms > 0:
+        page.wait_for_timeout(settle_ms)
 
 
 def _observe(page, since: float, observe_ms: int) -> None:
@@ -427,8 +428,13 @@ def _collect(browser, url, requests, viewport, settle_ms, timeout_ms, stub_exter
             page = context.new_page()
             nav = time.monotonic()
             main_resp = _goto(page, url, timeout_ms, retries)
-            _settle(page, settle_ms)
-            _observe(page, nav, observe_ms)
+            if observe_ms > 0:
+                # the floor below waits anyway: scroll, banner, axe, chat and images run inside it instead of
+                # after it, and the pre-consent snapshot is taken again when it ends (55 s -> ~35 s on a heavy
+                # e-shop, the same evidence). Nothing here is a choice, so it is all still "before consent".
+                _settle(page, 0, idle_ms=5000)
+            else:
+                _settle(page, settle_ms)
             ctx = ScanContext(url=url, final_url=page.url, viewport=viewport,
                               preconsent_cookies=context.cookies(),
                               preconsent_requests=list(requests))
@@ -488,6 +494,19 @@ def _collect(browser, url, requests, viewport, settle_ms, timeout_ms, stub_exter
             ctx.a11y.append(a11y.run(page))
             ctx.chat = ai.detect_chat(page, ctx.preconsent_requests)
             ctx.images = ai.collect_images(page)
+            if observe_ms > 0:
+                _observe(page, nav, observe_ms)
+                ctx.preconsent_cookies = context.cookies()
+                ctx.preconsent_requests = list(requests)
+                for r in ctx.preconsent_requests[before_scroll:]:
+                    r["after_scroll"] = True
+                ctx.observation["requests_after_scroll"] = len(requests) - before_scroll
+                for name, host in evidence.cookie_writers(page).items():
+                    ctx.cookie_writers.setdefault(name, host)
+                if banner["found"]:  # fresh element ids for the click: the page had 15 s to re-render
+                    again = consent.detect(page)
+                    if again["found"]:
+                        banner = again
 
             # ---- crawl: more pages, a11y only, isolated contexts
             if max_pages > 1:
@@ -514,7 +533,10 @@ def _collect(browser, url, requests, viewport, settle_ms, timeout_ms, stub_exter
                 else:
                     ctx.reject_clicked = True
                     ctx.reject_layer = layer
-                    _settle(page, settle_ms)
+                    if observe_ms > 0:  # the CMP stores the refusal; the floor after the reload does the watching
+                        _settle(page, 1000, idle_ms=3000)
+                    else:
+                        _settle(page, settle_ms)
                     try:
                         nav = time.monotonic()
                         page.reload(wait_until="load", timeout=timeout_ms)
