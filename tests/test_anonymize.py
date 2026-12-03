@@ -107,3 +107,12 @@ def test_no_label_means_the_type_the_scan_saw(tmp_path, monkeypatch):
     eng._run("https://www.shop-example.gr/", None, None,
              dict(pages=1, settle=0, mobile=False, subs=False, scope=None, anon=True, anon_type=""))
     assert webui.history()[0]["url"] == "www.τράπεζα.example"
+
+
+def test_cli_accepts_a_url_without_scheme(monkeypatch):
+    from rulegate_gr import cli
+    seen = {}
+    monkeypatch.setattr(cli, "_run_url", lambda args, url, cfg, o: seen.setdefault("url", url) and 0)
+    cli.main(["scan", "www.example.gr"])
+    assert seen["url"] == "https://www.example.gr/"
+    assert cli.main(["scan", "not a url"]) == 2

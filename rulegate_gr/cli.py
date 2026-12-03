@@ -93,6 +93,12 @@ def _run(args) -> int:
     if not url:
         print("ERROR: δώσε URL ή --serve <φάκελος>", file=sys.stderr)
         return 2
+    from .webui._targets import normalize_url   # www.site.gr -> https://www.site.gr/, as in the app
+    try:
+        url = normalize_url(url)
+    except ValueError as e:
+        print(f"ERROR: {e}", file=sys.stderr)
+        return 2
     return _run_url(args, url, cfg, opts)
 
 
