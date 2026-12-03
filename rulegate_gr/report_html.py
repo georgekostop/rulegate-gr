@@ -53,7 +53,7 @@ blockquote.verb p{margin:0 0 6px}mark.m{background:#fbd5d2}mark.j{background:#fd
 ul.findings{margin:0;padding-left:18px}ul.findings li{margin:6px 0}
 .detail{font-size:.8rem;color:#555;margin-left:2px}.detail span{margin-right:10px}
 .meta dt{font-weight:600;margin-top:8px}.meta dd{margin:2px 0 0 0;font-size:.9rem;word-break:break-all}
-footer{color:#777;font-size:.8rem;margin-top:30px}
+footer{color:#555;font-size:.8rem;margin-top:30px}
 @media (prefers-color-scheme: dark){body{background:#0f1115;color:#e6e6e6}table,section.rule{background:#171a21;border-color:#2a2f3a}
 th{background:#1f2430}th,td{border-color:#2a2f3a}.sub,.legal,.detail,footer{color:#aaa}.meta dd{color:#ddd}}
 """
@@ -136,9 +136,11 @@ def _law_blocks(r, meta) -> str:
             note = f' · {e(law["note"])}' if law.get("note") else ""
             src = (f'<div class="src">{"Αυτολεξεί από" if law["text"] else "Πηγή"}: {e(law["source"])}'
                    f'{" · ανάκτηση " + e(law["retrieved"]) if law.get("retrieved") else ""}{note}</div>')
-            out.append(f'<details class="law {e(kind)}"><summary><i></i>{e(law["cite"])}'
-                       f'<a href="{e(law["url"])}" target="_blank" rel="noopener">πηγή ↗</a></summary>'
-                       f'<div class="lawbody">{body}{src}</div></details>')
+            # the source link sits in the body, not in <summary>: a link inside a control is unreachable for a
+            # screen reader (WCAG 4.1.2, axe nested-interactive)
+            out.append(f'<details class="law {e(kind)}"><summary><i></i>{e(law["cite"])}</summary>'
+                       f'<div class="lawbody">{body}{src}<div class="src"><a href="{e(law["url"])}" target="_blank" '
+                       f'rel="noopener">Η διάταξη στην πηγή ↗</a></div></div></details>')
     return "".join(out)
 
 

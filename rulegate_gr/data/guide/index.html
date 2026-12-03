@@ -106,7 +106,8 @@ figure.ann.stack .legend{grid-template-columns:repeat(2,minmax(0,1fr))}
 figure.ann.narrow{grid-template-columns:minmax(0,420px) minmax(0,1fr)}
 .shot{position:relative;border-radius:14px;overflow:hidden;border:1px solid var(--border-strong);box-shadow:var(--shadow);background:var(--surface);cursor:zoom-in;line-height:0}
 .shot img{width:100%;height:auto;display:block}
-.shot svg.ov{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.shotbox{position:relative}
+.shot svg.ov,.shotbox svg.ov{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 .ov .box{fill:var(--ann-soft);stroke:var(--ann);stroke-width:2.5;opacity:.95;transition:opacity .15s,stroke-width .15s}
 .ov .arrow{stroke:var(--ann);stroke-width:2.5;fill:none;transition:opacity .15s}
 .ov .badge circle{fill:var(--ann);stroke:#fff;stroke-width:2.5}
@@ -232,6 +233,7 @@ dl.gloss .hide{display:none}
 /* lightbox */
 .lb{position:fixed;inset:0;z-index:80;background:rgba(5,8,18,.86);display:none;place-items:center;padding:24px;cursor:zoom-out}
 .lb.show{display:grid}
+.lb .shotbox{width:fit-content;max-width:min(1600px,96vw)}
 .lb .shot{max-width:min(1600px,96vw);max-height:92vh;overflow:auto;cursor:zoom-out;box-shadow:none}
 .lb .shot img{max-height:none}
 
@@ -265,13 +267,13 @@ footer{max-width:980px;margin:0 auto;padding:24px 0 0;border-top:1px solid var(-
 @media print{ .top,nav.side,.tgl,.copy{display:none} .layout{display:block} section.doc{break-inside:avoid-page} }
 
 /* paper and ink, as in the app */
-:root{--bg:#f3efe6;--surface:#fffdf8;--surface-2:#f7f2e8;--text:#1f1c17;--muted:#5f584c;--faint:#8b8273;--border:#e3dccd;--border-strong:#cbc1ad;
+:root{--bg:#f3efe6;--surface:#fffdf8;--surface-2:#f7f2e8;--text:#1f1c17;--muted:#5f584c;--faint:#6b6356;--border:#e3dccd;--border-strong:#cbc1ad;
   --accent:#1f4e79;--accent-2:#2b6296;--accent-soft:#e4ebf2;--on-accent:#fff;--pass:#2e6b3a;--pass-bg:#e4eedf;--fail:#a8321e;--fail-bg:#f5e1d9;
   --warn:#8a6100;--warn-bg:#f5ead0;--skip:#6d665a;--skip-bg:#ebe5d8;--ann:#b4235a;--ann-soft:rgba(180,35,90,.10);--shadow:0 1px 0 rgba(60,45,20,.06)}
-@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--bg:#16140f;--surface:#1e1b15;--surface-2:#25211a;--text:#ece6da;--muted:#b3aa98;--faint:#857d6e;
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--bg:#16140f;--surface:#1e1b15;--surface-2:#25211a;--text:#ece6da;--muted:#b3aa98;--faint:#968d7d;
   --border:#342f26;--border-strong:#474034;--accent:#8db4d9;--accent-2:#a9c7e4;--accent-soft:#1f2a35;--on-accent:#16140f;--pass:#8cc293;--pass-bg:#1c2a1d;
   --fail:#e58b74;--fail-bg:#34201a;--warn:#e0b75a;--warn-bg:#2f2716;--skip:#b3aa98;--skip-bg:#29251e;--ann:#ff6fa3;--ann-soft:rgba(255,111,163,.14);--shadow:0 1px 0 rgba(0,0,0,.3)}}
-:root[data-theme="dark"]{--bg:#16140f;--surface:#1e1b15;--surface-2:#25211a;--text:#ece6da;--muted:#b3aa98;--faint:#857d6e;
+:root[data-theme="dark"]{--bg:#16140f;--surface:#1e1b15;--surface-2:#25211a;--text:#ece6da;--muted:#b3aa98;--faint:#968d7d;
   --border:#342f26;--border-strong:#474034;--accent:#8db4d9;--accent-2:#a9c7e4;--accent-soft:#1f2a35;--on-accent:#16140f;--pass:#8cc293;--pass-bg:#1c2a1d;
   --fail:#e58b74;--fail-bg:#34201a;--warn:#e0b75a;--warn-bg:#2f2716;--skip:#b3aa98;--skip-bg:#29251e;--ann:#ff6fa3;--ann-soft:rgba(255,111,163,.14);--shadow:0 1px 0 rgba(0,0,0,.3)}
 h1,h2,h3,.brand,.fact b,.level b,.stepper .pane h4{font-family:Georgia,Cambria,"Times New Roman",serif;letter-spacing:0}
@@ -709,7 +711,7 @@ function buildFigure(fig) {
   });
   const svg = `<svg class="ov" viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" aria-hidden="true"><defs><marker id="ah-${name}" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" fill="var(--ann)"/></marker></defs>${g}</svg>`;
   const alt = items.length ? "Στιγμιότυπο με " + items.length + " σημειωμένα σημεία: " + items.map(it => it[2]).join(", ") : "Στιγμιότυπο της εφαρμογής";
-  const shot = `<div class="shot" tabindex="0" role="button" aria-label="Μεγέθυνση"><img src="img/${name}.png" alt="${esc(alt)}" loading="lazy" style="aspect-ratio:${W}/${H}">${svg}</div>`;
+  const shot = `<div class="shotbox"><div class="shot" tabindex="0" role="button" aria-label="Μεγέθυνση: ${esc(alt)}"><img src="img/${name}.png" alt="${esc(alt)}" loading="lazy" style="aspect-ratio:${W}/${H}"></div>${svg}</div>`;
   const legend = items.length ? `<ol class="legend">${items.map(([, , t, txt], i) => `<li data-i="${i}"><span class="num">${i + 1}</span><div><b>${esc(t)}</b><span>${esc(txt)}</span></div></li>`).join("")}</ol>` : "";
   const cap = fig.querySelector("figcaption"); const capHtml = cap ? cap.innerHTML : "";
   fig.innerHTML = shot + legend + `<figcaption>${capHtml}${items.length ? `<button class="tgl" type="button">Απόκρυψη σημειώσεων</button>` : ""}</figcaption>`;
@@ -720,7 +722,7 @@ function buildFigure(fig) {
   fig.querySelectorAll(".badge").forEach(bd => { bd.addEventListener("mouseenter", () => focus(bd.dataset.i)); bd.addEventListener("mouseleave", () => focus(null));
     bd.addEventListener("click", e => { e.stopPropagation(); focus(bd.dataset.i); const li = fig.querySelector(`.legend li[data-i="${bd.dataset.i}"]`); li && li.scrollIntoView({block: "nearest", behavior: "smooth"}); }); });
   const t = fig.querySelector(".tgl"); if (t) t.onclick = () => { const off = ov.classList.toggle("off"); t.textContent = off ? "Εμφάνιση σημειώσεων" : "Απόκρυψη σημειώσεων"; };
-  const sh = fig.querySelector(".shot"); const open = () => { const lb = $("#lb"); lb.innerHTML = ""; const c = sh.cloneNode(true); c.removeAttribute("tabindex"); lb.appendChild(c); lb.classList.add("show"); };
+  const sh = fig.querySelector(".shot"); const open = () => { const lb = $("#lb"); lb.innerHTML = ""; const c = sh.parentNode.cloneNode(true); c.querySelector(".shot").removeAttribute("tabindex"); lb.appendChild(c); lb.classList.add("show"); };
   sh.onclick = open; sh.onkeydown = e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); open(); } };
 }
 $$("figure.ann").forEach(buildFigure);
@@ -746,7 +748,7 @@ const STEPS = [
 let step = 0;
 function renderStepper() {
   const s = STEPS[step];
-  $("#stepper").innerHTML = `<ol role="tablist">${STEPS.map((x, i) => `<li><button type="button" role="tab" aria-selected="${i === step}" data-i="${i}"><i>${i + 1}</i>${esc(x[0])}</button></li>`).join("")}</ol>
+  $("#stepper").innerHTML = `<ol role="tablist">${STEPS.map((x, i) => `<li role="presentation"><button type="button" role="tab" aria-selected="${i === step}" data-i="${i}"><i>${i + 1}</i>${esc(x[0])}</button></li>`).join("")}</ol>
     <div class="pane" role="tabpanel"><h4>${step + 1}. ${esc(s[0])}</h4><p class="muted">${esc(s[1])}</p>
     ${s[2].length ? `<div class="rules-hit">${s[2].map(r => `<span>${r}</span>`).join("")}</div>` : ""}
     <div class="nav"><button class="btn" type="button" id="stPrev" ${step === 0 ? "disabled" : ""}>← Προηγούμενο</button><button class="btn primary" type="button" id="stNext" ${step === STEPS.length - 1 ? "disabled" : ""}>Επόμενο →</button></div></div>`;
