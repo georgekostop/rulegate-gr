@@ -81,7 +81,8 @@ class Engine:
             self.running, self.started, self.target, self.error = True, _now(), label, None
         opts = dict(pages=_int(req.get("pages"), 1, 1, 50), settle=_int(req.get("settle"), 3000, 0, 20000),
                     mobile=bool(req.get("mobile")), subs=bool(req.get("subs")),
-                    scope=req.get("scope") if req.get("scope") in ("public", "eaa", "none") else None)
+                    scope=req.get("scope") if req.get("scope") in ("public", "eaa", "none") else None,
+                    anon=bool(req.get("anon")) and req.get("kind") == "url", anon_type=str(req.get("anon_type") or ""))
         if req.get("kind") == "demo":   # the test site is an e-shop: declared here, no rulegate.yml
             opts["scope"] = _targets.DEMO_SCENARIOS.get(req.get("demo"), _targets.DEMO_SCENARIOS["before"])[1]
         threading.Thread(target=self._run, args=(target, serve_dir, cfg_path, opts), daemon=True).start()
@@ -106,11 +107,17 @@ class Engine:
                     rep = scan(base + "/", **kw)
             else:
                 rep = scan(target, **kw)
+            label = self.target
+            if opts.get("anon"):   # the report, its file name and the history never name the site
+                from ..anonymize import Anonymizer, anonymize, label_for
+                a = Anonymizer(rep.final_url or rep.url, label_for(opts.get("anon_type")))
+                label = a.text(label or "")
+                anonymize(rep, a.label)
             stamp = datetime.now().strftime("%Y%m%d-%H%M%S")
             name = f"{slug(rep.final_url) if not serve_dir else 'local_' + slug('http://' + Path(serve_dir).name)}_{stamp}"
             out = reports_dir()
             d = rep.to_dict()
-            d["ui"] = {"label": self.target, "seconds": round(_now() - t0, 1), "name": name,
+            d["ui"] = {"label": label, "seconds": round(_now() - t0, 1), "name": name,
                        "local": bool(serve_dir)}
             (out / f"{name}.html").write_text(render(rep), encoding="utf-8")
             (out / f"{name}.json").write_text(json.dumps(d, ensure_ascii=False, indent=2), encoding="utf-8")

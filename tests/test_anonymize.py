@@ -55,3 +55,28 @@ def test_redact_domain_is_another_own_domain():
     r.meta["hosts"]["a.shopcdn.gr"] = 4
     anonymize(r, redact=["shopcdn.gr"])
     assert "a.site-2.example" in r.meta["hosts"] and "shopcdn" not in json.dumps(r.to_dict())
+
+
+def test_label_for_site_type():
+    from rulegate_gr.anonymize import label_for
+    assert label_for("e-shop") == "e-shop.example"
+    assert label_for("  Ειδησεογραφικό site ") == "ειδησεογραφικό-site.example"
+    assert label_for("") == label_for(None) == "site.example"
+
+
+def test_app_anonymous_report_names_only_the_type(tmp_path, monkeypatch):
+    """The app's «Ανώνυμη αναφορά»: report, file name and history keep only the site type."""
+    import rulegate_gr.scanner as scanner
+    from rulegate_gr import webui
+    monkeypatch.setenv("RULEGATE_REPORTS_DIR", str(tmp_path))
+    monkeypatch.setattr(scanner, "scan", lambda url, **kw: _report())
+    eng = webui.Engine()
+    eng.target = "www.shop-example.gr"
+    eng._run("https://www.shop-example.gr/", None, None,
+             dict(pages=1, settle=0, mobile=False, subs=False, scope=None, anon=True, anon_type="e-shop"))
+    assert eng.error is None
+    files = list(tmp_path.iterdir())
+    assert files and all("shop" not in p.name.replace("e-shop", "") for p in files)
+    blob = "".join(p.read_text(encoding="utf-8") for p in files)
+    assert "shop-example" not in blob.lower() and "www.e-shop.example" in blob
+    assert webui.history()[0]["url"] == "www.e-shop.example"

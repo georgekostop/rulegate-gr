@@ -71,6 +71,12 @@ class Anonymizer:
         return v
 
 
+def label_for(kind: str | None) -> str:
+    """«e-shop», «Ειδησεογραφικό site» -> e-shop.example, ειδησεογραφικό-site.example; empty -> site.example."""
+    word = re.sub(r"[^\w-]+", "-", (kind or "").strip().lower()).strip("-_")[:30]
+    return f"{word}.example" if word else DEFAULT_LABEL
+
+
 def anonymize(report, label: str = DEFAULT_LABEL, redact: list[str] | tuple = ()):
     """Rewrite the report in place so that it does not name the scanned site; returns it."""
     a = Anonymizer(report.final_url or report.url, label, redact)

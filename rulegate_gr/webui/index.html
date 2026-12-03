@@ -438,6 +438,12 @@ footer.disc .sig{display:block;margin-top:6px;font-style:normal;color:var(--fain
             </select>
             <div class="hint">Ο νόμος για την προσβασιμότητα ισχύει μόνο για ορισμένα sites. Αν δηλώσεις ποιος το έχει, το A11Y κρίνεται με τον σωστό νόμο.</div>
           </div>
+          <div class="toggle" style="margin-top:8px"><span>Ανώνυμη αναφορά<small>Η αναφορά δεν γράφει το όνομα ούτε τη διεύθυνση του site, μόνο τον τύπο του. Για site που δεν είναι δικό σου.</small></span><label class="switch"><input type="checkbox" id="anon"><i></i><span class="sr">Ανώνυμη αναφορά</span></label></div>
+          <div id="anonWrap">
+            <label class="lbl" for="anonType">Τύπος site</label>
+            <div class="field"><input id="anonType" type="text" maxlength="30" spellcheck="false" placeholder="π.χ. e-shop, ειδησεογραφικό, τράπεζα"></div>
+            <div class="hint">Το site γράφεται ως <b>e-shop.example</b> (ή ό,τι γράψεις εδώ) σε όλη την αναφορά. Οι τρίτοι (Google, Meta…) κρατούν τα ονόματά τους, γιατί αυτοί είναι το εύρημα. Το ιστορικό κρατά μόνο την ανώνυμη μορφή.</div>
+          </div>
         </details>
 
         <div class="err-inline" id="formErr" role="alert"></div>
@@ -515,8 +521,8 @@ function setKind(k) {
   store("kind", k);
 }
 document.querySelectorAll(".seg button").forEach(b => b.onclick = () => setKind(b.dataset.kind));
-for (const id of ["url","dir","pages","settle","scope"]) { const v = store("f." + id); if (v != null) $("#" + id).value = v; $("#" + id).addEventListener("change", e => store("f." + id, e.target.value)); }
-for (const id of ["mobile","subs"]) { const v = store("f." + id); if (v != null) $("#" + id).checked = v; $("#" + id).addEventListener("change", e => store("f." + id, e.target.checked)); }
+for (const id of ["url","dir","pages","settle","scope","anonType"]) { const v = store("f." + id); if (v != null) $("#" + id).value = v; $("#" + id).addEventListener("change", e => store("f." + id, e.target.value)); }
+for (const id of ["mobile","subs","anon"]) { const v = store("f." + id); if (v != null) $("#" + id).checked = v; $("#" + id).addEventListener("change", e => store("f." + id, e.target.checked)); }
 setKind(store("kind") || "url");
 $("#url").addEventListener("keydown", e => { if (e.key === "Enter") run(); });
 async function pick(what, input) {
@@ -532,7 +538,8 @@ async function run() {
   $("#formErr").textContent = "";
   const body = {kind, url: $("#url").value, dir: $("#dir").value,
     demo: (document.querySelector('input[name="demo"]:checked') || {}).value, pages: $("#pages").value, settle: $("#settle").value,
-    mobile: $("#mobile").checked, subs: $("#subs").checked, scope: kind === "demo" ? "" : $("#scope").value};
+    mobile: $("#mobile").checked, subs: $("#subs").checked, scope: kind === "demo" ? "" : $("#scope").value,
+    anon: kind === "url" && $("#anon").checked, anon_type: $("#anonType").value};
   const r = await api("/api/scan", body);
   if (!r.ok) { $("#formErr").textContent = r.error || "Δεν ξεκίνησε ο έλεγχος."; return; }
   view = "running"; await refresh();
