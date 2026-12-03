@@ -116,3 +116,21 @@ def test_cli_accepts_a_url_without_scheme(monkeypatch):
     cli.main(["scan", "www.example.gr"])
     assert seen["url"] == "https://www.example.gr/"
     assert cli.main(["scan", "not a url"]) == 2
+
+
+def test_third_party_account_ids_do_not_point_at_the_site():
+    """A GTM container, a Sentry project or a chat key names the site as surely as its domain."""
+    from rulegate_gr.anonymize import Anonymizer
+    a = Anonymizer("https://www.shop.gr/", "e-shop.example")
+    out = a.text("https://www.googletagmanager.com/gtm.js?id=GTM-P788RDN&x=1 "
+                 "https://o4511015002832896.ingest.de.sentry.io/api/4511037172154449/envelope/?sentry_key=92ce "
+                 "https://static.zdassets.com/ekr/snippet.js?key=bdf6bf1a-3a21-4ce2-8afa-1f8a6fff4769 container G-ABC1234XYZ")
+    for leak in ("P788RDN", "4511015002832896", "4511037172154449", "92ce", "bdf6bf1a", "ABC1234XYZ"):
+        assert leak not in out
+    assert "www.googletagmanager.com/gtm.js" in out and "G-…" in out and "ingest.de.sentry.io" in out
+
+
+def test_the_type_word_is_not_replaced_inside_the_pseudonym():
+    from rulegate_gr.anonymize import Anonymizer
+    a = Anonymizer("https://www.shop.gr/", "e-shop.example")
+    assert a.text("www.shop.gr «Shop» GDPR 2016/679") == "www.e-shop.example «e-shop» GDPR 2016/679"

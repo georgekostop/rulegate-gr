@@ -8,7 +8,9 @@ pseudonym in everything the report writes (URL, hosts, cookie domains, HTML snip
     .shop.gr (cookie) -> .site.example
     «Shop», _shop_sid -> «site», _site_sid
 
-Third parties (Google, Meta…) keep their names: they are what the report is about. A brand the domain does not spell
+Third parties (Google, Meta…) keep their names: they are what the report is about. Their account identifiers do not:
+a tag ID (GTM-…, G-…, UA-…, AW-…), a query string (?id=…&key=…) and any long hex / numeric / UUID token (a Sentry
+project, a chat key) point at one site as surely as its domain, so they become «…». A brand the domain does not spell
 (a Greek name) is added with --redact WORD; a domain of its own (a CDN, scdn.gr) with --redact DOMAIN, which
 becomes site-2.example, site-3.example… `.example` is reserved (RFC 2606) and never resolves.
 """
@@ -21,6 +23,9 @@ from urllib.parse import urlparse
 
 DEFAULT_LABEL = "site.example"
 _SECOND_LEVEL = {"com", "gov", "org", "edu", "net", "co", "ac"}
+_QUERY = re.compile(r"(https?://[^\s?#\"'<>]+)\?[^\s#\"'<>]*", re.I)
+_TAG_ID = re.compile(r"\b(GTM|GT|G|UA|AW|DC|YT|MC)-[A-Z0-9]{4,}(?:-\d+)?\b")
+_TOKEN = re.compile(r"(?<![\w-])(?:[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}|[a-z]{0,3}[0-9a-f]*\d[0-9a-f]{15,}|o?\d{12,})(?![\w-])", re.I)
 _HOST = re.compile(r"(?<![\w-])((?:[a-z0-9-]+\.)+[a-z]{2,})(?![\w-])", re.I)
 
 
@@ -54,8 +59,15 @@ class Anonymizer:
         return host[: len(host) - len(dom)] + self.domains[dom]  # keeps "www." / "cdn." 
 
     def text(self, s: str) -> str:
+        s = _QUERY.sub(lambda m: m.group(1) + "?…", s)
+        s = _TAG_ID.sub(lambda m: m.group(1) + "-…", s)
+        s = _TOKEN.sub("…", s)
         s = _HOST.sub(self._host, s)
-        return self._words.sub(self._word, s) if self._words else s
+        if not self._words:
+            return s
+        keep = list(self.domains.values())
+        parts = re.split("(" + "|".join(re.escape(k) for k in keep) + ")", s)
+        return "".join(x if x in keep else self._words.sub(self._word, x) for x in parts)
 
     def value(self, v):
         if isinstance(v, str):
