@@ -1,0 +1,9 @@
+<!doctype html><html lang="el"><head><meta charset="utf-8"><title>P1 PASS: cookies only after accept</title></head>
+<body><h1>P1 PASS: cookies only after accept</h1>
+<div id="cookie-banner"><p>Χρησιμοποιούμε cookies.</p><button id="accept">Αποδοχή όλων</button><button id="reject">Απόρριψη όλων</button></div>
+<script>
+document.getElementById("accept").onclick = () => {
+  document.cookie = "CookieConsent=all; path=/";
+  document.cookie = "_ga=GA1.1.123.456; path=/";
+};
+</script><footer><a href="privacy.html">Πολιτική απορρήτου και cookies</a></footer></body></html>

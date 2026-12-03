@@ -1,0 +1,26 @@
+# Παράδειγμα ρυθμίσεων ανά site. Αντέγραψέ το ως rulegate.yml στη ρίζα του repo του site σου.
+# Ό,τι δεν ορίζεται εδώ παίρνει την τιμή του καταλόγου (rules.yaml) / του CLI.
+
+# Αλλαγή επιπέδου ανά κανόνα: blocker | warning | info
+severity:
+  A11Y: warning      # π.χ. μέχρι να ολοκληρωθεί το a11y sprint, μην μπλοκάρει το merge
+  T2: info
+
+# Κανόνες που δεν τρέχουν καθόλου (εμφανίζονται ως "skipped")
+disable: []
+
+# Cookies που είναι αυστηρά απαραίτητα ΣΤΟ ΔΙΚΟ ΣΟΥ site (fnmatch patterns).
+# Δεν μετρούν στους P1/P4. Να τεκμηριώνεται γιατί καθένα είναι απαραίτητο (ePrivacy 5(3)).
+essential_cookies:
+  - shop_session
+  - cart_*
+
+# Cookies που ΞΕΡΕΙΣ ότι είναι tracking (π.χ. in-house analytics): μετρούν πάντα ως tracking.
+tracking_cookies:
+  - acme_track_*
+
+# Προεπιλογές CLI
+pages: 5
+settle_ms: 3000
+mobile: false              # true = προσομοίωση κινητού (390×844)
+include_subdomains: false  # true = το shop.site.gr ανήκει στο www.site.gr για το crawl

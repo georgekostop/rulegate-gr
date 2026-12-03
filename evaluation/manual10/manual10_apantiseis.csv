@@ -1,0 +1,99 @@
+﻿site,κανόνας,τι ελέγχεις,απάντηση
+site-7901c4,P1,cookie _ga_Q2D0C75TK4 στο site-7901c4,ναι
+site-7901c4,P1,cookie _gcl_au στο site-7901c4,ναι
+site-7901c4,P1,cookie _ga στο site-7901c4,ναι
+site-7901c4,P1,είδα κάτι που δεν αναφέρει,
+site-7901c4,P2,request προς pagead2.googlesyndication.com (Google AdSense),ναι
+site-7901c4,P2,request προς stats.g.doubleclick.net (Google DoubleClick),όχι
+site-7901c4,P2,request προς region1.analytics.google.com (Google Analytics),ναι
+site-7901c4,P2,είδα κάτι που δεν αναφέρει,
+site-7901c4,P4,cookie _ga στο site-7901c4,ναι
+site-7901c4,P4,request προς pagead2.googlesyndication.com (Google AdSense),ναι
+site-7901c4,P4,request προς ep1.adtrafficquality.google (adtrafficquality.google),ναι
+site-7901c4,P4,είδα κάτι που δεν αναφέρει,"__eoi, νέο μετά την άρνηση"
+site-7901c4,verdict,συμφωνεί;,εν μέρει
+site-7901c4,verdict,τι διέφερε,λόγω του doubleclick
+site-c41d4a,P1,cookie _ga_4HFQND6M1D στο site-c41d4a,ναι
+site-c41d4a,P1,cookie _fbp στο site-c41d4a,ναι
+site-c41d4a,P1,cookie _gcl_au στο site-c41d4a,ναι
+site-c41d4a,P1,είδα κάτι που δεν αναφέρει,
+site-c41d4a,P2,request προς ad.doubleclick.net (Google DoubleClick),ναι
+site-c41d4a,P2,request προς connect.facebook.net (Meta Pixel),ναι
+site-c41d4a,P2,request προς analytics.tiktok.com (TikTok Pixel),ναι
+site-c41d4a,P2,είδα κάτι που δεν αναφέρει,
+site-c41d4a,P4,cookie _ga στο site-c41d4a,ναι
+site-c41d4a,P4,cookie _fbp στο site-c41d4a,ναι
+site-c41d4a,P4,cookie _ttp στο .tiktok.com,ναι
+site-c41d4a,P4,είδα κάτι που δεν αναφέρει,στο «Cookies πριν από κάθε επιλογή»: ph_phc_… (PostHog analytics)? στο «Μετά την Απόρριψη»: TikTok pixel/act/inter φεύγουν ξανά μετά την άρνηση
+site-c41d4a,verdict,συμφωνεί;,"ναι, σε όλα"
+site-c41d4a,verdict,τι διέφερε,"_ttp (tiktok.com): το site προσπάθησε να το γράψει και μετά την άρνηση· το ανώνυμο του Chrome το μπλόκαρε (third-party, user preferences)."
+site-7f28c3,P1,cookie _ga_PTB6MMW5LQ στο site-7f28c3,ναι
+site-7f28c3,P1,cookie _fbp στο site-7f28c3,ναι
+site-7f28c3,P1,cookie _gcl_au στο site-7f28c3,ναι
+site-7f28c3,P1,είδα κάτι που δεν αναφέρει,
+site-7f28c3,P2,request προς ad.doubleclick.net (Google DoubleClick),ναι
+site-7f28c3,P2,request προς connect.facebook.net (Meta Pixel),ναι
+site-7f28c3,P2,request προς static.adman.gr (adman.gr),ναι
+site-7f28c3,P2,είδα κάτι που δεν αναφέρει,
+site-7f28c3,verdict,συμφωνεί;,"ναι, σε όλα"
+site-7f28c3,verdict,τι διέφερε,
+site-ae04d8,P1,cookie _fbp στο site-ae04d8,ναι
+site-ae04d8,P1,cookie __utma στο site-ae04d8,ναι
+site-ae04d8,P1,cookie __utmc στο site-ae04d8,ναι
+site-ae04d8,P1,είδα κάτι που δεν αναφέρει,
+site-ae04d8,P2,request προς ssl.google-analytics.com (Google Analytics),ναι
+site-ae04d8,P2,request προς connect.facebook.net (Meta Pixel),ναι
+site-ae04d8,P2,request προς www.facebook.com (Meta Pixel),ναι
+site-ae04d8,P2,είδα κάτι που δεν αναφέρει,
+site-ae04d8,verdict,συμφωνεί;,"ναι, σε όλα"
+site-ae04d8,verdict,τι διέφερε,"τίποτα· banner μόνο ενημέρωσης («Το κατάλαβα», «συνεχίζοντας αποδέχεστε»), χωρίς απόρριψη"
+site-d5a1f7,P1,είδα κάτι που δεν αναφέρει,
+site-d5a1f7,P2,request προς log.pinterest.com,ναι
+site-d5a1f7,P2,είδα κάτι που δεν αναφέρει,
+site-d5a1f7,P4,request προς log.pinterest.com,ναι
+site-d5a1f7,P4,είδα κάτι που δεν αναφέρει,
+site-d5a1f7,verdict,συμφωνεί;,"ναι, σε όλα"
+site-d5a1f7,verdict,τι διέφερε,"log.pinterest (type=pidget) φεύγει και μετά την απόρριψη· banner σωστό, με απόρριψη στο 1ο επίπεδο"
+site-cef56c,P1,είδα κάτι που δεν αναφέρει,
+site-cef56c,P2,request προς region1.google-analytics.com (Google Analytics),ναι
+site-cef56c,P2,request προς pagead2.googlesyndication.com (Google AdSense),ναι
+site-cef56c,P2,είδα κάτι που δεν αναφέρει,
+site-cef56c,P4,request προς region1.google-analytics.com (Google Analytics),ναι
+site-cef56c,P4,request προς pagead2.googlesyndication.com (Google AdSense),ναι
+site-cef56c,P4,είδα κάτι που δεν αναφέρει,
+site-cef56c,verdict,συμφωνεί;,"ναι, σε όλα"
+site-cef56c,verdict,τι διέφερε,
+site-5aec0f,P1,είδα κάτι που δεν αναφέρει,
+site-5aec0f,P2,είδα κάτι που δεν αναφέρει,
+site-5aec0f,verdict,συμφωνεί;,"ναι, σε όλα"
+site-5aec0f,verdict,τι διέφερε,χωρίς κουμπί απόρριψης· κουτάκια κλειστά εξ ορισμού στο Customise
+site-27678c,P1,είδα κάτι που δεν αναφέρει,
+site-27678c,P2,είδα κάτι που δεν αναφέρει,
+site-27678c,P4,είδα κάτι που δεν αναφέρει,
+site-27678c,verdict,συμφωνεί;,"ναι, σε όλα"
+site-27678c,verdict,τι διέφερε,
+site-ed05bf,P1,είδα κάτι που δεν αναφέρει,"VISITOR_INFO1_LIVE, YSC κ.ά. του YouTube"
+site-ed05bf,P2,είδα κάτι που δεν αναφέρει,YouTube embed + googleads.g.doubleclick.net
+site-ed05bf,verdict,συμφωνεί;,όχι
+site-ed05bf,verdict,τι διέφερε,βίντεο YouTube στο carousel (~14 δευτ.) γράφει cookies παρακολούθησης πριν τη συγκατάθεση· το εργαλείο κοιτούσε λιγότερο και δεν αναγνώρισε το «ΑΠΑΡΑΙΤΗΤΑ» ως απόρριψη
+site-e0cd30,P1,είδα κάτι που δεν αναφέρει,όχι
+site-e0cd30,P2,είδα κάτι που δεν αναφέρει,όχι
+site-e0cd30,verdict,συμφωνεί;,"ναι, σε όλα"
+site-e0cd30,verdict,τι διέφερε,"τίποτα· 1 cookie συνεδρίας (Joomla), χωρίς banner, χωρίς trackers· μόνο μια εικόνα-λογότυπο από άλλο domain του φορέα"
+site-345202,P1,cookie __cf_ob στο site-345202,όχι
+site-345202,P1,cookie __zlcmid στο site-345202,ναι
+site-345202,P1,είδα κάτι που δεν αναφέρει,"όχι (υπήρχε __cf_bm αντί για __cf_ob, Cloudflare)"
+site-345202,P2,request προς static.cloudflareinsights.com (Cloudflare Web Analytics (cookieless)),ναι
+site-345202,P2,request προς o4511015002832896.ingest.de.sentry.io (Sentry (error monitoring)),ναι
+site-345202,P2,request προς www.googletagmanager.com (Google Tag Manager),ναι
+site-345202,P2,είδα κάτι που δεν αναφέρει, όχι
+site-345202,P4,request προς www.googletagmanager.com (Google Tag Manager),ναι
+site-345202,P4,request προς static.cloudflareinsights.com (Cloudflare Web Analytics (cookieless)),ναι
+site-345202,P4,request προς o4511015002832896.ingest.de.sentry.io (Sentry (error monitoring)),όχι
+site-345202,P4,είδα κάτι που δεν αναφέρει,
+site-345202,A11Y,παραβίαση color-contrast (3 στοιχεία) · Elements must meet minimum color contrast ratio thresholds,ναι
+site-345202,A11Y,παραβίαση label-content-name-mismatch (2 στοιχεία) · Elements must have their visible text as part of their accessible name,όχι
+site-345202,A11Y,παραβίαση link-name (1 στοιχεία) · Links must have discernible text,ναι
+site-345202,T1,"Chat widget (Zendesk Chat) χωρίς ένδειξη AI: δεν διακρίνεται αν απαντά άνθρωπος ή bot, χρειάζεται έλεγχος",όχι
+site-345202,verdict,συμφωνεί;,εν μέρει
+site-345202,verdict,τι διέφερε,"__cf_ob δεν υπήρχε (υπήρχε __cf_bm, ίδια οικογένεια Cloudflare)· label-content-name-mismatch δεν φαίνεται στο axe DevTools (εκεί είναι experimental και κλειστός)· chat: φορτώνει το script του Zendesk (__zlcmid) αλλά δεν φαίνεται φουσκάλα στην αρχική"

@@ -1,0 +1,29 @@
+# Workflow του demo site. Για δικό σου repo: αντέγραψε το αρχείο και άλλαξε τον φάκελο στο --serve.
+name: RuleGate GR
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+jobs:
+  gate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install RuleGate GR
+        run: |
+          pip install "git+https://github.com/georgekostop/rulegate-gr.git"
+          playwright install --with-deps chromium
+      - name: Gate
+        run: rulegate-gr gate --serve site --scope eaa --pages 2 --json rulegate-report.json --html rulegate-report.html
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: rulegate-report
+          path: |
+            rulegate-report.json
+            rulegate-report.html

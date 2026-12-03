@@ -1,0 +1,50 @@
+[build-system]
+requires = ["poetry-core>=2.0"]
+build-backend = "poetry.core.masonry.api"
+
+[project]
+name = "rulegate-gr"
+version = "0.3.0"
+description = "Techno-regulation gate for websites: GDPR/ePrivacy consent, EAA/EN 301 549 accessibility and AI Act art. 50 transparency checks, as an audit report or a CI gate"
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE", "rulegate_gr/data/axe/LICENSE-axe-core.txt"]
+requires-python = ">=3.10"
+authors = [{ name = "Georgios Kostopoulos" }]
+keywords = ["gdpr", "eprivacy", "cookies", "consent", "accessibility", "wcag", "en-301-549", "ai-act", "compliance", "ci"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Environment :: Console",
+    "Intended Audience :: Developers",
+    "Intended Audience :: Legal Industry",
+    "Natural Language :: Greek",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Internet :: WWW/HTTP :: Site Management",
+    "Topic :: Security",
+    "Topic :: Software Development :: Quality Assurance",
+]
+dependencies = ["playwright>=1.40", "pyyaml>=6"]
+
+[project.optional-dependencies]
+dev = ["pytest>=8"]
+build = ["pyinstaller>=6.10; python_version < '3.14'"]   # desktop app: installer/build_app.ps1
+
+[project.urls]
+Homepage = "https://github.com/georgekostop/rulegate-gr"
+Documentation = "https://github.com/georgekostop/rulegate-gr#readme"
+Changelog = "https://github.com/georgekostop/rulegate-gr/blob/main/HISTORY.md"
+Issues = "https://github.com/georgekostop/rulegate-gr/issues"
+
+[project.scripts]
+rulegate-gr = "rulegate_gr.cli:main"
+
+[project.gui-scripts]
+rulegate-gr-gui = "rulegate_gr.gui:main"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

@@ -1,0 +1,79 @@
+{
+  "P1": {
+    "tp": 24,
+    "fp": 0,
+    "fn": 0,
+    "tn": 10,
+    "missing": 0,
+    "n": 34,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+  },
+  "P2": {
+    "tp": 29,
+    "fp": 0,
+    "fn": 0,
+    "tn": 5,
+    "missing": 0,
+    "n": 34,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+  },
+  "P4": {
+    "tp": 23,
+    "fp": 0,
+    "fn": 0,
+    "tn": 11,
+    "missing": 0,
+    "n": 34,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+  },
+  "A11Y": {
+    "tp": 32,
+    "fp": 0,
+    "fn": 0,
+    "tn": 1,
+    "missing": 0,
+    "n": 33,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+  },
+  "T1": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 0,
+    "tn": 34,
+    "missing": 0,
+    "n": 34,
+    "precision": null,
+    "recall": null,
+    "f1": null
+  },
+  "T2": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 0,
+    "tn": 34,
+    "missing": 0,
+    "n": 34,
+    "precision": null,
+    "recall": null,
+    "f1": null
+  },
+  "_all": {
+    "tp": 108,
+    "fp": 0,
+    "fn": 0,
+    "tn": 95,
+    "missing": 0,
+    "n": 203,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+  }
+}

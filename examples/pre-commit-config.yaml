@@ -1,0 +1,13 @@
+# Copy to YOUR site's repo as .pre-commit-config.yaml, then: pre-commit install --hook-type pre-push
+# Runs the gate on the built static site before every push (a full scan takes ~10 s,
+# so pre-push rather than pre-commit).
+repos:
+  - repo: local
+    hooks:
+      - id: rulegate-gr
+        name: RuleGate GR (GDPR / ePrivacy / EAA / AI Act gate)
+        entry: rulegate-gr gate --serve public --settle 1500
+        language: system
+        pass_filenames: false
+        always_run: true
+        stages: [pre-push]

@@ -1,0 +1,8 @@
+<!doctype html><html lang="el"><head><meta charset="utf-8"><title>P1 FAIL: third-party iframe sets tracker</title></head>
+<body><h1>P1 FAIL: third-party iframe sets tracker</h1>
+<div id="cookie-banner"><p>Χρησιμοποιούμε cookies.</p><button id="accept">Αποδοχή όλων</button><button id="reject">Απόρριψη όλων</button></div>
+<script>
+const f = document.createElement("iframe");
+f.src = "http://localhost:" + location.port + "/_thirdparty/pixel.html";
+document.body.appendChild(f);
+</script><footer><a href="privacy.html">Πολιτική απορρήτου και cookies</a></footer></body></html>

@@ -1,0 +1,50 @@
+# RuleGate GR: own CI. Two jobs:
+#   tests  - the fixture suite (ground truth for every rule)
+#   gate   - proves the gate blocks a non-compliant static site and lets a compliant one through
+name: RuleGate GR CI
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pipx install poetry
+      - run: poetry install --all-extras
+      - run: poetry run playwright install --with-deps chromium
+      - run: poetry run pytest -q
+
+  gate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pipx install poetry
+      - run: poetry install --all-extras
+      - run: poetry run playwright install --with-deps chromium
+
+      - name: Compliant site must pass (exit 0)
+        run: poetry run rulegate-gr gate --serve tests/fixtures/p4_reject_respected --settle 1000
+
+      - name: Non-compliant site must be blocked (exit 1)
+        run: |
+          set +e
+          poetry run rulegate-gr gate --serve tests/fixtures/p1_cookie_before_consent --settle 1000 --json blocked.json
+          code=$?
+          set -e
+          echo "exit code: $code"
+          test "$code" -eq 1
+
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: rulegate-report
+          path: blocked.json

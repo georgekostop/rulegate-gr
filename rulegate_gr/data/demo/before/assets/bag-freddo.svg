@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 300">
+<defs><linearGradient id="g" x1="0" x2="1"><stop offset="0" stop-color="#1f5f78"/><stop offset=".5" stop-color="#2f84a6"/><stop offset="1" stop-color="#1f5f78"/></linearGradient></defs>
+<ellipse cx="120" cy="286" rx="84" ry="10" fill="#000" opacity=".15"/>
+<path d="M44 40h152l14 238H30z" fill="url(#g)"/>
+<path d="M44 40l-6-24h164l-6 24z" fill="#1f5f78"/>
+<path d="M38 16h164" stroke="#000" stroke-opacity=".2" stroke-width="4"/>
+<rect x="62" y="110" width="116" height="118" rx="12" fill="#fffaf3"/>
+<circle cx="120" cy="146" r="20" fill="#1f5f78"/>
+<path d="M112 138c10 4 10 12 0 18m16-18c-10 4-10 12 0 18" stroke="#cfeefa" stroke-width="3" fill="none"/>
+<text x="120" y="190" text-anchor="middle" font-family="Segoe UI,Arial,sans-serif" font-weight="800" font-size="17" fill="#2a1a14">FREDDO</text>
+<text x="120" y="210" text-anchor="middle" font-family="Segoe UI,Arial,sans-serif" font-size="11" fill="#4a3b33">ΚΑΦΕ ΠΛΑΤΕΙΑ · 250g</text>
+<path d="M60 60h120" stroke="#cfeefa" stroke-width="3" stroke-dasharray="2 8" stroke-linecap="round"/>
+</svg>

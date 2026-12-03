@@ -1,0 +1,45 @@
+# Drop this file in YOUR site's repo as .github/workflows/rulegate.yml
+#
+# Two ways to gate:
+#   A. static site: build it, then `rulegate-gr gate --serve <dir>` (no deploy needed)
+#   B. preview deployment: `rulegate-gr gate $PREVIEW_URL` (Vercel/Netlify/own staging)
+#
+# Exit codes: 0 compliant, 1 blocker found (merge blocked), 2 site did not load.
+name: RuleGate GR
+
+on:
+  pull_request:
+
+jobs:
+  rulegate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install RuleGate GR
+        run: |
+          pip install "git+https://github.com/georgekostop/rulegate-gr.git"
+          playwright install --with-deps chromium
+
+      # ---- A. static site (e.g. output of your build in ./public)
+      - name: Build site
+        run: echo "put your build command here (hugo, npm run build, mkdocs build, ...)"
+
+      - name: Gate (static)
+        run: rulegate-gr gate --serve public --pages 5 --json rulegate-report.json
+
+      # ---- B. preview URL instead (comment A out)
+      # - name: Gate (preview)
+      #   env:
+      #     PREVIEW_URL: ${{ vars.PREVIEW_URL }}
+      #   run: rulegate-gr gate "$PREVIEW_URL" --pages 5 --json rulegate-report.json
+
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: rulegate-report
+          path: rulegate-report.json

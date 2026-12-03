@@ -1,0 +1,12 @@
+.venv
+__pycache__
+*.pyc
+.pytest_cache
+tests
+evaluation
+demo_repo
+examples
+scripts
+*.json
+*.html
+.github

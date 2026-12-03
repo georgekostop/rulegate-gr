@@ -1,0 +1,205 @@
+﻿url,rule,truth,tool_status,note
+site-42cbf3,P1,fail,fail,"auto (high): cookies στη φόρτωση: _ga_ZW48S01NY6@site-42cbf3, _ga@site-42cbf3"
+site-42cbf3,P2,fail,fail,auto (high): trackers στη φόρτωση: GA (1 requests) · GTM=ναι
+site-42cbf3,P4,pass,skipped,auto (high): δεν υπάρχει κουμπί απόρριψης (καλύπτεται από P3)
+site-42cbf3,A11Y,fail,fail,"auto (high): critical:1 serious:2 · color-contrast(serious,1), image-alt(critical,5), link-name(serious,6)"
+site-42cbf3,T1,pass,pass,auto (high): δεν εντοπίστηκε chat widget
+site-42cbf3,T2,pass,pass,auto (high): χειροκίνητη εξαίρεση μόνο (εικόνα AI με σήμανση)
+site-8b8b2b,P1,pass,warn,auto (medium): κανένα γνωστό tracking cookie στη φόρτωση · άγνωστα: ak_bmsc
+site-8b8b2b,P2,fail,fail,adjudicated: d21y75miwcfqoq.cloudfront.net/a82e5fab είναι 1×1 PNG tracking pixel (EasyPrivacy)· ο labeler δεν έχει τη λίστα
+site-8b8b2b,P4,fail,fail,adjudicated: το ίδιο pixel φορτώνει και μετά την «Απόρριψη»
+site-8b8b2b,A11Y,fail,fail,"auto (high): critical:3 serious:2 · aria-required-children(critical,1), aria-required-parent(critical,4), image-alt(critical,1), label-content-name-mismatch(serious,3)"
+site-8b8b2b,T1,pass,pass,adjudicated: launcher «Ψηφιακός βοηθός» (Moveo)· η λέξη «ψηφιακός βοηθός» είναι ρητή ένδειξη αυτοματοποιημένου συστήματος
+site-8b8b2b,T2,pass,pass,auto (high): χειροκίνητη εξαίρεση μόνο (εικόνα AI με σήμανση)
+site-a5e26c,P1,fail,fail,"auto (high): cookies στη φόρτωση: _gcl_au@site-a5e26c, _gid@site-a5e26c, _gat@site-a5e26c, _ga_RSPQE043B6@site-a5e26c, _ga@site-a5e26c, _ga_JH82DKXCG8@site-a5e26c, _fbp@site-a5e26c"
+site-a5e26c,P2,fail,fail,"auto (high): trackers στη φόρτωση: DoubleClick, Facebook, GA, Taboola (12 requests) · GTM=ναι"
+site-a5e26c,P4,pass,skipped,auto (high): δεν υπάρχει κουμπί απόρριψης (καλύπτεται από P3)
+site-a5e26c,A11Y,fail,fail,"auto (high): critical:1 serious:5 · aria-input-field-name(serious,3), image-alt(critical,1), label-content-name-mismatch(serious,1), link-name(serious,23)"
+site-a5e26c,T1,pass,pass,auto (high): δεν εντοπίστηκε chat widget
+site-a5e26c,T2,pass,pass,auto (high): χειροκίνητη εξαίρεση μόνο (εικόνα AI με σήμανση)
+site-41c431,P1,fail,fail,"auto (high): cookies στη φόρτωση: VISITOR_INFO1_LIVE@.youtube.com, VISITOR_PRIVACY_METADATA@.youtube.com, __Secure-ROLLOUT_TOKEN@.youtube.com"
+site-41c431,P2,fail,fail,auto (high): trackers στη φόρτωση: DoubleClick (3 requests) · GTM=ναι
+site-41c431,P4,fail,fail,"auto (high): μετά την απόρριψη+reload trackers: DoubleClick · cookies: VISITOR_INFO1_LIVE@.youtube.com, VISITOR_PRIVACY_METADATA@.youtube.com, __Secure-ROLLOUT_TOKEN@.youtube.com · consent cookie: cookieyes-consent"
+site-41c431,A11Y,fail,fail,"auto (high): critical:1 serious:2 · aria-required-children(critical,3), link-in-text-block(serious,1), link-name(serious,4)"
+site-41c431,T1,pass,pass,auto (high): δεν εντοπίστηκε chat widget
+site-41c431,T2,pass,pass,auto (high): χειροκίνητη εξαίρεση μόνο (εικόνα AI με σήμανση)
+site-2eaf33,P1,fail,fail,"auto (high): cookies στη φόρτωση: _ga@site-2eaf33, _ga_TBCWFBCF71@site-2eaf33"
+site-2eaf33,P2,fail,fail,"auto (high): trackers στη φόρτωση: DoubleClick, GA (3 requests) · GTM=ναι"
+site-2eaf33,P4,fail,fail,"auto (high): μετά την απόρριψη+reload trackers: GA · cookies: _ga@site-2eaf33, _ga_TBCWFBCF71@site-2eaf33 · consent cookie: όχι"
+site-2eaf33,A11Y,,pass,REVIEW: ασταθές. 25.10 το axe 4.14 βρήκε label-content-name-mismatch (WCAG 2.5.3) σε 2 κουμπιά μιας παραλλαγής της αρχικής (περιστρεφόμενο περιεχόμενο)· 27.10 0 παραβιάσεις σε 3 σελίδες. Χρειάζεται --runs 3 ή ανθρώπινη κρίση
+site-2eaf33,T1,pass,pass,auto (high): δεν εντοπίστηκε chat widget
+site-2eaf33,T2,pass,pass,auto (high): χειροκίνητη εξαίρεση μόνο (εικόνα AI με σήμανση)
+site-7d796b,P1,pass,warn,"adjudicated 27.10 (ορισμός FAIL με σκληρό αποδεικτικό): dtCookie (Dynatrace RUM) πρώτου μέρους, συνεδρίας, γραμμένο από www.telekom.gr (όχι tracker host), χωρίς αναγνωριστικό-διάρκεια → tracking_soft/WARN· το «αναγκαίο» κρίνεται από άνθρωπο, εκτός ορισμού FAIL"
+site-7d796b,P2,pass,warn,auto (high): κανένα request σε tracker στη φόρτωση · GTM=ναι
+site-7d796b,P4,pass,warn,auto (high): consent cookie: cookie_consent_set
+site-7d796b,A11Y,fail,fail,"auto (high): serious:3 · aria-prohibited-attr(serious,1), html-has-lang(serious,1), link-name(serious,6)"
+site-7d796b,T1,pass,pass,auto (high): δεν εντοπίστηκε chat widget
+site-7d796b,T2,pass,pass,auto (high): χειροκίνητη εξαίρεση μόνο (εικόνα AI με σήμανση)
+site-fad7db,P1,pass,warn,auto (medium): κανένα γνωστό tracking cookie στη φόρτωση · άγνωστα: lioncode
+site-fad7db,P2,pass,pass,auto (high): κανένα request σε tracker στη φόρτωση · GTM=όχι
+site-fad7db,P4,pass,pass,auto (high): consent cookie: lioncode_cookie_consent
+site-fad7db,A11Y,fail,fail,"auto (high): critical:1 serious:2 · color-contrast(serious,2), image-alt(critical,2), link-name(serious,2)"
+site-fad7db,T1,pass,pass,auto (high): δεν εντοπίστηκε chat widget
+site-fad7db,T2,pass,pass,auto (high): χειροκίνητη εξαίρεση μόνο (εικόνα AI με σήμανση)
+site-65e191,P1,fail,fail,"auto (high): cookies στη φόρτωση: _hjSessionUser_1163959@site-65e191, _hjSession_1163959@site-65e191"
+site-65e191,P2,fail,fail,"auto (high): trackers στη φόρτωση: AdSense, Clarity, Hotjar (11 requests) · GTM=ναι"
+site-65e191,P4,fail,fail,"auto (high): μετά την απόρριψη+reload trackers: AdSense, Clarity, GA, Hotjar · cookies: _hjSession_1163959@site-65e191, _hjSessionUser_1163959@site-65e191 · trackers αμέσως μετά το click: GA · gcs=G100 (consent mode: όλα denied) · consent cookie: Vendd:AcceptedCookieConsents, ConsentChecked"
+site-65e191,A11Y,fail,fail,"auto (high): critical:2 serious:4 · autocomplete-valid(serious,1), button-name(critical,1), color-contrast(serious,14), link-name(serious,270)"
+site-65e191,T1,pass,warn,auto (medium): φορτώνει script Zendesk αλλά δεν φαίνεται widget στην αρχική
+site-65e191,T2,pass,pass,auto (high): χειροκίνητη εξαίρεση μόνο (εικόνα AI με σήμανση)
+site-995efd,P1,pass,pass,auto (high): κανένα γνωστό tracking cookie στη φόρτωση
+site-995efd,P2,fail,fail,"auto (high): trackers στη φόρτωση: AdSense, GA (3 requests) · GTM=ναι · gcs=G100"
+site-995efd,P4,fail,fail,"auto (high): μετά την απόρριψη+reload trackers: AdSense, GA · gcs=G100 (consent mode: όλα denied) · consent cookie: cookie_accept, cookie_statistics, cookie_marketing"
+site-995efd,A11Y,fail,fail,"auto (high): critical:2 serious:4 · color-contrast(serious,36), frame-title(serious,2), html-has-lang(serious,1), image-alt(critical,3)"
+site-995efd,T1,pass,pass,auto (high): δεν εντοπίστηκε chat widget
+site-995efd,T2,pass,pass,auto (high): χειροκίνητη εξαίρεση μόνο (εικόνα AI με σήμανση)
+site-fdeb00,P1,pass,pass,auto (high): κανένα γνωστό tracking cookie στη φόρτωση
+site-fdeb00,P2,pass,pass,auto (high): κανένα request σε tracker στη φόρτωση · GTM=όχι
+site-fdeb00,P4,pass,skipped,auto (medium): δεν υπάρχει κουμπί απόρριψης (καλύπτεται από P3)
+site-fdeb00,A11Y,pass,pass,auto (high): 0 violations
+site-fdeb00,T1,pass,pass,auto (high): δεν εντοπίστηκε chat widget
+site-fdeb00,T2,pass,pass,auto (high): χειροκίνητη εξαίρεση μόνο (εικόνα AI με σήμανση)
+site-ead76e,P1,fail,fail,"auto (high): cookies στη φόρτωση: ab.storage.sessionId.c971c83a-1b96-4bfb-8d59-ccc0a1361dd2@site-ead76e, ab.storage.deviceId.c971c83a-1b96-4bfb-8d59-ccc0a1361dd2@site-ead76e"
+site-ead76e,P2,fail,fail,"auto (high): trackers στη φόρτωση: Braze, Facebook, GA (7 requests) · GTM=ναι · gcs=G100"
+site-ead76e,P4,fail,fail,"auto (high): μετά την απόρριψη+reload trackers: Braze, Facebook, GA · cookies: ab.storage.deviceId.c971c83a-1b96-4bfb-8d59-ccc0a1361dd2@site-ead76e, ab.storage.sessionId.c971c83a-1b96-4bfb-8d59-ccc0a1361dd2@site-ead76e · gcs=G100 (consent mode: όλα denied) · consent cookie: accepted_cookies, cookie_privacy_level, cookie_consent_version"
+site-ead76e,A11Y,fail,fail,"auto (high): critical:1 serious:2 · button-name(critical,1), color-contrast(serious,6), label-content-name-mismatch(serious,7)"
+site-ead76e,T1,pass,pass,auto (high): δεν εντοπίστηκε chat widget
+site-ead76e,T2,pass,pass,auto (high): χειροκίνητη εξαίρεση μόνο (εικόνα AI με σήμανση)
+site-8b1ebb,P1,fail,fail,"auto (high): cookies στη φόρτωση: _ga_KSK2Y37BVX@site-8b1ebb, _ga@site-8b1ebb"
+site-8b1ebb,P2,fail,fail,"auto (high): trackers στη φόρτωση: AdSense, DoubleClick, GA (5 requests) · GTM=ναι · gcs=G1--"
+site-8b1ebb,P4,pass,skipped,auto (high): δεν υπάρχει κουμπί απόρριψης (καλύπτεται από P3)
+site-8b1ebb,A11Y,fail,fail,"auto (high): serious:3 · aria-prohibited-attr(serious,2), color-contrast(serious,5), link-name(serious,13)"
+site-8b1ebb,T1,pass,pass,auto (high): δεν εντοπίστηκε chat widget
+site-8b1ebb,T2,pass,pass,auto (high): χειροκίνητη εξαίρεση μόνο (εικόνα AI με σήμανση)
+site-1fbb9e,P1,fail,fail,"auto (high): cookies στη φόρτωση: VISITOR_INFO1_LIVE@.youtube.com, VISITOR_PRIVACY_METADATA@.youtube.com, __Secure-ROLLOUT_TOKEN@.youtube.com"
+site-1fbb9e,P2,fail,fail,"auto (high): trackers στη φόρτωση: DoubleClick, GoogleAds (4 requests) · GTM=ναι"
+site-1fbb9e,P4,fail,fail,"auto (high): μετά την απόρριψη+reload trackers: DoubleClick, GoogleAds · cookies: VISITOR_INFO1_LIVE@.youtube.com, VISITOR_PRIVACY_METADATA@.youtube.com, __Secure-ROLLOUT_TOKEN@.youtube.com · consent cookie: OptanonAlertBoxClosed, OptanonConsent"
+site-1fbb9e,A11Y,fail,fail,"auto (high): serious:1 · label-content-name-mismatch(serious,20)"
+site-1fbb9e,T1,pass,pass,"adjudicated: launcher με aria-label «Ψηφιακή βοηθός site-1fbb9e» και κείμενο «Είμαι η EVA, η ψηφιακή βοηθός της site-1fbb9e»"
+site-1fbb9e,T2,pass,pass,auto (high): χειροκίνητη εξαίρεση μόνο (εικόνα AI με σήμανση)
+site-575816,P1,fail,fail,"auto (high): cookies στη φόρτωση: _ga_Y0EZSG4FRB@site-575816, _ga@site-575816"
+site-575816,P2,fail,fail,auto (high): trackers στη φόρτωση: GA (1 requests) · GTM=ναι
+site-575816,P4,fail,fail,"auto (high): μετά την απόρριψη+reload trackers: GA · cookies: _ga@site-575816, _ga_Y0EZSG4FRB@site-575816 · consent cookie: essential_cookie"
+site-575816,A11Y,fail,fail,"auto (high): serious:2 · color-contrast(serious,1), label-content-name-mismatch(serious,2)"
+site-575816,T1,pass,warn,"χειροκίνητα (screenshot): mAIgov με «AI» στο όνομα, εικονίδιο ρομπότ, «ψηφιακός οδηγός»· έμμεση αλλά προφανής ένδειξη AI (οριακό, βλ. Art. 50 εξαίρεση προφανούς)"
+site-575816,T2,pass,pass,auto (high): χειροκίνητη εξαίρεση μόνο (εικόνα AI με σήμανση)
+site-dd3fc9,P1,pass,warn,"auto (medium): κανένα γνωστό tracking cookie στη φόρτωση · άγνωστα: _bamls_usid, ak_bmsc, incap_ses_255_2405546, visid_incap_2405546"
+site-dd3fc9,P2,fail,fail,"auto (high): trackers στη φόρτωση: AdSense, GA (2 requests) · GTM=ναι"
+site-dd3fc9,P4,fail,fail,"auto (high): μετά την απόρριψη+reload trackers: AdSense, GA · consent cookie: cconsent"
+site-dd3fc9,A11Y,fail,fail,"auto (high): serious:2 · color-contrast(serious,1), frame-title(serious,1)"
+site-dd3fc9,T1,pass,pass,auto (high): δεν εντοπίστηκε chat widget
+site-dd3fc9,T2,pass,pass,auto (high): χειροκίνητη εξαίρεση μόνο (εικόνα AI με σήμανση)
+site-4fe6e3,P1,fail,fail,"auto (high): cookies στη φόρτωση: _ga_DEMBT02RYF@site-4fe6e3, _ga@site-4fe6e3, _gcl_au@site-4fe6e3, _fbp@site-4fe6e3"
+site-4fe6e3,P2,fail,fail,"auto (high): trackers στη φόρτωση: DoubleClick, Echobox, Facebook, GA, Lotame, Marfeel, Newsroom.bi (16 requests) · GTM=ναι"
+site-4fe6e3,P4,fail,fail,"auto (high): μετά την απόρριψη+reload trackers: AdSense, DoubleClick, Echobox, Facebook, GA, GoogleAds, Lotame, Marfeel, Newsroom.bi · cookies: _ga@site-4fe6e3, _gcl_au@site-4fe6e3, _fbp@site-4fe6e3, __eoi@site-4fe6e3, _ga_DEMBT02RYF@site-4fe6e3 · trackers αμέσως μετά το click: AdSense, Criteo, DoubleClick, Facebook, GA, GoogleAds, ID5, Lotame, PubMatic · gcs=G100 (consent mode: όλα denied) · consent cookie: weather_api_cookie"
+site-4fe6e3,A11Y,fail,fail,"auto (high): critical:1 serious:4 · color-contrast(serious,19), link-name(serious,4), list(serious,2), listitem(serious,1)"
+site-4fe6e3,T1,pass,pass,auto (high): δεν εντοπίστηκε chat widget
+site-4fe6e3,T2,pass,pass,auto (high): χειροκίνητη εξαίρεση μόνο (εικόνα AI με σήμανση)
+site-1c08f3,P1,fail,fail,"auto (high): cookies στη φόρτωση: _cb@site-1c08f3, _chartbeat2@site-1c08f3, _cb_svref@site-1c08f3, cX_P@site-1c08f3, cX_G@site-1c08f3, _ga@site-1c08f3, _gid@site-1c08f3, _gat_pianoTracker@site-1c08f3"
+site-1c08f3,P2,fail,fail,"auto (high): trackers στη φόρτωση: Chartbeat, GA, Piano, Piano/cXense (16 requests) · GTM=όχι"
+site-1c08f3,P4,fail,fail,"auto (high): μετά την απόρριψη+reload trackers: AdSense, Adform, Chartbeat, Clarity, Echobox, Facebook, GA, LinkedIn, Piano, Piano/cXense · cookies: _cb@site-1c08f3, cX_P@site-1c08f3, cX_G@site-1c08f3, _ga@site-1c08f3, _gid@site-1c08f3, _gat_pianoTracker@site-1c08f3, bcookie@.linkedin.com, li_gc@.linkedin.com, lidc@.linkedin.com, _fbp@site-1c08f3, __eoi@site-1c08f3, _chartbeat2@site-1c08f3, _cb_svref@site-1c08f3 · trackers αμέσως μετά το click: AdSense, Criteo, Facebook, GA, GoogleAds, ID5, LinkedIn, Lotame · gcs=G100 (consent mode: όλα denied) · consent cookie: bcookie"
+site-1c08f3,A11Y,fail,fail,"auto (high): critical:1 serious:2 · color-contrast(serious,16), link-name(serious,2), meta-refresh(critical,1)"
+site-1c08f3,T1,pass,pass,auto (high): δεν εντοπίστηκε chat widget
+site-1c08f3,T2,pass,pass,auto (high): χειροκίνητη εξαίρεση μόνο (εικόνα AI με σήμανση)
+site-fa459d,P1,pass,warn,"auto (medium): κανένα γνωστό tracking cookie στη φόρτωση · άγνωστα: AKA_A2, ConstructorioID_client_id, RT, _msei, cartData, loginPrompt, next-auth.callback-url, yourekoUserId"
+site-fa459d,P2,fail,fail,"auto (high): trackers στη φόρτωση: AdSense, GA (5 requests) · GTM=ναι · gcs=G100"
+site-fa459d,P4,fail,fail,"auto (high): μετά την απόρριψη+reload trackers: AdSense, GA · gcs=G100 (consent mode: όλα denied) · consent cookie: CookieConsent"
+site-fa459d,A11Y,fail,fail,"auto (high): critical:2 serious:6 · button-name(critical,106), color-contrast(serious,23), image-alt(critical,5), label-content-name-mismatch(serious,4)"
+site-fa459d,T1,pass,warn,auto (high): δεν εντοπίστηκε chat widget
+site-fa459d,T2,pass,pass,auto (high): χειροκίνητη εξαίρεση μόνο (εικόνα AI με σήμανση)
+site-a344a5,P1,fail,fail,"auto (high): cookies στη φόρτωση: _gcl_au@site-a344a5, _ga_4WWNT1E3DH@site-a344a5, _ga@site-a344a5, _fbp@site-a344a5"
+site-a344a5,P2,fail,fail,"auto (high): trackers στη φόρτωση: DoubleClick, Facebook, GA, Taboola (12 requests) · GTM=ναι"
+site-a344a5,P4,pass,skipped,auto (medium): δεν υπάρχει κουμπί απόρριψης (καλύπτεται από P3)
+site-a344a5,A11Y,fail,fail,"auto (high): critical:1 serious:3 · color-contrast(serious,6), label(critical,2), link-name(serious,6), list(serious,1)"
+site-a344a5,T1,pass,pass,auto (high): δεν εντοπίστηκε chat widget
+site-a344a5,T2,pass,pass,auto (high): χειροκίνητη εξαίρεση μόνο (εικόνα AI με σήμανση)
+site-8f6543,P1,fail,fail,"auto (high): cookies στη φόρτωση: _gid@site-8f6543, _gat@site-8f6543, _ga_LXX25DMK7R@site-8f6543, _ga@site-8f6543"
+site-8f6543,P2,fail,fail,"auto (high): trackers στη φόρτωση: AdSense, Clarity, DoubleClick, Echobox, GA (15 requests) · GTM=ναι"
+site-8f6543,P4,fail,fail,"auto (high): μετά την απόρριψη+reload trackers: AdSense, Clarity, DoubleClick, Echobox, GA, GoogleAds · cookies: _gid@site-8f6543, _gat@site-8f6543, __eoi@site-8f6543, _ga_LXX25DMK7R@site-8f6543, _ga@site-8f6543 · trackers αμέσως μετά το click: AdSense, Adform, GoogleAds · gcs=G100 (consent mode: όλα denied) · consent cookie: euconsent-v2, addtl_consent"
+site-8f6543,A11Y,fail,fail,"auto (high): critical:2 serious:3 · button-name(critical,3), color-contrast(serious,3), image-alt(critical,1), link-name(serious,3)"
+site-8f6543,T1,pass,pass,auto (high): δεν εντοπίστηκε chat widget
+site-8f6543,T2,pass,pass,auto (high): χειροκίνητη εξαίρεση μόνο (εικόνα AI με σήμανση)
+site-7cae47,P1,fail,fail,"auto (high): cookies στη φόρτωση: _ga@site-7cae47, _ga_YBCLD1ZVCK@site-7cae47, _gcl_au@site-7cae47"
+site-7cae47,P2,fail,fail,"auto (high): trackers στη φόρτωση: AdSense, DoubleClick, GA (8 requests) · GTM=ναι"
+site-7cae47,P4,pass,skipped,auto (high): δεν υπάρχει κουμπί απόρριψης (καλύπτεται από P3)
+site-7cae47,A11Y,fail,fail,"auto (high): critical:4 serious:3 · aria-allowed-attr(critical,1), button-name(critical,2), color-contrast(serious,8), image-alt(critical,1)"
+site-7cae47,T1,pass,pass,auto (high): δεν εντοπίστηκε chat widget
+site-7cae47,T2,pass,pass,auto (high): χειροκίνητη εξαίρεση μόνο (εικόνα AI με σήμανση)
+site-2f78a5,P1,fail,fail,"auto (high): cookies στη φόρτωση: _evga_d7b7@site-2f78a5, _sfid_8c60@site-2f78a5"
+site-2f78a5,P2,fail,fail,"auto (high): trackers στη φόρτωση: AdSense, Clarity, GA (27 requests) · GTM=ναι · gcs=G100"
+site-2f78a5,P4,fail,fail,"auto (high): μετά την απόρριψη+reload trackers: AdSense, Clarity, GA · cookies: _evga_d7b7@site-2f78a5, _sfid_8c60@site-2f78a5, _evga_2273@site-2f78a5, _sfid_0857@site-2f78a5 · trackers αμέσως μετά το click: AdSense · gcs=G100 (consent mode: όλα denied) · consent cookie: OptanonAlertBoxClosed, OptanonConsent"
+site-2f78a5,A11Y,fail,fail,"auto (high): serious:2 · label-content-name-mismatch(serious,8), link-name(serious,1)"
+site-2f78a5,T1,pass,pass,auto (high): δεν εντοπίστηκε chat widget
+site-2f78a5,T2,pass,pass,auto (high): χειροκίνητη εξαίρεση μόνο (εικόνα AI με σήμανση)
+site-0bfc63,P1,fail,fail,"auto (high): cookies στη φόρτωση: _ga@site-0bfc63, _gid@site-0bfc63, _gat@site-0bfc63, _ga_11YT0PZYGX@site-0bfc63"
+site-0bfc63,P2,fail,fail,"auto (high): trackers στη φόρτωση: DoubleClick, GA (5 requests) · GTM=ναι"
+site-0bfc63,P4,pass,skipped,auto (medium): δεν υπάρχει κουμπί απόρριψης (καλύπτεται από P3)
+site-0bfc63,A11Y,fail,fail,"auto (high): critical:1 serious:2 · frame-title(serious,1), image-alt(critical,2), link-name(serious,6)"
+site-0bfc63,T1,pass,pass,auto (high): δεν εντοπίστηκε chat widget
+site-0bfc63,T2,pass,pass,auto (high): χειροκίνητη εξαίρεση μόνο (εικόνα AI με σήμανση)
+site-66b6a0,P1,fail,fail,"adjudicated: _vwo_sn/_vwo_ds (Visual Website Optimizer, A/B testing) και _ce.s/cebs (Crazy Egg, heatmaps) πριν τη συναίνεση· analytics χωρίς εξαίρεση"
+site-66b6a0,P2,fail,fail,auto (high): trackers στη φόρτωση: Adform (3 requests) · GTM=ναι
+site-66b6a0,P4,fail,fail,"auto (high): μετά την απόρριψη+reload trackers: Adform · consent cookie: COOKIE_SUPPORT, _vis_opt_test_cookie, OptanonAlertBoxClosed"
+site-66b6a0,A11Y,fail,fail,"auto (high): critical:2 serious:4 · button-name(critical,12), color-contrast(serious,3), definition-list(serious,4), image-alt(critical,17)"
+site-66b6a0,T1,pass,warn,auto (high): δεν εντοπίστηκε chat widget
+site-66b6a0,T2,pass,pass,auto (high): χειροκίνητη εξαίρεση μόνο (εικόνα AI με σήμανση)
+site-485ffe,P1,fail,fail,"auto (high): cookies στη φόρτωση: VISITOR_INFO1_LIVE@.youtube.com, VISITOR_PRIVACY_METADATA@.youtube.com, __Secure-ROLLOUT_TOKEN@.youtube.com"
+site-485ffe,P2,fail,fail,"auto (high): trackers στη φόρτωση: AdSense, DoubleClick (4 requests) · GTM=ναι"
+site-485ffe,P4,fail,fail,"auto (high): μετά την απόρριψη+reload trackers: AdSense, DoubleClick · cookies: VISITOR_INFO1_LIVE@.youtube.com, VISITOR_PRIVACY_METADATA@.youtube.com, __Secure-ROLLOUT_TOKEN@.youtube.com · consent cookie: cc_cookie_accept"
+site-485ffe,A11Y,fail,fail,"auto (high): critical:1 serious:3 · color-contrast(serious,5), frame-title(serious,1), image-alt(critical,6), link-name(serious,6)"
+site-485ffe,T1,pass,pass,auto (high): δεν εντοπίστηκε chat widget
+site-485ffe,T2,pass,pass,auto (high): χειροκίνητη εξαίρεση μόνο (εικόνα AI με σήμανση)
+site-ae76d9,P1,fail,fail,"adjudicated: η ίδια η τράπεζα δηλώνει στο OneTrust τα uuid και WTPERSIST ως «Cookies στόχευσης και διαφήμισης» και το ORA_FPC ως «Cookies απόδοσης», και τα γράφει πριν τη συναίνεση· ο labeler δεν διαβάζει τη δήλωση του CMP"
+site-ae76d9,P2,fail,fail,auto (high): trackers στη φόρτωση: OracleInfinity (10 requests) · GTM=όχι
+site-ae76d9,P4,fail,fail,"auto (high): μετά την απόρριψη+reload trackers: OracleInfinity · consent cookie: OptanonAlertBoxClosed, OptanonConsent"
+site-ae76d9,A11Y,fail,fail,"auto (high): critical:1 · button-name(critical,1)"
+site-ae76d9,T1,pass,pass,χειροκίνητα (screenshot): widget με ετικέτα «Piraeus AI assistant» — ρητή ένδειξη AI
+site-ae76d9,T2,pass,pass,auto (high): χειροκίνητη εξαίρεση μόνο (εικόνα AI με σήμανση)
+site-468b0a,P1,fail,fail,"adjudicated: cookie «bi» γράφεται από pl-ping.contactpigeon.com (ContactPigeon, marketing automation), τρίτο μέρος, διάρκεια 365 ημέρες, τιμή-αναγνωριστικό· αποδεικτικά tracking παρότι το όνομα δεν είναι σε λίστα"
+site-468b0a,P2,fail,fail,"auto (high): trackers στη φόρτωση: AdSense, GA (6 requests) · GTM=ναι · gcs=G100"
+site-468b0a,P4,fail,fail,"auto (high): μετά την απόρριψη+reload trackers: AdSense, GA · trackers αμέσως μετά το click: AdSense · gcs=G100 (consent mode: όλα denied) · consent cookie: cp_shownnotscookie, CookieConsent"
+site-468b0a,A11Y,fail,fail,"auto (high): serious:2 · color-contrast(serious,1), link-name(serious,44)"
+site-468b0a,T1,pass,pass,auto (high): δεν εντοπίστηκε chat widget
+site-468b0a,T2,pass,pass,auto (high): χειροκίνητη εξαίρεση μόνο (εικόνα AI με σήμανση)
+site-b6593b,P1,fail,fail,"auto (high): cookies στη φόρτωση: _cb@site-b6593b, _chartbeat2@site-b6593b, _cb_svref@site-b6593b, _gcl_au@site-b6593b, _ga_B3L5NF4TWY@site-b6593b, _ga@site-b6593b, _ga_4EP1CV99H9@site-b6593b, test_cookie@.doubleclick.net"
+site-b6593b,P2,fail,fail,"auto (high): trackers στη φόρτωση: Chartbeat, Clarity, DoubleClick, Echobox, GA, GoogleAds (19 requests) · GTM=ναι"
+site-b6593b,P4,fail,fail,"auto (high): μετά την απόρριψη+reload trackers: AdSense, Chartbeat, Clarity, DoubleClick, Echobox, Equativ, GA, GoogleAds · cookies: _cb@site-b6593b, _gcl_au@site-b6593b, _ga@site-b6593b, __eoi@site-b6593b, _chartbeat2@site-b6593b, _cb_svref@site-b6593b, _ga_B3L5NF4TWY@site-b6593b, _ga_4EP1CV99H9@site-b6593b, IDE@.doubleclick.net · trackers αμέσως μετά το click: AdSense, DoubleClick, Equativ, GA, GoogleAds · gcs=G100 (consent mode: όλα denied) · consent cookie: euconsent-v2, addtl_consent"
+site-b6593b,A11Y,fail,fail,"auto (high): critical:3 serious:3 · button-name(critical,2), color-contrast(serious,175), image-alt(critical,9), link-name(serious,32)"
+site-b6593b,T1,pass,pass,auto (high): δεν εντοπίστηκε chat widget
+site-b6593b,T2,pass,pass,auto (high): χειροκίνητη εξαίρεση μόνο (εικόνα AI με σήμανση)
+site-b87cec,P1,fail,fail,"adjudicated: dtCookie (Dynatrace RUM, analytics) πριν τη συναίνεση"
+site-b87cec,P2,fail,fail,"auto (high): trackers στη φόρτωση: AdSense, BingUET, Clarity, GA (13 requests) · GTM=ναι · gcs=G100"
+site-b87cec,P4,fail,fail,"auto (high): μετά την απόρριψη+reload trackers: AdSense, BingUET, Clarity, GA · trackers αμέσως μετά το click: Clarity · gcs=G100 (consent mode: όλα denied) · consent cookie: CookieConsent, dtCookie"
+site-b87cec,A11Y,fail,fail,"auto (high): critical:2 serious:4 moderate:1 · aria-command-name(serious,1), button-name(critical,3), color-contrast(serious,7), image-alt(critical,7)"
+site-b87cec,T1,pass,pass,auto (high): δεν εντοπίστηκε chat widget
+site-b87cec,T2,pass,pass,auto (high): χειροκίνητη εξαίρεση μόνο (εικόνα AI με σήμανση)
+site-a4fc08,P1,fail,fail,"auto (high): cookies στη φόρτωση: _cb@site-a4fc08, _chartbeat2@site-a4fc08, _cb_svref@site-a4fc08, _hjSessionUser_6472688@site-a4fc08, _hjSession_6472688@site-a4fc08, _ga_04MJL7MTKR@site-a4fc08, _ga@site-a4fc08, _ga_M5YJTJM8KB@site-a4fc08"
+site-a4fc08,P2,fail,fail,"auto (high): trackers στη φόρτωση: AdSense, Chartbeat, DoubleClick, GA, Hotjar (15 requests) · GTM=ναι"
+site-a4fc08,P4,fail,fail,"auto (medium): μετά την απόρριψη+reload trackers: AdSense, Chartbeat, DoubleClick, GA, GoogleAds, Hotjar · cookies: _cb@site-a4fc08, _hjSession_6472688@site-a4fc08, _ga@site-a4fc08, __eoi@site-a4fc08, _chartbeat2@site-a4fc08, _cb_svref@site-a4fc08, _hjSessionUser_6472688@site-a4fc08, _ga_04MJL7MTKR@site-a4fc08, _ga_M5YJTJM8KB@site-a4fc08 · trackers αμέσως μετά το click: AdSense, GoogleAds · consent cookie: cookie-consent · το banner ξαναεμφανίστηκε"
+site-a4fc08,A11Y,fail,fail,"auto (high): critical:3 serious:3 · color-contrast(serious,4), frame-title(serious,8), image-alt(critical,1), label(critical,1)"
+site-a4fc08,T1,pass,pass,auto (high): δεν εντοπίστηκε chat widget
+site-a4fc08,T2,pass,pass,auto (high): χειροκίνητη εξαίρεση μόνο (εικόνα AI με σήμανση)
+site-84f75c,P1,pass,warn,"auto (medium): κανένα γνωστό tracking cookie στη φόρτωση · άγνωστα: AKA_A2, StoreSID, incap_ses_267_2405546, visid_incap_2405546"
+site-84f75c,P2,fail,fail,auto (high): trackers στη φόρτωση: GA (1 requests) · GTM=ναι · gcs=G100
+site-84f75c,P4,fail,fail,auto (high): μετά την απόρριψη+reload trackers: GA · gcs=G100 (consent mode: όλα denied) · consent cookie: cconsent
+site-84f75c,A11Y,fail,fail,"auto (high): critical:1 serious:2 moderate:1 · color-contrast(serious,5), image-alt(critical,3), link-name(serious,2)"
+site-84f75c,T1,pass,pass,auto (high): δεν εντοπίστηκε chat widget
+site-84f75c,T2,pass,pass,auto (high): χειροκίνητη εξαίρεση μόνο (εικόνα AI με σήμανση)
+site-345202,P1,pass,warn,"auto (medium): κανένα γνωστό tracking cookie στη φόρτωση · άγνωστα: __zlcmid, _helmet_couch"
+site-345202,P2,pass,warn,auto (high): κανένα request σε tracker στη φόρτωση · GTM=ναι
+site-345202,P4,pass,skipped,auto (high): consent cookie: όχι
+site-345202,A11Y,fail,fail,"auto (high): critical:2 serious:4 · button-name(critical,207), color-contrast(serious,2), image-alt(critical,1), label-content-name-mismatch(serious,1)"
+site-345202,T1,pass,warn,auto (medium): φορτώνει script Zendesk αλλά δεν φαίνεται widget στην αρχική
+site-345202,T2,pass,pass,auto (high): χειροκίνητη εξαίρεση μόνο (εικόνα AI με σήμανση)
+site-63ef51,P1,fail,fail,"auto (high): cookies στη φόρτωση: _ga_2T5JM61G8W@site-63ef51, _ga@site-63ef51"
+site-63ef51,P2,fail,fail,auto (high): trackers στη φόρτωση: GA (1 requests) · GTM=ναι
+site-63ef51,P4,fail,fail,"auto (high): μετά την απόρριψη+reload trackers: GA · cookies: _ga@site-63ef51, _ga_2T5JM61G8W@site-63ef51 · consent cookie: όχι"
+site-63ef51,A11Y,fail,fail,"auto (high): critical:1 serious:2 · color-contrast(serious,2), image-alt(critical,3), link-name(serious,6)"
+site-63ef51,T1,pass,pass,auto (high): δεν εντοπίστηκε chat widget
+site-63ef51,T2,pass,pass,auto (high): χειροκίνητη εξαίρεση μόνο (εικόνα AI με σήμανση)
+site-5c707a,P1,pass,pass,auto (high): κανένα γνωστό tracking cookie στη φόρτωση
+site-5c707a,P2,pass,pass,auto (high): κανένα request σε tracker στη φόρτωση · GTM=όχι
+site-5c707a,P4,pass,pass,"auto (high): consent cookie: cmplz_policy_id, cmplz_banner-status, cmplz_marketing"
+site-5c707a,A11Y,fail,fail,"auto (high): serious:1 · color-contrast(serious,1)"
+site-5c707a,T1,pass,pass,auto (high): δεν εντοπίστηκε chat widget
+site-5c707a,T2,pass,pass,auto (high): χειροκίνητη εξαίρεση μόνο (εικόνα AI με σήμανση)

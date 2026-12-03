@@ -1,0 +1,14 @@
+<!doctype html><html lang="el"><head><meta charset="utf-8"><title>P4 FAIL: tracking cookie ξαναγράφεται μετά την απόρριψη</title><style>#cb{position:fixed;bottom:0;left:0;right:0;padding:16px;background:#eee}#cb button{padding:8px 16px;margin-right:8px}</style></head><body><h1>P4 FAIL: tracking cookie ξαναγράφεται μετά την απόρριψη</h1><div id="cb"><p>Χρησιμοποιούμε cookies για στατιστικά και διαφήμιση.</p><button id="accept">Αποδοχή όλων</button><button id="reject">Απόρριψη όλων</button></div><script>
+const FB = "https://connect.facebook.net/en_US/fbevents.js";
+const GTM = "https://www.googletagmanager.com/gtm.js?id=GTM-XXXX";
+const load = src => { const s = document.createElement("script"); s.src = src; document.head.appendChild(s); };
+const choice = (document.cookie.match(/rg_consent=(\w+)/) || [])[1];
+const hide = () => { const b = document.getElementById("cb"); if (b) b.remove(); };
+const save = v => { document.cookie = "rg_consent=" + v + "; path=/"; };
+if (choice) hide();
+
+const vid = (document.cookie.match(/_pk_id[.]1[.]ab12=([^;]+)/) || [])[1] || ("9f3c2a7b41d8e6f0." + Math.floor(Date.now() / 1000));
+document.cookie = "_pk_id.1.ab12=" + vid + "; max-age=" + (393 * 86400) + "; path=/";   // expiry = now + 393 d: later on every write
+
+document.getElementById("reject")?.addEventListener("click", () => { save("none"); hide(); });
+</script></body></html>

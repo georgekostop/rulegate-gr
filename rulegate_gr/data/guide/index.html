@@ -1,0 +1,882 @@
+<!doctype html>
+<html lang="el">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RuleGate GR Wiki</title>
+<meta name="description" content="Οδηγός χρήσης του RuleGate GR 0.3.0: εγκατάσταση, οθόνες, κανόνες, αποτελέσματα, γραμμή εντολών και CI.">
+<style>
+:root{
+  --bg:#f6f7fb; --surface:#fff; --surface-2:#f1f3f9; --text:#151a2d; --muted:#525a75; --faint:#7d84a0;
+  --border:#e3e6ef; --border-strong:#cfd4e3; --accent:#4f46e5; --accent-2:#6366f1; --accent-soft:#eef0ff; --on-accent:#fff;
+  --pass:#0f7a43; --pass-bg:#e3f6eb; --fail:#b42318; --fail-bg:#fde8e7; --warn:#935f00; --warn-bg:#fff4d6; --skip:#5b6275; --skip-bg:#eceef3;
+  --ann:#e11d74; --ann-soft:rgba(225,29,116,.12); --code-bg:#0f1426; --code-text:#e6e9f5;
+  --shadow:0 1px 2px rgba(16,24,40,.05),0 6px 20px rgba(16,24,40,.06);
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#0b0e1a; --surface:#121628; --surface-2:#191e34; --text:#e8eaf5; --muted:#a5abc6; --faint:#7d84a0;
+    --border:#252b45; --border-strong:#343b5c; --accent:#818cf8; --accent-2:#a5b4fc; --accent-soft:#1d2142; --on-accent:#0b0e1a;
+    --pass:#4ade80; --pass-bg:#11291c; --fail:#f87171; --fail-bg:#311416; --warn:#fbbf24; --warn-bg:#2e2410; --skip:#a5abc6; --skip-bg:#222842;
+    --ann:#ff4f9a; --ann-soft:rgba(255,79,154,.16); --code-bg:#070912;
+    --shadow:0 1px 2px rgba(0,0,0,.4),0 6px 20px rgba(0,0,0,.35);
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0b0e1a; --surface:#121628; --surface-2:#191e34; --text:#e8eaf5; --muted:#a5abc6; --faint:#7d84a0;
+  --border:#252b45; --border-strong:#343b5c; --accent:#818cf8; --accent-2:#a5b4fc; --accent-soft:#1d2142; --on-accent:#0b0e1a;
+  --pass:#4ade80; --pass-bg:#11291c; --fail:#f87171; --fail-bg:#311416; --warn:#fbbf24; --warn-bg:#2e2410; --skip:#a5abc6; --skip-bg:#222842;
+  --ann:#ff4f9a; --ann-soft:rgba(255,79,154,.16); --code-bg:#070912;
+  --shadow:0 1px 2px rgba(0,0,0,.4),0 6px 20px rgba(0,0,0,.35);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{margin:0;background:var(--bg);color:var(--text);font:15px/1.65 "Segoe UI",system-ui,-apple-system,Roboto,"Noto Sans",sans-serif;-webkit-font-smoothing:antialiased}
+a{color:var(--accent)}
+code,kbd,pre{font-family:"Cascadia Code",Consolas,ui-monospace,monospace;font-size:.88em}
+code{background:var(--surface-2);border:1px solid var(--border);border-radius:6px;padding:1px 6px}
+kbd{background:var(--surface);border:1px solid var(--border-strong);border-bottom-width:2px;border-radius:6px;padding:1px 6px;font-size:.82em}
+
+/* top bar */
+.top{position:sticky;top:0;z-index:30;display:flex;align-items:center;gap:14px;padding:12px 22px;background:color-mix(in srgb,var(--bg) 86%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--border)}
+.brand{display:flex;align-items:center;gap:10px;font-weight:700;font-size:16px;color:var(--text);text-decoration:none;white-space:nowrap}
+.brand svg{width:26px;height:26px}
+.ver{font-size:11.5px;font-weight:700;color:var(--accent);background:var(--accent-soft);border-radius:999px;padding:2px 8px}
+.search{flex:1;max-width:420px;margin-left:auto;position:relative}
+.search input{width:100%;padding:8px 12px 8px 34px;border:1px solid var(--border);border-radius:10px;background:var(--surface);color:var(--text);font:inherit;font-size:14px}
+.search input:focus{outline:2px solid var(--accent);outline-offset:1px}
+.search svg{position:absolute;left:10px;top:50%;transform:translateY(-50%);width:16px;height:16px;color:var(--faint)}
+.icon-btn{border:1px solid var(--border);background:var(--surface);color:var(--text);border-radius:10px;width:38px;height:38px;display:grid;place-items:center;cursor:pointer;flex:none}
+.icon-btn svg{width:18px;height:18px}
+.menu-btn{display:none}
+
+/* layout */
+.layout{display:grid;grid-template-columns:270px minmax(0,1fr);max-width:1380px;margin:0 auto}
+nav.side{position:sticky;top:63px;height:calc(100vh - 63px);overflow:auto;padding:22px 14px 40px 22px;border-right:1px solid var(--border)}
+nav.side h6{margin:18px 10px 6px;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--faint)}
+nav.side a{display:flex;gap:8px;align-items:center;padding:6px 10px;border-radius:8px;color:var(--muted);text-decoration:none;font-size:14px}
+nav.side a:hover{background:var(--surface-2);color:var(--text)}
+nav.side a.active{background:var(--accent-soft);color:var(--accent);font-weight:600}
+nav.side a .n{font-size:11px;color:var(--faint);width:18px;flex:none;text-align:right}
+nav.side a.hide{display:none}
+main{padding:28px 40px 80px;min-width:0}
+section.doc{max-width:980px;margin:0 auto 56px}
+section.doc.hide{display:none}
+h1{font-size:34px;line-height:1.2;margin:6px 0 12px;letter-spacing:-.01em}
+h2{font-size:24px;margin:0 0 6px;letter-spacing:-.005em;display:flex;align-items:center;gap:10px}
+h2 .tag{font-size:12px;font-weight:700;color:var(--accent);background:var(--accent-soft);padding:2px 8px;border-radius:999px}
+h3{font-size:17px;margin:26px 0 8px}
+p{margin:8px 0}
+.lead{font-size:17px;color:var(--muted);max-width:760px}
+.muted{color:var(--muted)}
+.small{font-size:13px}
+mark.hit{background:#fde68a;color:#111;border-radius:3px}
+
+/* hero */
+.hero{background:linear-gradient(135deg,var(--accent-soft),var(--surface));border:1px solid var(--border);border-radius:20px;padding:34px;box-shadow:var(--shadow)}
+.facts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:22px}
+.fact{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:14px}
+.fact b{display:block;font-size:22px}
+.fact span{font-size:13px;color:var(--muted)}
+
+/* cards and callouts */
+.card{background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:20px 22px;box-shadow:var(--shadow);margin:14px 0}
+.callout{border-radius:12px;padding:12px 16px;margin:14px 0;border:1px solid;display:flex;gap:12px}
+.callout svg{width:20px;height:20px;flex:none;margin-top:2px}
+.callout>div{min-width:0;flex:1}
+.callout.info{background:var(--accent-soft);border-color:color-mix(in srgb,var(--accent) 30%,transparent)}
+.callout.warn{background:var(--warn-bg);border-color:color-mix(in srgb,var(--warn) 35%,transparent)}
+.callout.law{background:var(--surface-2);border-color:var(--border)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+
+/* steps */
+ol.steps{list-style:none;padding:0;margin:14px 0;counter-reset:s}
+ol.steps>li{position:relative;padding:0 0 18px 48px;counter-increment:s}
+ol.steps>li::before{content:counter(s);position:absolute;left:0;top:0;width:32px;height:32px;border-radius:50%;background:var(--accent);color:var(--on-accent);display:grid;place-items:center;font-weight:700;font-size:14px}
+ol.steps>li::after{content:"";position:absolute;left:15px;top:36px;bottom:4px;width:2px;background:var(--border)}
+ol.steps>li:last-child::after{display:none}
+ol.steps b.t{display:block;font-size:15.5px}
+
+/* annotated figures */
+figure.ann{margin:16px 0 8px;display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:18px;align-items:start}
+figure.ann.wide{grid-template-columns:1fr}
+figure.ann.stack{grid-template-columns:1fr}
+figure.ann.stack .legend{grid-template-columns:repeat(2,minmax(0,1fr))}
+figure.ann.narrow{grid-template-columns:minmax(0,420px) minmax(0,1fr)}
+.shot{position:relative;border-radius:14px;overflow:hidden;border:1px solid var(--border-strong);box-shadow:var(--shadow);background:var(--surface);cursor:zoom-in;line-height:0}
+.shot img{width:100%;height:auto;display:block}
+.shot svg.ov{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.ov .box{fill:var(--ann-soft);stroke:var(--ann);stroke-width:2.5;opacity:.95;transition:opacity .15s,stroke-width .15s}
+.ov .arrow{stroke:var(--ann);stroke-width:2.5;fill:none;transition:opacity .15s}
+.ov .badge circle{fill:var(--ann);stroke:#fff;stroke-width:2.5}
+.ov .badge text{fill:#fff;font:700 15px "Segoe UI",system-ui,sans-serif;text-anchor:middle;dominant-baseline:central}
+.ov g.a{transition:opacity .15s}
+.ov.focus g.a{opacity:.18}
+.ov.focus g.a.on{opacity:1}
+.ov.focus g.a.on .box{stroke-width:4}
+.ov .badge{pointer-events:auto;cursor:pointer}
+.ov.off g.a{display:none}
+.legend{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.legend li{display:flex;gap:10px;align-items:flex-start;padding:10px 12px;border:1px solid var(--border);border-radius:12px;background:var(--surface);cursor:default;transition:border-color .15s,background .15s}
+.legend li.on{border-color:var(--ann);background:var(--ann-soft)}
+.legend .num{flex:none;width:24px;height:24px;border-radius:50%;background:var(--ann);color:#fff;font-weight:700;font-size:12.5px;display:grid;place-items:center;margin-top:1px}
+.legend b{display:block;font-size:14px}
+.legend span{font-size:13.5px;color:var(--muted)}
+figcaption{grid-column:1/-1;font-size:13px;color:var(--faint);margin-top:-6px;display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.tgl{font:inherit;font-size:12.5px;border:1px solid var(--border);background:var(--surface);color:var(--muted);border-radius:999px;padding:3px 10px;cursor:pointer}
+.tgl:hover{color:var(--text);border-color:var(--border-strong)}
+
+/* tabs */
+.tabs{display:flex;gap:4px;padding:4px;border:1px solid var(--border);border-radius:12px;background:var(--surface-2);width:max-content;max-width:100%;overflow:auto;margin:12px 0}
+.tabs button{border:0;background:transparent;color:var(--muted);font:inherit;font-size:14px;font-weight:600;padding:7px 14px;border-radius:9px;cursor:pointer;white-space:nowrap}
+.tabs button[aria-selected="true"]{background:var(--surface);color:var(--text);box-shadow:0 1px 3px rgba(0,0,0,.08)}
+.tabpanel[hidden]{display:none}
+
+/* status pills */
+.pill{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;font-weight:700;padding:3px 10px;border-radius:999px;white-space:nowrap}
+.pill::before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor}
+.pill.fail{color:var(--fail);background:var(--fail-bg)}
+.pill.warn{color:var(--warn);background:var(--warn-bg)}
+.pill.pass{color:var(--pass);background:var(--pass-bg)}
+.pill.skip{color:var(--skip);background:var(--skip-bg)}
+table{width:100%;border-collapse:collapse;font-size:14px;margin:12px 0;background:var(--surface);border:1px solid var(--border);border-radius:12px;overflow:hidden}
+th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--border);vertical-align:top}
+th{background:var(--surface-2);font-size:12.5px;text-transform:uppercase;letter-spacing:.04em;color:var(--muted)}
+tr:last-child td{border-bottom:0}
+.tablewrap{overflow-x:auto}
+
+/* rule explorer */
+.rules-pick{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;margin:14px 0}
+.rules-pick button{border:1px solid var(--border);background:var(--surface);border-radius:12px;padding:10px 8px;cursor:pointer;font:inherit;color:var(--text);text-align:left}
+.rules-pick button b{display:block;font-size:15px}
+.rules-pick button span{font-size:12px;color:var(--muted);line-height:1.3;display:block}
+.rules-pick button[aria-selected="true"]{border-color:var(--accent);background:var(--accent-soft)}
+.rule-view{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.rule-view .card{margin:0}
+.rule-view h4{margin:0 0 8px;font-size:12px;letter-spacing:.07em;text-transform:uppercase;color:var(--faint)}
+.rule-view ul{margin:0;padding-left:18px}
+.rule-view li{margin:3px 0}
+.outcome{display:grid;gap:8px}
+.outcome div{display:grid;grid-template-columns:150px 1fr;gap:10px;align-items:start;font-size:14px}
+
+/* before/after */
+.ba{position:relative;border-radius:14px;overflow:hidden;border:1px solid var(--border-strong);box-shadow:var(--shadow);user-select:none;line-height:0;touch-action:pan-y}
+.ba img{width:100%;display:block}
+.ba .after{position:absolute;inset:0;clip-path:inset(0 0 0 50%)}
+.ba .after img{height:100%;object-fit:cover}
+.ba .handle{position:absolute;top:0;bottom:0;left:50%;width:3px;background:#fff;box-shadow:0 0 0 1px rgba(0,0,0,.2);transform:translateX(-50%)}
+.ba .handle::after{content:"⟷";position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:40px;height:40px;border-radius:50%;background:#fff;color:#111;display:grid;place-items:center;font-size:18px;line-height:1;box-shadow:0 2px 10px rgba(0,0,0,.3)}
+.ba .lbl{position:absolute;top:12px;line-height:1.2;font-size:12.5px;font-weight:700;padding:5px 10px;border-radius:999px;color:#fff}
+.ba .lbl.l{left:12px;background:var(--fail)}
+.ba .lbl.r{right:12px;background:var(--pass)}
+.ba input[type=range]{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize;margin:0}
+.diffs{display:grid;gap:8px;margin-top:14px}
+.diff{display:grid;grid-template-columns:70px 1fr 1fr;gap:10px;align-items:start;background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:10px 12px;font-size:14px}
+.diff .rid{font-weight:700}
+.diff .b{color:var(--fail)} .diff .a{color:var(--pass)}
+
+/* flow diagram */
+.flow{display:flex;align-items:stretch;gap:0;flex-wrap:wrap;margin:16px 0}
+.flow .node{flex:1;min-width:150px;background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:14px;position:relative}
+.flow .node b{display:block;font-size:14.5px}
+.flow .node span{font-size:13px;color:var(--muted)}
+.flow .arr{display:grid;place-items:center;width:34px;color:var(--faint);font-size:22px}
+.flow .node.split{display:grid;gap:8px;background:transparent;border:0;padding:0}
+.flow .node.split div{border-radius:12px;padding:10px 12px;font-size:13.5px}
+.flow .ok{background:var(--pass-bg);color:var(--pass);font-weight:600}
+.flow .no{background:var(--fail-bg);color:var(--fail);font-weight:600}
+
+/* timeline stepper */
+.stepper{display:grid;grid-template-columns:260px 1fr;gap:16px;margin-top:12px}
+.stepper ol{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.stepper li button{width:100%;text-align:left;border:1px solid var(--border);background:var(--surface);border-radius:10px;padding:9px 12px;font:inherit;font-size:14px;color:var(--muted);cursor:pointer;display:flex;gap:10px;align-items:center}
+.stepper li button i{font-style:normal;width:22px;height:22px;border-radius:50%;background:var(--surface-2);display:grid;place-items:center;font-size:12px;font-weight:700;flex:none}
+.stepper li button[aria-selected="true"]{border-color:var(--accent);color:var(--text);background:var(--accent-soft)}
+.stepper li button[aria-selected="true"] i{background:var(--accent);color:var(--on-accent)}
+.stepper .pane{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:18px 20px;min-height:220px}
+.stepper .pane h4{margin:0 0 6px;font-size:16px}
+.stepper .rules-hit{margin-top:10px;display:flex;gap:6px;flex-wrap:wrap}
+.stepper .rules-hit span{font-size:12px;font-weight:700;padding:2px 8px;border-radius:999px;background:var(--accent-soft);color:var(--accent)}
+.stepper .nav{display:flex;gap:8px;margin-top:14px}
+.btn{border:1px solid var(--border);background:var(--surface);color:var(--text);font:inherit;font-size:13.5px;font-weight:600;padding:7px 14px;border-radius:10px;cursor:pointer}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+
+/* code */
+.code{position:relative;margin:10px 0}
+.code pre{margin:0;background:var(--code-bg);color:var(--code-text);border-radius:12px;padding:14px 16px;overflow:auto;line-height:1.55;font-size:13.5px}
+.code pre .c{color:#8b93b8}
+.code pre .ok{color:#4ade80} .code pre .no{color:#f87171}
+.code .copy{position:absolute;top:8px;right:8px;font:inherit;font-size:12px;border:1px solid #343b5c;background:#1b2038;color:#cfd4ee;border-radius:8px;padding:3px 9px;cursor:pointer}
+
+/* faq / glossary */
+details.faq{background:var(--surface);border:1px solid var(--border);border-radius:12px;margin:8px 0}
+details.faq summary{cursor:pointer;padding:12px 16px;font-weight:600;list-style:none;display:flex;justify-content:space-between;gap:10px}
+details.faq summary::-webkit-details-marker{display:none}
+details.faq summary::after{content:"+";color:var(--faint);font-size:20px;line-height:1}
+details.faq[open] summary::after{content:"−"}
+details.faq .a{padding:0 16px 14px;color:var(--muted)}
+dl.gloss{display:grid;grid-template-columns:200px 1fr;gap:0;margin:12px 0;background:var(--surface);border:1px solid var(--border);border-radius:12px;overflow:hidden}
+dl.gloss dt,dl.gloss dd{margin:0;padding:10px 14px;border-bottom:1px solid var(--border)}
+dl.gloss dt{font-weight:700;background:var(--surface-2)}
+dl.gloss .hide{display:none}
+
+/* three levels */
+.levels{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:14px 0}
+.level{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:16px;border-top:4px solid var(--accent)}
+.level:nth-child(2){border-top-color:var(--warn)}
+.level:nth-child(3){border-top-color:var(--fail)}
+.level b{display:block;font-size:15px;margin-bottom:4px}
+.level ul{margin:6px 0 0;padding-left:18px;font-size:14px;color:var(--muted)}
+
+/* lightbox */
+.lb{position:fixed;inset:0;z-index:80;background:rgba(5,8,18,.86);display:none;place-items:center;padding:24px;cursor:zoom-out}
+.lb.show{display:grid}
+.lb .shot{max-width:min(1600px,96vw);max-height:92vh;overflow:auto;cursor:zoom-out;box-shadow:none}
+.lb .shot img{max-height:none}
+
+.noresult{display:none;text-align:center;padding:60px 20px;color:var(--muted)}
+footer{max-width:980px;margin:0 auto;padding:24px 0 0;border-top:1px solid var(--border);font-size:13px;color:var(--faint)}
+
+@media (max-width:1100px){
+  figure.ann,figure.ann.narrow{grid-template-columns:1fr}
+  .rules-pick{grid-template-columns:repeat(3,1fr)}
+}
+@media (max-width:860px){
+  figure.ann.stack .legend{grid-template-columns:1fr}
+  .layout{grid-template-columns:1fr}
+  nav.side{position:fixed;top:63px;left:0;bottom:0;width:280px;background:var(--surface);z-index:40;transform:translateX(-100%);transition:transform .2s;height:auto;box-shadow:var(--shadow)}
+  nav.side.open{transform:none}
+  .menu-btn{display:grid}
+  main{padding:20px 16px 60px}
+  .facts{grid-template-columns:1fr 1fr}
+  .grid2,.grid3,.levels,.rule-view{grid-template-columns:1fr}
+  .stepper{grid-template-columns:1fr}
+  .outcome div{grid-template-columns:1fr}
+  dl.gloss{grid-template-columns:1fr}
+  dl.gloss dt{border-bottom:0}
+  .diff{grid-template-columns:50px 1fr}
+  .diff .a{grid-column:2}
+  h1{font-size:27px}
+  .hero{padding:22px}
+  .brand .sub{display:none}
+}
+@media (max-width:520px){ .rules-pick{grid-template-columns:repeat(2,1fr)} .search{max-width:none} }
+@media print{ .top,nav.side,.tgl,.copy{display:none} .layout{display:block} section.doc{break-inside:avoid-page} }
+
+/* paper and ink, as in the app */
+:root{--bg:#f3efe6;--surface:#fffdf8;--surface-2:#f7f2e8;--text:#1f1c17;--muted:#5f584c;--faint:#8b8273;--border:#e3dccd;--border-strong:#cbc1ad;
+  --accent:#1f4e79;--accent-2:#2b6296;--accent-soft:#e4ebf2;--on-accent:#fff;--pass:#2e6b3a;--pass-bg:#e4eedf;--fail:#a8321e;--fail-bg:#f5e1d9;
+  --warn:#8a6100;--warn-bg:#f5ead0;--skip:#6d665a;--skip-bg:#ebe5d8;--ann:#b4235a;--ann-soft:rgba(180,35,90,.10);--shadow:0 1px 0 rgba(60,45,20,.06)}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--bg:#16140f;--surface:#1e1b15;--surface-2:#25211a;--text:#ece6da;--muted:#b3aa98;--faint:#857d6e;
+  --border:#342f26;--border-strong:#474034;--accent:#8db4d9;--accent-2:#a9c7e4;--accent-soft:#1f2a35;--on-accent:#16140f;--pass:#8cc293;--pass-bg:#1c2a1d;
+  --fail:#e58b74;--fail-bg:#34201a;--warn:#e0b75a;--warn-bg:#2f2716;--skip:#b3aa98;--skip-bg:#29251e;--ann:#ff6fa3;--ann-soft:rgba(255,111,163,.14);--shadow:0 1px 0 rgba(0,0,0,.3)}}
+:root[data-theme="dark"]{--bg:#16140f;--surface:#1e1b15;--surface-2:#25211a;--text:#ece6da;--muted:#b3aa98;--faint:#857d6e;
+  --border:#342f26;--border-strong:#474034;--accent:#8db4d9;--accent-2:#a9c7e4;--accent-soft:#1f2a35;--on-accent:#16140f;--pass:#8cc293;--pass-bg:#1c2a1d;
+  --fail:#e58b74;--fail-bg:#34201a;--warn:#e0b75a;--warn-bg:#2f2716;--skip:#b3aa98;--skip-bg:#29251e;--ann:#ff6fa3;--ann-soft:rgba(255,111,163,.14);--shadow:0 1px 0 rgba(0,0,0,.3)}
+h1,h2,h3,.brand,.fact b,.level b,.stepper .pane h4{font-family:Georgia,Cambria,"Times New Roman",serif;letter-spacing:0}
+.hero{background:var(--surface);border-radius:10px}
+.card,.fact,.level,.legend li,.diff,details.faq,.stepper .pane,.flow .node,.rules-pick button,.stepper li button{border-radius:6px}
+.shot,.ba{border-radius:8px}
+.tabs,.tabs button,.btn,.search input,.icon-btn{border-radius:6px}
+nav.side h6{text-transform:none;letter-spacing:0;font-family:Georgia,serif;font-style:italic;font-size:13px}
+th{text-transform:none;letter-spacing:0;font-size:13px}
+.rule-view h4{text-transform:none;letter-spacing:0;font-family:Georgia,serif;font-style:italic;font-size:14px;color:var(--muted)}
+.ver{border-radius:4px;background:transparent;border:1px solid var(--border-strong);color:var(--muted)}
+.search{min-width:0}
+@media (max-width:520px){.top{gap:8px;padding:10px 12px}.brand .ver{display:none}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-shield" viewBox="0 0 32 32"><rect x="2.5" y="2.5" width="27" height="27" rx="4" fill="none" stroke="var(--accent)" stroke-width="2.2"/><rect x="6" y="6" width="20" height="20" rx="2" fill="var(--accent)"/><text x="16" y="22.2" text-anchor="middle" font-family="Georgia,serif" font-size="17" font-weight="700" fill="var(--on-accent)">§</text></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="m20 20-3.5-3.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+  <symbol id="i-moon" viewBox="0 0 24 24"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></symbol>
+  <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+  <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+  <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 11v5M12 8h.01" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+  <symbol id="i-warn" viewBox="0 0 24 24"><path d="M12 3 2 20h20L12 3Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M12 10v4M12 17h.01" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+  <symbol id="i-scale" viewBox="0 0 24 24"><path d="M12 3v18M5 21h14M6 7h12M6 7l-3 7a3 3 0 0 0 6 0L6 7Zm12 0-3 7a3 3 0 0 0 6 0l-3-7Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></symbol>
+</svg>
+
+<header class="top">
+  <button class="icon-btn menu-btn" id="menuBtn" type="button" aria-label="Μενού"><svg><use href="#i-menu"/></svg></button>
+  <a class="brand" href="#intro"><svg><use href="#i-shield"/></svg>RuleGate GR <span class="ver">v0.3.0</span><span class="sub muted" style="font-weight:500">Wiki</span></a>
+  <label class="search"><svg><use href="#i-search"/></svg><input id="q" type="search" placeholder="Αναζήτηση (π.χ. cookies, CI, Απόρριψη)…" aria-label="Αναζήτηση"></label>
+  <button class="icon-btn" id="themeBtn" type="button" aria-label="Εναλλαγή θέματος"><svg><use href="#i-moon"/></svg></button>
+</header>
+
+<div class="layout">
+<nav class="side" id="side" aria-label="Περιεχόμενα">
+  <h6>Ξεκίνημα</h6>
+  <a href="#intro"><span class="n">1</span>Τι είναι το RuleGate GR</a>
+  <a href="#install"><span class="n">2</span>Εγκατάσταση</a>
+  <a href="#tour"><span class="n">3</span>Η οθόνη με μια ματιά</a>
+  <h6>Ένας έλεγχος</h6>
+  <a href="#target"><span class="n">4</span>Τι θα ελέγξεις</a>
+  <a href="#advanced"><span class="n">5</span>Ρυθμίσεις για προχωρημένους</a>
+  <a href="#run"><span class="n">6</span>Πώς δουλεύει ο έλεγχος</a>
+  <a href="#results"><span class="n">7</span>Τα αποτελέσματα</a>
+  <a href="#details"><span class="n">8</span>Λεπτομέρειες κανόνα</a>
+  <a href="#report"><span class="n">9</span>Αναφορά, JSON και ιστορικό</a>
+  <h6>Κανόνες και δοκιμή</h6>
+  <a href="#rules"><span class="n">10</span>Οι 6 κανόνες</a>
+  <a href="#testsite"><span class="n">11</span>Το δοκιμαστικό My Domain Site</a>
+  <h6>Για προγραμματιστές</h6>
+  <a href="#cli"><span class="n">12</span>Γραμμή εντολών</a>
+  <a href="#ci"><span class="n">13</span>CI gate</a>
+  <h6>Κατανόηση</h6>
+  <a href="#limits"><span class="n">14</span>Όρια και ανθρώπινη κρίση</a>
+  <a href="#faq"><span class="n">15</span>Συχνές ερωτήσεις</a>
+  <a href="#glossary"><span class="n">16</span>Γλωσσάρι</a>
+</nav>
+
+<main id="content">
+<div class="noresult" id="noresult">Δεν βρέθηκε τίποτα για «<b id="noq"></b>». Δοκίμασε άλλη λέξη, π.χ. «cookie» ή «gate».</div>
+
+<!-- 1 -->
+<section class="doc" id="intro" data-title="Τι είναι το RuleGate GR">
+  <div class="hero">
+    <h1>RuleGate GR: έλεγχος συμμόρφωσης ιστοτόπων με κανόνες</h1>
+    <p class="lead">Ανοίγει έναν ιστότοπο όπως ένας νέος επισκέπτης, καταγράφει τι συμβαίνει <b>πριν</b> και <b>μετά</b> τη συναίνεση στα cookies, ελέγχει την προσβασιμότητα και αν ένα chatbot ή μια εικόνα AI δηλώνεται. Κάθε εύρημα συνοδεύεται από αποδεικτικό και παραπομπή σε άρθρο νόμου.</p>
+    <div class="facts">
+      <div class="fact"><b>6</b><span>κανόνες με νομική βάση (GDPR/ePrivacy, EAA, AI Act)</span></div>
+      <div class="fact"><b>15–60″</b><span>διάρκεια ενός ελέγχου</span></div>
+      <div class="fact"><b>0</b><span>AI στον έλεγχο: όλοι οι κανόνες είναι ντετερμινιστικοί</span></div>
+      <div class="fact"><b>exit 1</b><span>μπλοκάρει τη δημοσίευση στο CI όταν βρει ένδειξη</span></div>
+    </div>
+  </div>
+  <div class="callout info"><svg><use href="#i-scale"/></svg><div><b>Ένδειξη, όχι απόφαση.</b> Τα ευρήματα είναι <b>ενδείξεις παραβίασης</b> με παραπομπή σε άρθρο, όχι νομική γνώμη: την παραβίαση την κρίνει η αρμόδια αρχή ή ο νομικός. Το «Περνά» σημαίνει «δεν βρέθηκε αυτοματοποιήσιμη ένδειξη», όχι πιστοποίηση συμμόρφωσης.</div></div>
+  <h3>Δύο τρόποι χρήσης</h3>
+  <div class="grid2">
+    <div class="card"><b>Εφαρμογή για υπολογιστή</b><p class="muted small">Για όποιον θέλει να ελέγξει έναν ιστότοπο: γράφεις τη διεύθυνση, πατάς «Έλεγχος», διαβάζεις τα ευρήματα. Ενότητες 2–11.</p></div>
+    <div class="card"><b>Γραμμή εντολών και CI</b><p class="muted small">Για προγραμματιστές: ο ίδιος έλεγχος τρέχει αυτόματα σε κάθε αλλαγή του site και σταματά τη δημοσίευση αν βρει ένδειξη. Ενότητες 12–13.</p></div>
+  </div>
+</section>
+
+<!-- 2 -->
+<section class="doc" id="install" data-title="Εγκατάσταση">
+  <h2>Εγκατάσταση <span class="tag">Windows 10/11</span></h2>
+  <ol class="steps">
+    <li><b class="t">Άνοιξε το <code>RuleGateGR-Setup-0.3.0.exe</code></b>Ο installer δεν χρειάζεται δικαιώματα διαχειριστή· εγκαθιστά μόνο για τον τρέχοντα χρήστη.</li>
+    <li><b class="t">Αν εμφανιστεί «Τα Windows προστάτευσαν τον υπολογιστή σας»</b>Πάτα <kbd>Περισσότερες πληροφορίες</kbd> → <kbd>Εκτέλεση οπωσδήποτε</kbd>. Το μήνυμα (SmartScreen) εμφανίζεται επειδή ο installer δεν έχει ψηφιακή υπογραφή από αρχή πιστοποίησης. Ο εκδότης φαίνεται στις Ιδιότητες → Λεπτομέρειες: <i>Georgios Kostopoulos</i>.</li>
+    <li><b class="t">Ολοκλήρωσε τον οδηγό</b>Προαιρετικά συντόμευση στην επιφάνεια εργασίας. Στο τέλος η εφαρμογή ανοίγει μόνη της.</li>
+    <li><b class="t">Πρώτη φορά μόνο: «Εγκατάσταση Chromium»</b>Ο έλεγχος γίνεται μέσα σε Chromium (~150 MB). Αν λείπει, η εφαρμογή δείχνει κουμπί για λήψη με ένα κλικ. Χρειάζεται internet μόνο γι' αυτό.</li>
+  </ol>
+  <div class="callout law"><svg><use href="#i-info"/></svg><div>Για να επιβεβαιώσεις ότι το αρχείο είναι αυτό που σου στάλθηκε, σύγκρινε το SHA-256 του με αυτό που σου δόθηκε:
+    <div class="code"><button class="copy" type="button">Αντιγραφή</button><pre>Get-FileHash .\RuleGateGR-Setup-0.3.0.exe -Algorithm SHA256</pre></div></div></div>
+  <p class="muted small">Η εφαρμογή ανοίγει σε δικό της παράθυρο (Edge/Chrome σε λειτουργία εφαρμογής) και μιλά μόνο με τον υπολογιστή σου (127.0.0.1). Δεν στέλνει δεδομένα πουθενά.</p>
+</section>
+
+<!-- 3 -->
+<section class="doc" id="tour" data-title="Η οθόνη με μια ματιά">
+  <h2>Η οθόνη με μια ματιά</h2>
+  <p class="muted">Πέρασε το ποντίκι πάνω από κάθε αριθμό (ή από τη λίστα δεξιά) για να φωτιστεί το αντίστοιχο σημείο. Κλικ στην εικόνα για μεγέθυνση.</p>
+  <figure class="ann" data-img="01_welcome" data-items='[
+    ["tabs","r","Τι θα ελέγξεις","Ιστότοπος στο internet, φάκελος με site στον υπολογιστή σου, ή το ενσωματωμένο δοκιμαστικό site."],
+    ["url","r","Διεύθυνση","Γράψε π.χ. www.example.gr. Το https:// μπαίνει μόνο του."],
+    ["adv","r","Ρυθμίσεις για προχωρημένους","Σελίδες, αναμονή, κινητό, subdomains και ποιος έχει το site. Τα προεπιλεγμένα αρκούν."],
+    ["run","r","Έλεγχος","Ξεκινά τον έλεγχο. Διαρκεί συνήθως 15–60 δευτερόλεπτα."],
+    ["hist","r","Πρόσφατοι έλεγχοι","Κάθε έλεγχος αποθηκεύεται. Κλικ σε έναν για να τον ξαναδείς."],
+    ["cards","t","Οι 6 κανόνες","Τι ελέγχει κάθε κανόνας και σε ποιο άρθρο στηρίζεται."],
+    ["try","b","Δοκίμασέ το","Τρέχει τον έλεγχο στο δοκιμαστικό site, χωρίς να χρειαστεί διεύθυνση."],
+    ["guide","b","Πώς δουλεύει","Ανοίγει αυτόν τον οδηγό, στην ενότητα «Πώς δουλεύει ο έλεγχος»."],
+    ["theme","l","Θέμα","Φωτεινό ή σκοτεινό."]
+  ]'></figure>
+</section>
+
+<!-- 4 -->
+<section class="doc" id="target" data-title="Τι θα ελέγξεις">
+  <h2>Τι θα ελέγξεις: τρεις επιλογές</h2>
+  <div class="tabs" role="tablist" data-tabs="target">
+    <button role="tab" aria-selected="true" data-p="t-url" type="button">Ιστότοπος</button>
+    <button role="tab" aria-selected="false" data-p="t-dir" type="button">Φάκελος</button>
+    <button role="tab" aria-selected="false" data-p="t-demo" type="button">Δοκιμή</button>
+  </div>
+  <div class="tabpanel" id="t-url">
+    <figure class="ann narrow" data-img="04_tab_url" data-items='[["url","b","Διεύθυνση ιστοτόπου","Οποιοσδήποτε δημόσιος ιστότοπος. Πάτα Enter ή «Έλεγχος»."]]'></figure>
+    <p>Ο έλεγχος ανοίγει τη σελίδα σε Chromium <b>όπως ένας νέος επισκέπτης</b> (χωρίς cookies, χωρίς ιστορικό), περιμένει χωρίς να πατήσει τίποτα, και μετά πατά «Απόρριψη» στο banner, αν υπάρχει.</p>
+  </div>
+  <div class="tabpanel" id="t-dir" hidden>
+    <figure class="ann narrow" data-img="05_tab_dir" data-items='[["dir","b","Φάκελος με index.html","Ένα στατικό site στον υπολογιστή σου, πριν το ανεβάσεις."],["pick","b","Επιλογή…","Ανοίγει παράθυρο για να διαλέξεις τον φάκελο."]]'></figure>
+    <p>Χρήσιμο <b>πριν τη δημοσίευση</b>: η εφαρμογή σερβίρει τον φάκελο τοπικά (127.0.0.1) και τον ελέγχει σαν να ήταν online. Έτσι βρίσκεις τα προβλήματα πριν τα δει ο επισκέπτης.</p>
+  </div>
+  <div class="tabpanel" id="t-demo" hidden>
+    <figure class="ann narrow" data-img="03_demo_tab" data-items='[["before", "r", "1. Με λάθη", "Το site όπως θα το έφτιαχνε κάποιος που δεν ξέρει τους κανόνες. Αναμένονται ενδείξεις σε Cookies, Trackers, Προσβασιμότητα, Chatbot AI."], ["after", "r", "2. Διορθωμένο", "Το ίδιο site με τα λάθη διορθωμένα. Αναμένεται να περάσει όλους τους κανόνες."]]'></figure>
+    <p>Το <b>My Domain Site</b> είναι φανταστικό e-shop καφέ που συνοδεύει το εργαλείο. Τρέχει τοπικά, χωρίς internet. Δες την <a href="#testsite">ενότητα 11</a> για τη σύγκριση.</p>
+  </div>
+</section>
+
+<!-- 5 -->
+<section class="doc" id="advanced" data-title="Ρυθμίσεις για προχωρημένους">
+  <h2>Ρυθμίσεις για προχωρημένους</h2>
+  <p class="muted">Ανοίγουν με κλικ στο «Ρυθμίσεις για προχωρημένους». Για έναν απλό έλεγχο δεν χρειάζεται να αλλάξεις τίποτα.</p>
+  <figure class="ann narrow" data-img="02_advanced" data-items='[
+    ["pages", "t", "Σελίδες", "1 = μόνο η αρχική. Με μεγαλύτερο αριθμό ελέγχονται και άλλες σελίδες του ίδιου site για προσβασιμότητα (σεβόμενο το robots.txt)."],
+    ["settle", "t", "Αναμονή (ms)", "Πόσο περιμένει μετά τη φόρτωση: 3000 ms = 3 δευτ. Αύξησέ το για αργά sites."],
+    ["mobile", "l", "Προβολή κινητού", "Ανοίγει τη σελίδα σαν κινητό (390×844, αφή)."],
+    ["subs", "l", "Subdomains", "Π.χ. το shop.site.gr μετρά ως μέρος του www.site.gr."],
+    ["scope", "t", "Ποιος έχει το site;", "Ο νόμος για την προσβασιμότητα ισχύει μόνο για δημόσιους φορείς και ορισμένες επιχειρήσεις. Η επιλογή αλλάζει αν το A11Y μπλοκάρει ή μόνο προειδοποιεί."]
+  ]'></figure>
+  <h3>«Ποιος έχει το site;» και τι αλλάζει</h3>
+  <div class="callout law"><svg><use href="#i-scale"/></svg><div><b>Γιατί το δηλώνει άνθρωπος.</b> Η υποχρέωση προσβασιμότητας δεν ισχύει για όλους: ο ν. 4727/2020 αφορά τους δημόσιους φορείς, ο ν. 4994/2022 (EAA) ορισμένες επιχειρήσεις όπως τα e-shop, και ένα προσωπικό site δεν έχει υποχρέωση. Ο κώδικας βλέπει τη σελίδα, όχι ποιος είναι ο φορέας· η υπαγωγή στον νόμο είναι νομική κρίση. Γι' αυτό το εργαλείο <b>δεν μαντεύει</b>: τη δήλωση την κάνει όποιος ξέρει το site, και το ίδιο λάθος προσβασιμότητας είτε μπλοκάρει (ένδειξη παραβίασης) είτε μένει προειδοποίηση.</div></div>
+  <div class="tablewrap"><table>
+    <tr><th>Επιλογή</th><th>Νόμος</th><th>Το A11Y με ενδείξεις…</th></tr>
+    <tr><td>Δεν δηλώνω</td><td>άγνωστο: το εργαλείο δεν μαντεύει</td><td><span class="pill warn">Προειδοποίηση</span> με υπόδειξη τι μοιάζει να είναι το site</td></tr>
+    <tr><td>Δημόσιος φορέας</td><td>Οδηγία 2016/2102, ν. 4727/2020</td><td><span class="pill fail">Ένδειξη παραβίασης</span> μπλοκάρει</td></tr>
+    <tr><td>Ιδιωτική επιχείρηση, e-shop</td><td>Οδηγία 2019/882 (EAA), ν. 4994/2022</td><td><span class="pill fail">Ένδειξη παραβίασης</span> μπλοκάρει</td></tr>
+    <tr><td>Κανένας από τους δύο</td><td>καμία υποχρέωση WCAG</td><td><span class="pill warn">Προειδοποίηση</span>, καλή πρακτική</td></tr>
+  </table></div>
+</section>
+
+<!-- 6 -->
+<section class="doc" id="run" data-title="Πώς δουλεύει ο έλεγχος">
+  <h2>Πώς δουλεύει ο έλεγχος</h2>
+  <p>Ο έλεγχος μιμείται έναν <b>νέο επισκέπτη</b>: ανοίγει τη σελίδα χωρίς cookies και χωρίς να πατήσει τίποτα, καταγράφει ό,τι γίνεται <b>πριν</b> τη συναίνεση, μετά πατά «Απόρριψη» και ελέγχει αν η επιλογή γίνεται σεβαστή. Στο τέλος κάθε κανόνας κρίνει τα καταγεγραμμένα γεγονότα με ρητά κριτήρια, και κάθε εύρημα συνδέεται με άρθρο νόμου.</p>
+  <figure class="ann" data-img="06_running" data-items='[["ring","l","Χρόνος","Μετρά τα δευτερόλεπτα. Όριο ασφαλείας: 300 δευτ., μετά ο έλεγχος σταματά."]]'></figure>
+  <p>Όσο τρέχει, βλέπεις έναν μετρητή χρόνου. Ο έλεγχος ακολουθεί πάντα την ίδια σειρά. Διάλεξε ένα βήμα για να δεις τι γίνεται και ποιος κανόνας το χρησιμοποιεί:</p>
+  <div class="stepper" id="stepper"></div>
+</section>
+
+<!-- 7 -->
+<section class="doc" id="results" data-title="Τα αποτελέσματα">
+  <h2>Τα αποτελέσματα</h2>
+  <figure class="ann" data-img="07_result_blocked" data-items='[
+    ["hero","l","Η ετυμηγορία","«Gate: blocked» = υπάρχει ένδειξη σε κανόνα που μπλοκάρει. Από κάτω οι κανόνες που φταίνε."],
+    ["acts","b","Αναφορά HTML και JSON","Αποθήκευση της αναφοράς για αρχείο ή αποστολή."],
+    ["stats","b","Σύνοψη","Πόσοι κανόνες έχουν ένδειξη, προειδοποίηση, περνούν, ή δεν ελέγχθηκαν."],
+    ["toggle","l","Άνοιγμα όλων","Ανοίγει όλες τις κάρτες κανόνων μαζί."],
+    ["p1","l","Κάρτα κανόνα","Κλικ για ευρήματα και νομική βάση. Η πρώτη κάρτα με ένδειξη ανοίγει μόνη της."],
+    ["pill","l","Κατάσταση","Το χρώμα δείχνει το αποτέλεσμα του κανόνα."],
+    ["hist","r","Ιστορικό","Κάθε τελεία είναι ένας κανόνας: κόκκινη = ένδειξη, πράσινη = περνά, γκρι = δεν ελέγχθηκε."]
+  ]'></figure>
+  <h3>Τι σημαίνει κάθε κατάσταση</h3>
+  <div class="tablewrap"><table>
+    <tr><th>Κατάσταση</th><th>Σημασία</th><th>Τι κάνεις</th></tr>
+    <tr><td><span class="pill fail">Ένδειξη παραβίασης</span></td><td>Βρέθηκε σκληρό αποδεικτικό (π.χ. cookie του Google Analytics πριν τη συναίνεση).</td><td>Διόρθωσέ το ή ζήτα νομική γνώμη.</td></tr>
+    <tr><td><span class="pill warn">Προειδοποίηση</span></td><td>Κάτι που χρειάζεται ανθρώπινη κρίση (π.χ. cookie πρώτου μέρους χωρίς αναγνωριστικό).</td><td>Έλεγξέ το με το μάτι.</td></tr>
+    <tr><td><span class="pill pass">Περνά</span></td><td>Δεν βρέθηκε αυτοματοποιήσιμη ένδειξη.</td><td>Τίποτα· δεν είναι πιστοποίηση.</td></tr>
+    <tr><td><span class="pill skip">Δεν ελέγχθηκε</span></td><td>Ο κανόνας δεν μπορούσε να εφαρμοστεί (π.χ. P4 όταν δεν υπάρχει κουμπί «Απόρριψη»).</td><td>Δες γιατί στην κάρτα του.</td></tr>
+  </table></div>
+  <p>Η <b>σοβαρότητα</b> λέει τι κάνει μια ένδειξη στο gate: <b>«μπλοκάρει το gate»</b> (P1, P2, P4, T1, και A11Y όταν ισχύει νόμος) ή <b>«προειδοποίηση»</b> (T2, A11Y χωρίς δήλωση).</p>
+  <figure class="ann" data-img="11_result_passed" data-items='[["hero","b","Gate: passed","Δεν βρέθηκε αυτοματοποιήσιμη ένδειξη. Το site μπορεί να δημοσιευτεί."],["stats","b","Όλα πράσινα","Και οι 6 κανόνες περνούν."]]'><figcaption>Το ίδιο site μετά τη διόρθωση.</figcaption></figure>
+</section>
+
+<!-- 8 -->
+<section class="doc" id="details" data-title="Λεπτομέρειες κανόνα">
+  <h2>Λεπτομέρειες κανόνα</h2>
+  <p class="muted">Κάθε κάρτα έχει δύο μέρη: τα <b>ευρήματα</b> (τι ακριβώς βρέθηκε, με αποδεικτικό) και τη <b>νομική βάση</b> (σε ποια άρθρα στηρίζεται ο κανόνας).</p>
+  <div class="tabs" role="tablist" data-tabs="details">
+    <button role="tab" aria-selected="true" data-p="d-p1" type="button">P1 cookies</button>
+    <button role="tab" aria-selected="false" data-p="d-law" type="button">Νόμοι αυτολεξεί</button>
+    <button role="tab" aria-selected="false" data-p="d-a11y" type="button">A11Y</button>
+    <button role="tab" aria-selected="false" data-p="d-t1" type="button">T1 chatbot</button>
+    <button role="tab" aria-selected="false" data-p="d-p4" type="button">P4 «δεν ελέγχθηκε»</button>
+  </div>
+  <div class="tabpanel" id="d-p1"><figure class="ann" data-img="08_rule_open" data-items='[["pill","l","Ένδειξη παραβίασης","Ο κανόνας βρήκε σκληρό αποδεικτικό."],["find","b","Εύρημα και γιατί","Κάτω από κάθε εύρημα: το συμπέρασμα (ένδειξη παραβίασης, θέλει κρίση, επιτρέπεται), μία πρόταση για το γιατί, και η ακριβής πρόταση του κάθε νόμου από την οποία βγαίνει. Κλικ στην πρόταση ανοίγει το άρθρο με αυτήν φωτισμένη."],["law","t","Νομική βάση","Κάτω από κάθε γραμμή, ετικέτες για κάθε διάταξη. Η τελεία δείχνει το αποτέλεσμα: κόκκινη = λείπει, πορτοκαλί = θέλει κρίση, πράσινη = τηρήθηκε."]]'></figure></div>
+  <div class="tabpanel" id="d-law" hidden>
+    <figure class="ann" data-img="08b_law_bubble" data-items='[
+      ["chip","b","Ετικέτα νόμου","Κλικ ανοίγει το bubble. Το βελάκι δίπλα ανοίγει την πηγή (EUR-Lex, ΑΠΔΠΧ, βάση νομοθεσίας)."],
+      ["gap","l","Τι έλειπε","Μία πρόταση από τα πραγματικά ευρήματα: εδώ ποια cookies γράφτηκαν πριν από κάθε κλικ."],
+      ["mark","r","Η φράση που ελέγχει ο κανόνας","Υπογραμμισμένη μέσα στο κείμενο του νόμου, όπως είναι αυτολεξεί."],
+      ["judge","r","Περιθώριο κρίσης","Το σημείο της διάταξης που δεν κρίνει ο κώδικας (π.χ. «απολύτως αναγκαία», «προφανές»)."],
+      ["src","l","Πηγή","Από πού είναι το κείμενο και πότε ανακτήθηκε· το κουμπί ανοίγει το πρωτότυπο."]
+    ]'></figure>
+    <p class="small muted">Τα κείμενα είναι αυτολεξεί: από το EUR-Lex (επίσημο ελληνικό κείμενο) για GDPR, ePrivacy, AI Act, EAA και Οδηγία 2016/2102· από βάση νομοθεσίας (taxheaven.gr) για τους ν. 3471/2006, 4994/2022 και 4727/2020· από το επίσημο PDF της ΑΠΔΠΧ για τις Συστάσεις 1/2020. Τα ίδια μπαίνουν και στην αναφορά HTML, ως πτυσσόμενα πλαίσια κάτω από κάθε κανόνα.</p>
+  </div>
+  <div class="tabpanel" id="d-a11y" hidden><figure class="ann" data-img="09_rule_a11y" data-items='[["callout","b","Ποιος νόμος ισχύει","Εδώ το site δηλώνει ότι είναι e-shop (a11y_scope: eaa), άρα ισχύει ο ν. 4994/2022."],["find","t","Το εύρημα του axe-core","Εικόνες χωρίς εναλλακτικό κείμενο, με την αλυσίδα WCAG 1.1.1 → EN 301 549 §9.1.1.1."]]'></figure></div>
+  <div class="tabpanel" id="d-t1" hidden><figure class="ann" data-img="09b_rule_t1" data-items='[["find","b","Chatbot χωρίς ένδειξη AI","Ανοιχτό παράθυρο συνομιλίας χωρίς ορατή ένδειξη ότι απαντά AI (AI Act 50(1), 50(5))."]]'></figure></div>
+  <div class="tabpanel" id="d-p4" hidden><figure class="ann" data-img="09c_rule_p4" data-items='[["pill","l","Δεν ελέγχθηκε","Το banner δεν έχει κουμπί «Απόρριψη», άρα δεν μπορεί να ελεγχθεί τι γίνεται μετά την απόρριψη. Δεν είναι ένδειξη παραβίασης."]]'></figure></div>
+  <h3>Στοιχεία σάρωσης και «Τι δεν ελέγχθηκε»</h3>
+  <figure class="ann" data-img="10_meta" data-items='[["meta","r","Στοιχεία σάρωσης","Ποιες σελίδες ελέγχθηκαν, τι banner βρέθηκε, αν πατήθηκε «Απόρριψη», πόσα requests έγιναν πριν και μετά."],["not","r","Τι δεν ελέγχθηκε","Η λίστα με ό,τι δεν μπορεί να δει ένα αυτόματο εργαλείο. Είναι μέρος κάθε αναφοράς."]]'></figure>
+</section>
+
+<!-- 9 -->
+<section class="doc" id="report" data-title="Αναφορά, JSON και ιστορικό">
+  <h2>Αναφορά HTML, JSON και ιστορικό</h2>
+  <div class="grid3">
+    <div class="card"><b>Αναφορά HTML</b><p class="small muted">Ένα αυτόνομο αρχείο που ανοίγει σε κάθε browser. Για αρχείο, εκτύπωση ή αποστολή σε νομικό.</p></div>
+    <div class="card"><b>JSON</b><p class="small muted">Τα ίδια δεδομένα για μηχανές: για σύγκριση ελέγχων ή εισαγωγή σε άλλο εργαλείο.</p></div>
+    <div class="card"><b>Φάκελος</b><p class="small muted">Όλα αποθηκεύονται στο <code>Έγγραφα\RuleGateGR</code>. Το κουμπί «Φάκελος» τον ανοίγει.</p></div>
+  </div>
+  <figure class="ann wide" data-img="12_report_html" data-items='[]'><figcaption>Η αναφορά HTML: σύνοψη ανά κανόνα και μετά τα ευρήματα με τη νομική βάση.</figcaption></figure>
+  <figure class="ann" data-img="13_dark" data-items='[["theme","l","Σκοτεινό θέμα","Ένα κλικ αλλάζει θέμα· η επιλογή θυμάται."]]'></figure>
+</section>
+
+<!-- 10 -->
+<section class="doc" id="rules" data-title="Οι 6 κανόνες">
+  <h2>Οι 6 κανόνες</h2>
+  <p class="muted">Διάλεξε κανόνα για να δεις τι ελέγχει, πότε βγάζει κάθε αποτέλεσμα, σε ποια άρθρα στηρίζεται και πώς διορθώνεται.</p>
+  <div class="rules-pick" id="rulesPick" role="tablist"></div>
+  <div id="ruleView" class="rule-view"></div>
+</section>
+
+<!-- 11 -->
+<section class="doc" id="testsite" data-title="Το δοκιμαστικό My Domain Site">
+  <h2>Το δοκιμαστικό My Domain Site</h2>
+  <p>Ένα <b>φανταστικό</b> e-shop καφέ σε δύο εκδοχές, για να δεις τι πιάνει κάθε κανόνας χωρίς να σαρώσεις πραγματικό site. Σύρε τη διαχωριστική γραμμή για να συγκρίνεις.</p>
+  <div class="ba" id="ba">
+    <img src="img/14_site_before.png" alt="Η εκδοχή με λάθη: banner χωρίς κουμπί Απόρριψη και ανοιχτό chat χωρίς ένδειξη AI">
+    <div class="after"><img src="img/14_site_after.png" alt="Η διορθωμένη εκδοχή: banner με Απόρριψη όλων και chat με ένδειξη Εικονικός βοηθός (AI)"></div>
+    <div class="handle" id="baHandle"></div>
+    <span class="lbl l">1. Με λάθη</span><span class="lbl r">2. Διορθωμένο</span>
+    <input type="range" min="0" max="100" value="50" id="baRange" aria-label="Σύγκριση πριν και μετά">
+  </div>
+  <div class="diffs">
+    <div class="diff"><span class="rid">P1</span><span class="b">✗ Google Analytics γράφει _ga/_gid με το που ανοίγει η σελίδα</span><span class="a">✓ Τα scripts φορτώνουν μόνο μετά το «Αποδοχή όλων»</span></div>
+    <div class="diff"><span class="rid">P2</span><span class="b">✗ Requests σε Google Analytics και Meta Pixel πριν τη συναίνεση</span><span class="a">✓ Κανένα request σε tracker πριν τη συναίνεση</span></div>
+    <div class="diff"><span class="rid">P4</span><span class="b">– Δεν ελέγχεται: το banner έχει μόνο «Ρυθμίσεις» και «Αποδοχή όλων»</span><span class="a">✓ Ισότιμο «Απόρριψη όλων»· μετά την απόρριψη δεν φορτώνει τίποτα</span></div>
+    <div class="diff"><span class="rid">A11Y</span><span class="b">✗ Εικόνες προϊόντων χωρίς alt</span><span class="a">✓ Περιγραφή σε κάθε εικόνα</span></div>
+    <div class="diff"><span class="rid">T1</span><span class="b">✗ «Βοηθός My Domain Site» ανοιχτός, χωρίς ένδειξη AI</span><span class="a">✓ «Εικονικός βοηθός (AI)» ήδη στο κουμπί</span></div>
+    <div class="diff"><span class="rid">T2</span><span class="b">✓ Καμία εικόνα με σήμανση AI</span><span class="a">✓ Καμία εικόνα με σήμανση AI</span></div>
+  </div>
+  <p class="small muted">Δικό σου σενάριο: αντίγραψε τον φάκελο <code>demo_repo\site-fixed</code>, άλλαξε ό,τι θέλεις (π.χ. βγάλε ένα <code>alt</code>) και έλεγξέ τον από την καρτέλα «Φάκελος».</p>
+  <h3>Τα σημεία που κοιτάζει το εργαλείο</h3>
+  <div class="tabs" role="tablist" data-tabs="sites">
+    <button role="tab" aria-selected="true" data-p="s-before" type="button">1. Με λάθη</button>
+    <button role="tab" aria-selected="false" data-p="s-after" type="button">2. Διορθωμένο</button>
+  </div>
+  <div class="tabpanel" id="s-before"><figure class="ann" data-img="14_site_before" data-items='[["banner","t","Banner cookies","Υπάρχει, αλλά τα cookies έχουν ήδη γραφτεί πριν το δει ο επισκέπτης (P1, P2)."],["settings","b","Χωρίς «Απόρριψη»","Μόνο «Ρυθμίσεις» και «Αποδοχή όλων». Το P4 δεν μπορεί να ελεγχθεί."],["chat","t","Chatbot","Ανοιχτό παράθυρο συνομιλίας που δεν λέει ότι απαντά AI (T1)."]]'></figure></div>
+  <div class="tabpanel" id="s-after" hidden><figure class="ann" data-img="14_site_after" data-items='[["banner","t","Banner cookies","Τίποτα δεν φορτώνει πριν την επιλογή του επισκέπτη."],["reject","b","«Απόρριψη όλων»","Ισότιμο με το «Αποδοχή όλων»· το P4 ελέγχει ότι γίνεται σεβαστό."],["chat","t","«Εικονικός βοηθός (AI)»","Η ένδειξη φαίνεται πριν την πρώτη αλληλεπίδραση (AI Act 50(5))."]]'></figure></div>
+</section>
+
+<!-- 12 -->
+<section class="doc" id="cli" data-title="Γραμμή εντολών">
+  <h2>Γραμμή εντολών</h2>
+  <p>Ο installer βάζει και το <code>RuleGateGR-cli.exe</code>. Από τον πηγαίο κώδικα: <code>poetry install --all-extras</code> και <code>poetry run rulegate-gr …</code>.</p>
+  <div class="grid2">
+    <div class="card"><b><code>scan</code></b><p class="small muted">Έλεγχος και αναφορά. Τελειώνει πάντα με exit 0.</p></div>
+    <div class="card"><b><code>gate</code></b><p class="small muted">Ο ίδιος έλεγχος ως «πύλη»: exit 1 αν κάποιος κανόνας που μπλοκάρει έχει ένδειξη.</p></div>
+  </div>
+  <div class="code"><button class="copy" type="button">Αντιγραφή</button><pre><span class="c"># έλεγχος ενός ιστοτόπου, με αναφορές</span>
+rulegate-gr scan https://www.example.gr/ --pages 3 --json report.json --html report.html
+
+<span class="c"># τα δοκιμαστικά sites της εφαρμογής, χωρίς διαδρομές: before (με λάθη), after (διορθωμένο)</span>
+rulegate-gr gate --demo before
+
+<span class="c"># έλεγχος στατικού site από φάκελο, ως πύλη</span>
+rulegate-gr gate --serve site --pages 2
+
+<span class="no">GATE: BLOCKED (P1, P2, A11Y, T1) → exit 1</span></pre></div>
+  <h3>Οι πιο χρήσιμες επιλογές</h3>
+  <div class="tablewrap"><table>
+    <tr><th>Επιλογή</th><th>Τι κάνει</th></tr>
+    <tr><td><code>--serve DIR</code></td><td>Σερβίρει τον φάκελο στο 127.0.0.1 και τον ελέγχει.</td></tr>
+    <tr><td><code>--demo NAME</code></td><td>Ελέγχει ένα από τα 2 δοκιμαστικά sites που συνοδεύουν το εργαλείο (before με λάθη, after διορθωμένο), με τις δικές του ρυθμίσεις, χωρίς internet.</td></tr>
+    <tr><td><code>--pages N</code></td><td>Έως N σελίδες του ίδιου site για προσβασιμότητα (προεπιλογή 1).</td></tr>
+    <tr><td><code>--mobile</code></td><td>Προβολή κινητού (390×844, αφή).</td></tr>
+    <tr><td><code>--include-subdomains</code></td><td>Το shop.site.gr μετρά ως μέρος του www.site.gr.</td></tr>
+    <tr><td><code>--settle ms</code></td><td>Αναμονή μετά τη φόρτωση (προεπιλογή 3000).</td></tr>
+    <tr><td><code>--scope public|eaa|none</code></td><td>Ποιος έχει το site, όπως το «Ποιος έχει το site;» της εφαρμογής: δημόσιος φορέας, e-shop, κανένας από τους δύο.</td></tr>
+    <tr><td><code>--config FILE</code></td><td>Προαιρετικό αρχείο rulegate.yml, μόνο για ειδικές ρυθμίσεις (δες «CI gate»).</td></tr>
+    <tr><td><code>--json / --html FILE</code></td><td>Αναφορές σε αρχείο.</td></tr>
+    <tr><td><code>--runs N</code></td><td>N επαναλήψεις και πλειοψηφία ανά κανόνα, για ασταθή sites.</td></tr>
+  </table></div>
+  <h3>Κωδικοί εξόδου</h3>
+  <div class="tablewrap"><table>
+    <tr><th>Exit</th><th>Σημασία</th></tr>
+    <tr><td><code>0</code></td><td>GATE: PASSED, καμία ένδειξη σε κανόνα που μπλοκάρει.</td></tr>
+    <tr><td><code>1</code></td><td>GATE: BLOCKED, μία ή περισσότερες ενδείξεις.</td></tr>
+    <tr><td><code>2</code></td><td>Δεν αξιολογήθηκε: το site δεν φόρτωσε, ξεπεράστηκε το χρονικό όριο, ή εμφανίστηκε σελίδα ελέγχου bot. Ξεχωριστό από το 1, ώστε το CI να ξεχωρίζει «απρόσιτο» από «μη συμμορφούμενο».</td></tr>
+  </table></div>
+</section>
+
+<!-- 13 -->
+<section class="doc" id="ci" data-title="CI gate">
+  <h2>CI gate</h2>
+  <p><b>CI</b> (Continuous Integration) σημαίνει ότι σε κάθε αλλαγή του κώδικα ένας server ξαναφτιάχνει και ελέγχει το site αυτόματα. Με το RuleGate GR στο CI, η συμμόρφωση γίνεται <b>προϋπόθεση δημοσίευσης</b>: αν βρεθεί ένδειξη, η αλλαγή δεν βγαίνει online.</p>
+  <div class="flow" aria-label="Ροή CI gate">
+    <div class="node"><b>1. Αλλαγή</b><span>ο developer κάνει push στο GitHub</span></div>
+    <div class="arr">→</div>
+    <div class="node"><b>2. CI</b><span>το GitHub Actions στήνει Chromium</span></div>
+    <div class="arr">→</div>
+    <div class="node"><b>3. rulegate-gr gate</b><span>οι 6 κανόνες στο site</span></div>
+    <div class="arr">→</div>
+    <div class="node split"><div class="ok">exit 0 → δημοσίευση</div><div class="no">exit 1 → σταματά, με αναφορά</div></div>
+  </div>
+  <h3>Παράδειγμα workflow (GitHub Actions)</h3>
+  <div class="code"><button class="copy" type="button">Αντιγραφή</button><pre>name: RuleGate GR
+on: [push, pull_request]
+jobs:
+  gate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: |
+          pip install "git+https://github.com/georgekostop/rulegate-gr.git"
+          playwright install --with-deps chromium
+      - run: rulegate-gr gate --serve site --scope eaa --pages 2 --html rulegate-report.html</pre></div>
+  <p>Το <code>--scope eaa</code> είναι η ίδια δήλωση με το «Ποιος έχει το site;» της εφαρμογής, γραμμένη στην εντολή. Το αρχείο αυτό είναι το workflow του GitHub (η μορφή του είναι του GitHub, όχι του RuleGate GR) και χρειάζεται μόνο σε όποιον βάζει τον έλεγχο να τρέχει αυτόματα.</p>
+  <details class="faq"><summary>Για προγραμματιστές: το προαιρετικό αρχείο rulegate.yml</summary>
+  <p>Δεν χρειάζεται για κανέναν έλεγχο: όλα όσα ρυθμίζει η εφαρμογή περνούν και ως επιλογές της εντολής. Το αρχείο υπάρχει για δύο ειδικές περιπτώσεις: να δηλώσει ο ιδιοκτήτης ποια δικά του cookies είναι αυστηρά απαραίτητα, ή να αλλάξει πόσο αυστηρός είναι ένας κανόνας. Αν υπάρχει στη ρίζα του repo, φορτώνεται αυτόματα από τη γραμμή εντολών.</p>
+  <div class="code"><button class="copy" type="button">Αντιγραφή</button><pre>essential_cookies: [shop_session, cart_*]   <span class="c"># αυστηρά απαραίτητα στο δικό σου site</span>
+severity: {T2: info}                        <span class="c"># blocker | warning | info</span>
+a11y_scope: eaa                             <span class="c"># το ίδιο με --scope</span></pre></div>
+  </details>
+</section>
+
+<!-- 14 -->
+<section class="doc" id="limits" data-title="Όρια και ανθρώπινη κρίση">
+  <h2>Όρια και ανθρώπινη κρίση</h2>
+  <p>Το εργαλείο ελέγχει μόνο ό,τι μπορεί να επαληθευτεί <b>από έξω</b> και <b>χωρίς ερμηνεία</b>. Όπου η απάντηση εξαρτάται από νομική ερμηνεία, δεν αποφαίνεται: βγάζει προειδοποίηση για έλεγχο από άνθρωπο. Η κρίση μοιράζεται σε τρία επίπεδα:</p>
+  <div class="levels">
+    <div class="level"><b>1. Το εργαλείο: γεγονότα</b><ul><li>ποιο cookie γράφτηκε, πότε, από ποιον</li><li>ποιο request έγινε πριν τη συναίνεση</li><li>τι βρήκε το axe-core</li><li>αν φαίνεται ένδειξη AI</li></ul></div>
+    <div class="level"><b>2. Ο άνθρωπος: πλαίσιο</b><ul><li>ανοίγει το chat και ρωτά</li><li>διαβάζει την πολιτική cookies</li><li>κρίνει αν μια εικόνα AI παριστάνει πραγματικό γεγονός</li></ul></div>
+    <div class="level"><b>3. Υπεύθυνος, νομικός, αρχή: απόφαση</b><ul><li>ο σκοπός ενός cookie («απολύτως αναγκαίο»)</li><li>αν το AI είναι «προφανές»</li><li>αν υπάρχει παραβίαση</li></ul></div>
+  </div>
+  <h3>Παραδείγματα που θέλουν άνθρωπο</h3>
+  <div class="tablewrap"><table>
+    <tr><th>Περίπτωση</th><th>Τι βγάζει το εργαλείο</th><th>Γιατί</th></tr>
+    <tr><td>Cookie πρώτου μέρους χωρίς αναγνωριστικό (π.χ. <code>sbjs_*</code>)</td><td><span class="pill warn">Προειδοποίηση</span></td><td>Το «απολύτως αναγκαίο» του ν. 3471/2006 4§5 είναι νομική κρίση για τον σκοπό.</td></tr>
+    <tr><td>Chat που ίσως απαντά άνθρωπος</td><td><span class="pill warn">Προειδοποίηση</span></td><td>Το AI Act 50(1) εξαιρεί ό,τι είναι «προφανές» σε ευλόγως ενημερωμένο πρόσωπο.</td></tr>
+    <tr><td>Εικόνα με σήμανση AI χωρίς ορατή ένδειξη</td><td><span class="pill warn">Προειδοποίηση</span></td><td>Ορατή ένδειξη χρειάζεται μόνο για deep fake (50(4)), και αυτό είναι κρίση.</td></tr>
+  </table></div>
+  <h3>AI Act άρθρο 50: τι ελέγχεται από έξω</h3>
+  <div class="tablewrap"><table>
+    <tr><th>Παράγραφος</th><th>Υποχρέωση</th><th>RuleGate GR</th></tr>
+    <tr><td>50(1), 50(5)</td><td>ο χρήστης μαθαίνει ότι μιλά με AI, το αργότερο στην πρώτη αλληλεπίδραση</td><td>εν μέρει, με τον κανόνα T1</td></tr>
+    <tr><td>50(2)</td><td>μηχαναγνώσιμη σήμανση περιεχομένου AI</td><td>υποχρέωση του παρόχου του μοντέλου· το T2 διαβάζει μόνο ό,τι υπάρχει (C2PA/IPTC)</td></tr>
+    <tr><td>50(3)</td><td>αναγνώριση συναισθημάτων, βιομετρική κατηγοριοποίηση</td><td>δεν ελέγχεται από έξω</td></tr>
+    <tr><td>50(4)</td><td>γνωστοποίηση deep fake και κειμένου AI για θέματα δημόσιου ενδιαφέροντος</td><td>δεν ελέγχεται χωρίς σήμανση· θέλει ανθρώπινη κρίση</td></tr>
+  </table></div>
+  <h3>Τι δεν βλέπει κανένα αυτόματο εργαλείο</h3>
+  <ul id="notChecked"></ul>
+  <div class="callout warn"><svg><use href="#i-warn"/></svg><div>Το ίδιο το εργαλείο <b>δεν χρησιμοποιεί AI</b>: όλοι οι κανόνες είναι ρητοί και ντετερμινιστικοί, οπότε το ίδιο site δίνει το ίδιο αποτέλεσμα και κάθε απόφαση εξηγείται.</div></div>
+</section>
+
+<!-- 15 -->
+<section class="doc" id="faq" data-title="Συχνές ερωτήσεις">
+  <h2>Συχνές ερωτήσεις και προβλήματα</h2>
+  <details class="faq"><summary>«Το Chromium δεν είναι εγκατεστημένο»</summary><div class="a">Πάτα «Εγκατάσταση Chromium» στην εφαρμογή. Χρειάζεται internet μία φορά (~150 MB).</div></details>
+  <details class="faq"><summary>Ο έλεγχος σταμάτησε με «χρονικό όριο»</summary><div class="a">Το όριο είναι 300 δευτ. Μείωσε τις «Σελίδες» στις ρυθμίσεις για προχωρημένους ή δοκίμασε ξανά αργότερα.</div></details>
+  <details class="faq"><summary>«Δεν αξιολογήθηκε: σελίδα ελέγχου bot»</summary><div class="a">Ο ιστότοπος έδειξε CAPTCHA ή σελίδα προστασίας (π.χ. Cloudflare) αντί για περιεχόμενο. Το εργαλείο δεν προσπαθεί να την παρακάμψει.</div></details>
+  <details class="faq"><summary>Γιατί το P4 λέει «Δεν ελέγχθηκε»;</summary><div class="a">Το P4 ελέγχει τι γίνεται <i>μετά</i> την «Απόρριψη». Αν το banner δεν έχει κουμπί απόρριψης ούτε στο δεύτερο επίπεδο, δεν υπάρχει τι να ελεγχθεί. Δεν μετρά ως ένδειξη.</div></details>
+  <details class="faq"><summary>Δύο έλεγχοι του ίδιου site έδωσαν διαφορετικό αποτέλεσμα</summary><div class="a">Ορισμένα sites φορτώνουν διαφορετικές διαφημίσεις κάθε φορά. Στη γραμμή εντολών, το <code>--runs 3</code> κρατά την πλειοψηφία ανά κανόνα.</div></details>
+  <details class="faq"><summary>Στέλνει δεδομένα κάπου;</summary><div class="a">Όχι. Η εφαρμογή ακούει μόνο στο 127.0.0.1 με τυχαίο κλειδί ανά εκκίνηση, και οι αναφορές μένουν στο <code>Έγγραφα\RuleGateGR</code>.</div></details>
+  <details class="faq"><summary>Μπορώ να ελέγξω σελίδες πίσω από login;</summary><div class="a">Όχι. Ο έλεγχος βλέπει ό,τι βλέπει ένας νέος, ανώνυμος επισκέπτης.</div></details>
+</section>
+
+<!-- 16 -->
+<section class="doc" id="glossary" data-title="Γλωσσάρι">
+  <h2>Γλωσσάρι</h2>
+  <dl class="gloss" id="gloss"></dl>
+</section>
+
+<footer>RuleGate GR 0.3.0 · © 2026 Georgios Kostopoulos · MIT License · Μεταπτυχιακό «Νομική ηθική», ΟΠΑ. Τα ευρήματα του εργαλείου είναι ενδείξεις, όχι νομική γνώμη.</footer>
+</main>
+</div>
+
+<div class="lb" id="lb" role="dialog" aria-label="Μεγέθυνση εικόνας"></div>
+
+<script>
+const ANN = {"01_welcome":{"w":1280,"h":880,"boxes":{"tabs":[3.36,15.23,26.72,4.94],"url":[6.09,24.69,23.12,4.74],"adv":[3.36,39.2,26.72,2.22],"run":[3.36,43.92,26.72,5.43],"hist":[3.36,60.43,26.72,3.58],"theme":[95.47,1.36,2.66,3.86],"guide":[83.9,1.36,10.63,3.86],"cards":[33.12,8.98,65.0,87.31],"try":[35.7,88.5,21.37,4.26]}},"02_advanced":{"w":420,"h":860,"boxes":{"pages":[10.24,39.68,39.52,4.62],"settle":[52.14,39.68,39.52,4.62],"mobile":[83.1,57.3,8.57,2.33],"subs":[83.1,64.56,8.57,2.33],"scope":[10.24,72.41,81.43,4.65]}},"03_demo_tab":{"w":420,"h":760,"boxes":{"before":[10.24,17.3,81.43,25.92],"after":[10.24,44.28,81.43,20.69]}},"04_tab_url":{"w":420,"h":330,"boxes":{"url":[18.57,47.65,70.48,12.65]}},"05_tab_dir":{"w":420,"h":330,"boxes":{"dir":[18.57,47.65,47.4,12.65],"pick":[70.49,48.3,21.17,11.36]}},"06_running":{"w":1280,"h":1000,"boxes":{"ring":[62.03,11.6,7.19,9.2]}},"07_result_blocked":{"w":1280,"h":1000,"boxes":{"hero":[40.7,10.4,34.88,18.48],"acts":[76.99,10.4,19.03,3.75],"stats":[33.2,31.27,64.84,7.93],"p1":[33.36,46.96,64.69,7.15],"pill":[83.1,49.37,11.35,2.33],"toggle":[88.9,41.51,9.06,3.75],"hist":[3.36,86.15,26.72,5.27]}},"08_rule_open":{"w":848,"h":900,"boxes":{"find":[3.18,13.75,93.87,42.14],"law":[3.18,78.92,93.87,26.67],"pill":[76.38,3.68,17.13,2.58]}},"09_rule_a11y":{"w":848,"h":640,"boxes":{"callout":[3.18,14.92,93.87,9.53],"find":[3.18,31.05,93.87,41.41]}},"09b_rule_t1":{"w":848,"h":520,"boxes":{"find":[3.18,23.8,93.87,59.13]}},"09c_rule_p4":{"w":848,"h":420,"boxes":{"pill":[80.45,7.89,13.06,5.54]}},"08b_law_bubble":{"w":1280,"h":900,"boxes":{"chip":[34.61,92.51,18.21,3.19],"gap":[21.29,32.25,42.34,9.47],"mark":[22.77,50.2,39.13,4.74],"judge":[27.67,66.63,10.35,2.0],"src":[50.4,85.28,13.24,4.17]}},"10_meta":{"w":848,"h":622.5,"boxes":{"meta":[3.18,10.12,93.63,42.89],"not":[3.18,67.47,93.63,28.19]}},"11_result_passed":{"w":1280,"h":880,"boxes":{"hero":[40.7,11.82,34.88,17.73],"stats":[33.2,32.27,64.84,9.02],"dots":[25.0,112.94,4.45,0.8]}},"12_report_html":{"w":1280,"h":900,"boxes":{}},"13_dark":{"w":1280,"h":880,"boxes":{"theme":[95.47,1.36,2.66,3.86]}},"14_site_before":{"w":1280,"h":800,"boxes":{"banner":[1.88,76.75,30.64,20.25],"settings":[3.67,88.58,13.13,5.55],"chat":[72.34,66.03,25.78,30.97]}},"14_site_after":{"w":1280,"h":800,"boxes":{"banner":[1.88,73.96,34.38,23.04],"reject":[3.67,88.58,15.0,5.55],"chat":[73.78,90.95,24.34,6.05]}}};
+const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+
+/* theme */
+function store(k, v) { try { if (v !== undefined) localStorage.setItem("rgdoc." + k, v); return localStorage.getItem("rgdoc." + k); } catch { return null; } }
+function isDark() { const t = document.documentElement.dataset.theme; return t ? t === "dark" : matchMedia("(prefers-color-scheme: dark)").matches; }
+function syncTheme() { $("#themeBtn use").setAttribute("href", isDark() ? "#i-sun" : "#i-moon"); }
+const savedTheme = store("theme"); if (savedTheme) document.documentElement.dataset.theme = savedTheme; syncTheme();
+$("#themeBtn").onclick = () => { const t = isDark() ? "light" : "dark"; document.documentElement.dataset.theme = t; store("theme", t); syncTheme(); };
+$("#menuBtn").onclick = () => $("#side").classList.toggle("open");
+$$("#side a").forEach(a => a.addEventListener("click", () => $("#side").classList.remove("open")));
+
+/* annotated figures */
+function buildFigure(fig) {
+  const name = fig.dataset.img, a = ANN[name] || {w: 1280, h: 880, boxes: {}};
+  const items = JSON.parse(fig.dataset.items || "[]").filter(it => a.boxes[it[0]]);
+  const top = it => a.boxes[it[0]][1], left = it => a.boxes[it[0]][0];
+  items.sort((p, q) => Math.abs(top(p) - top(q)) < 3 ? left(p) - left(q) : top(p) - top(q));   // reading order
+  const W = a.w, H = a.h, r = Math.max(13, Math.min(18, W / 55)), d = Math.max(42, Math.min(78, W * 0.06));
+  let g = "";
+  items.forEach(([key, dir], i) => {
+    const [px, py, pw, ph] = a.boxes[key];
+    const x = px / 100 * W, y = py / 100 * H, w = pw / 100 * W, h = ph / 100 * H, cx = x + w / 2, cy = y + h / 2;
+    let bx, by, ex, ey;
+    if (dir === "l") { bx = x - d; by = cy; ex = x - 3; ey = cy; }
+    else if (dir === "r") { bx = x + w + d; by = cy; ex = x + w + 3; ey = cy; }
+    else if (dir === "t") { bx = cx; by = y - d; ex = cx; ey = y - 3; }
+    else { bx = cx; by = y + h + d; ex = cx; ey = y + h + 3; }
+    bx = Math.min(W - r - 3, Math.max(r + 3, bx)); by = Math.min(H - r - 3, Math.max(r + 3, by));
+    const len = Math.hypot(ex - bx, ey - by), ux = (ex - bx) / (len || 1), uy = (ey - by) / (len || 1);
+    const sx = bx + ux * (r + 2), sy = by + uy * (r + 2);
+    const arrow = len > r + 10 ? `<line class="arrow" x1="${sx}" y1="${sy}" x2="${ex - ux * 2}" y2="${ey - uy * 2}" marker-end="url(#ah-${name})"/>` : "";
+    g += `<g class="a" data-i="${i}"><rect class="box" x="${x - 3}" y="${y - 3}" width="${w + 6}" height="${h + 6}" rx="9"/>${arrow}
+      <g class="badge" data-i="${i}"><circle cx="${bx}" cy="${by}" r="${r}"/><text x="${bx}" y="${by + 0.5}" style="font-size:${r * 1.05}px">${i + 1}</text></g></g>`;
+  });
+  const svg = `<svg class="ov" viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" aria-hidden="true"><defs><marker id="ah-${name}" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" fill="var(--ann)"/></marker></defs>${g}</svg>`;
+  const alt = items.length ? "Στιγμιότυπο με " + items.length + " σημειωμένα σημεία: " + items.map(it => it[2]).join(", ") : "Στιγμιότυπο της εφαρμογής";
+  const shot = `<div class="shot" tabindex="0" role="button" aria-label="Μεγέθυνση"><img src="img/${name}.png" alt="${esc(alt)}" loading="lazy" style="aspect-ratio:${W}/${H}">${svg}</div>`;
+  const legend = items.length ? `<ol class="legend">${items.map(([, , t, txt], i) => `<li data-i="${i}"><span class="num">${i + 1}</span><div><b>${esc(t)}</b><span>${esc(txt)}</span></div></li>`).join("")}</ol>` : "";
+  const cap = fig.querySelector("figcaption"); const capHtml = cap ? cap.innerHTML : "";
+  fig.innerHTML = shot + legend + `<figcaption>${capHtml}${items.length ? `<button class="tgl" type="button">Απόκρυψη σημειώσεων</button>` : ""}</figcaption>`;
+  if (!items.length) fig.classList.add("wide"); if (W >= 1200 && items.length) fig.classList.add("stack");
+  const ov = fig.querySelector(".ov");
+  const focus = i => { ov.classList.toggle("focus", i != null); fig.querySelectorAll(".ov g.a").forEach(e => e.classList.toggle("on", e.dataset.i == i)); fig.querySelectorAll(".legend li").forEach(e => e.classList.toggle("on", e.dataset.i == i)); };
+  fig.querySelectorAll(".legend li").forEach(li => { li.onmouseenter = () => focus(li.dataset.i); li.onmouseleave = () => focus(null); li.onclick = () => focus(li.dataset.i); });
+  fig.querySelectorAll(".badge").forEach(bd => { bd.addEventListener("mouseenter", () => focus(bd.dataset.i)); bd.addEventListener("mouseleave", () => focus(null));
+    bd.addEventListener("click", e => { e.stopPropagation(); focus(bd.dataset.i); const li = fig.querySelector(`.legend li[data-i="${bd.dataset.i}"]`); li && li.scrollIntoView({block: "nearest", behavior: "smooth"}); }); });
+  const t = fig.querySelector(".tgl"); if (t) t.onclick = () => { const off = ov.classList.toggle("off"); t.textContent = off ? "Εμφάνιση σημειώσεων" : "Απόκρυψη σημειώσεων"; };
+  const sh = fig.querySelector(".shot"); const open = () => { const lb = $("#lb"); lb.innerHTML = ""; const c = sh.cloneNode(true); c.removeAttribute("tabindex"); lb.appendChild(c); lb.classList.add("show"); };
+  sh.onclick = open; sh.onkeydown = e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); open(); } };
+}
+$$("figure.ann").forEach(buildFigure);
+$("#lb").onclick = () => $("#lb").classList.remove("show");
+addEventListener("keydown", e => { if (e.key === "Escape") $("#lb").classList.remove("show"); });
+
+/* tabs */
+$$(".tabs").forEach(tb => tb.querySelectorAll("button").forEach(b => b.onclick = () => {
+  tb.querySelectorAll("button").forEach(x => { x.setAttribute("aria-selected", String(x === b)); const p = document.getElementById(x.dataset.p); if (p) p.hidden = x !== b; });
+}));
+
+/* scan stepper */
+const STEPS = [
+  ["Νέος επισκέπτης", "Ανοίγει ένα καθαρό Chromium: χωρίς cookies, χωρίς ιστορικό, χωρίς συναίνεση. Αυτό είναι το σημείο αναφοράς: ό,τι γίνει από εδώ και πέρα, έγινε χωρίς να το επιλέξει ο επισκέπτης.", []],
+  ["Φόρτωση και αναμονή", "Φορτώνει τη σελίδα, περιμένει (3 δευτ. από προεπιλογή), κάνει ένα scroll και ξαναπεριμένει. Δεν πατά τίποτα.", []],
+  ["Καταγραφή πριν τη συναίνεση", "Καταγράφει κάθε cookie (όνομα, τιμή, διάρκεια, ποιος το έγραψε) και κάθε request. Τα συγκρίνει με λίστες γνωστών trackers και κρατά μόνο ό,τι έχει σκληρό αποδεικτικό.", ["P1", "P2"]],
+  ["Banner και «Απόρριψη»", "Βρίσκει το banner cookies, ακόμα και μέσα σε iframe ή shadow DOM, και πατά «Απόρριψη». Αν δεν υπάρχει στο πρώτο επίπεδο, ψάχνει στις «Ρυθμίσεις».", ["P4"]],
+  ["Επαναφόρτωση μετά την απόρριψη", "Ξαναφορτώνει τη σελίδα και ελέγχει αν, παρά την απόρριψη, φορτώνουν trackers ή γράφονται/ανανεώνονται tracking cookies.", ["P4"]],
+  ["Προσβασιμότητα", "Τρέχει το axe-core (WCAG 2.1 A/AA) σε κάθε σελίδα και αντιστοιχίζει κάθε παραβίαση στο EN 301 549. Η σοβαρότητα εξαρτάται από τη δήλωση «Ποιος έχει το site».", ["A11Y"]],
+  ["Chatbot και εικόνες AI", "Αναγνωρίζει γνωστές πλατφόρμες chat και ελέγχει αν φαίνεται ένδειξη AI. Διαβάζει τα μεταδεδομένα C2PA/IPTC των εικόνων για σήμανση AI.", ["T1", "T2"]],
+  ["Αναφορά", "Γράφει αναφορά HTML και JSON στο Έγγραφα\\RuleGateGR και δείχνει τα αποτελέσματα. Στο CI επιστρέφει exit 0, 1 ή 2.", []],
+];
+let step = 0;
+function renderStepper() {
+  const s = STEPS[step];
+  $("#stepper").innerHTML = `<ol role="tablist">${STEPS.map((x, i) => `<li><button type="button" role="tab" aria-selected="${i === step}" data-i="${i}"><i>${i + 1}</i>${esc(x[0])}</button></li>`).join("")}</ol>
+    <div class="pane" role="tabpanel"><h4>${step + 1}. ${esc(s[0])}</h4><p class="muted">${esc(s[1])}</p>
+    ${s[2].length ? `<div class="rules-hit">${s[2].map(r => `<span>${r}</span>`).join("")}</div>` : ""}
+    <div class="nav"><button class="btn" type="button" id="stPrev" ${step === 0 ? "disabled" : ""}>← Προηγούμενο</button><button class="btn primary" type="button" id="stNext" ${step === STEPS.length - 1 ? "disabled" : ""}>Επόμενο →</button></div></div>`;
+  $$("#stepper li button").forEach(b => b.onclick = () => { step = +b.dataset.i; renderStepper(); });
+  $("#stPrev").onclick = () => { step--; renderStepper(); }; $("#stNext").onclick = () => { step++; renderStepper(); };
+}
+renderStepper();
+
+/* rule explorer */
+const RULES = {
+  P1: {t: "Cookies πριν από κάθε αλληλεπίδραση", s: "μπλοκάρει",
+    what: "Αν γράφονται tracking cookies πριν ο επισκέπτης πατήσει οτιδήποτε.",
+    fail: "Cookie με σκληρό αποδεικτικό: γνωστός vendor (GA, Meta, Google Ads, Hotjar, Clarity…), δηλωμένο ως Targeting/Performance από το ίδιο το CMP, γραμμένο από tracker, τρίτου μέρους, ή αναγνωριστικό με διάρκεια ≥ 1 ημέρα.",
+    warn: "Cookie που μοιάζει με ιχνηλάτηση αλλά είναι πρώτου μέρους χωρίς αναγνωριστικό, ή άγνωστο. Το «απολύτως αναγκαίο» το κρίνει άνθρωπος.",
+    pass: "Κανένα cookie ή μόνο αυστηρά απαραίτητα (session, CSRF, το cookie του ίδιου του banner).",
+    law: ["ePrivacy 2002/58/ΕΚ άρθρο 5(3)", "ν. 3471/2006 άρθρο 4 παρ. 5", "GDPR άρθρα 4(11), 6(1)(α)", "ΑΠΔΠΧ Συστάσεις 25.2.2020: τα cookies analytics δεν εξαιρούνται από τη συγκατάθεση"],
+    fix: ["Φόρτωσε Google Analytics, Meta Pixel κ.λπ. μόνο αφού ο επισκέπτης πατήσει «Αποδοχή».", "Με Google Tag Manager: Consent Mode με προεπιλογή denied.", "Μην γράφεις αναγνωριστικά πριν τη συναίνεση."]},
+  P2: {t: "Requests προς trackers πριν τη συναίνεση", s: "μπλοκάρει",
+    what: "Αν ο browser στέλνει δεδομένα σε γνωστούς trackers πριν τη συναίνεση, ακόμα κι αν δεν γραφτεί cookie.",
+    fail: "Request σε γνωστό tracker (π.χ. google-analytics.com, connect.facebook.net) πριν από κάθε click.",
+    warn: "Φορτώνει μόνο tag manager, ή request τρίτου εκτός λίστας με μονοπάτι τύπου /collect, /pixel, /beacon.",
+    pass: "Κανένα request προς tracker.",
+    law: ["ePrivacy 2002/58/ΕΚ άρθρο 5(3)", "ν. 3471/2006 άρθρο 4 παρ. 5", "GDPR άρθρο 6(1)(α): διαβίβαση IP/αναγνωριστικών σε τρίτο χωρίς νόμιμη βάση"],
+    fix: ["Μην φορτώνεις scripts τρίτων πριν τη συναίνεση.", "Μπλόκαρε τα scripts μέσω του CMP (type=\"text/plain\" μέχρι την αποδοχή)."]},
+  P4: {t: "Μετά την «Απόρριψη» δεν φορτώνουν trackers", s: "μπλοκάρει",
+    what: "Πατά «Απόρριψη», ξαναφορτώνει, και ελέγχει αν η επιλογή γίνεται σεβαστή.",
+    fail: "Μετά την απόρριψη γίνεται request σε tracker, γράφεται νέο tracking cookie, ή ανανεώνεται υπάρχον.",
+    warn: "Μετά την απόρριψη φορτώνει μόνο tag manager.",
+    pass: "Κανένα tracking μετά την απόρριψη.",
+    skip: "Δεν υπάρχει κουμπί «Απόρριψη» ούτε στο πρώτο ούτε στο δεύτερο επίπεδο. Δεν μετρά ως ένδειξη.",
+    law: ["ePrivacy 5(3), ν. 3471/2006 4§5", "GDPR άρθρο 6(1)(α): η άρνηση δεν είναι νόμιμη βάση", "GDPR άρθρο 7(3): η ανάκληση γίνεται σεβαστή", "GDPR άρθρο 25: προστασία εξ ορισμού"],
+    fix: ["Βάλε κουμπί «Απόρριψη» ισότιμο με το «Αποδοχή».", "Βεβαιώσου ότι η απόρριψη αποθηκεύεται και ισχύει και μετά το reload."]},
+  A11Y: {t: "Ενδείξεις παραβίασης WCAG 2.1 AA", s: "ανάλογα με τη δήλωση",
+    what: "Τρέχει το axe-core σε κάθε σελίδα και κρατά μόνο κριτήρια WCAG 2.1 A/AA.",
+    fail: "Παραβίαση με impact critical ή serious σε οποιαδήποτε σελίδα, όταν ισχύει νόμος (δημόσιος φορέας ή EAA).",
+    warn: "Μόνο παραβιάσεις moderate/minor, ή το site δεν δήλωσε ποιος είναι.",
+    pass: "Καμία παραβίαση WCAG 2.1 A/AA που μπορεί να βρεθεί αυτόματα.",
+    law: ["Οδηγία (ΕΕ) 2019/882 (EAA), ν. 4994/2022: εφαρμογή από 28.6.2025", "Οδηγία (ΕΕ) 2016/2102, ν. 4727/2020: δημόσιος τομέας", "EN 301 549 v3.2.1 §9 (WCAG 2.1 A/AA)"],
+    fix: ["Εναλλακτικό κείμενο (alt) σε κάθε εικόνα με περιεχόμενο.", "Επαρκής αντίθεση χρωμάτων.", "Ετικέτες σε κάθε πεδίο φόρμας και όνομα σε κάθε κουμπί."]},
+  T1: {t: "Chatbot χωρίς ένδειξη AI", s: "μπλοκάρει",
+    what: "Αν ένα chatbot δηλώνει ορατά ότι ο χρήστης μιλά με AI.",
+    fail: "Γνωστή πλατφόρμα bot ή widget «chatbot/assistant» με ανοιχτό παράθυρο συνομιλίας, χωρίς ορατή ένδειξη AI/bot.",
+    warn: "Κλειστό κουμπί chat χωρίς ένδειξη (η ενημέρωση οφείλεται το αργότερο στην πρώτη αλληλεπίδραση), ή γενικό chat που ίσως απαντά άνθρωπος.",
+    pass: "Ορατή ένδειξη AI/bot, ή κανένα chat.",
+    law: ["AI Act (ΕΕ) 2024/1689 άρθρο 50(1): εφαρμογή από 2.8.2026", "AI Act άρθρο 50(5): σαφώς, το αργότερο στην πρώτη αλληλεπίδραση", "AI Act αιτιολογική σκέψη 132"],
+    fix: ["Γράψε «Εικονικός βοηθός (AI)» ή «AI βοηθός» στο κουμπί και στην κεφαλίδα του chat.", "Μην περιμένεις να το ρωτήσει ο χρήστης."]},
+  T2: {t: "AI εικόνες χωρίς επισήμανση", s: "προειδοποίηση",
+    what: "Διαβάζει τα μεταδεδομένα των εικόνων (C2PA, IPTC DigitalSourceType) για σήμανση ότι παράχθηκαν με AI.",
+    fail: "Ποτέ: το εργαλείο δεν μπορεί να κρίνει αν μια εικόνα είναι deep fake.",
+    warn: "Εικόνα με σήμανση AI χωρίς ορατή επισήμανση (alt, λεζάντα, κείμενο). Άνθρωπος κρίνει αν χρειάζεται.",
+    pass: "Σήμανση AI με ορατή επισήμανση, ή καμία σήμανση.",
+    law: ["AI Act άρθρο 50(2): σήμανση από τον πάροχο", "AI Act άρθρο 50(4): γνωστοποίηση deep fake από τον φορέα εφαρμογής"],
+    fix: ["Αν η εικόνα παριστάνει πραγματικά πρόσωπα ή γεγονότα, γράψε στη λεζάντα ότι δημιουργήθηκε με AI.", "Μην αφαιρείς τα μεταδεδομένα C2PA."]},
+};
+let rule = "P1";
+function renderRule() {
+  $("#rulesPick").innerHTML = Object.entries(RULES).map(([id, r]) => `<button type="button" role="tab" aria-selected="${id === rule}" data-r="${id}"><b>${id}</b><span>${esc(r.t)}</span></button>`).join("");
+  $$("#rulesPick button").forEach(b => b.onclick = () => { rule = b.dataset.r; renderRule(); });
+  const r = RULES[rule];
+  const row = (cls, label, txt) => txt ? `<div><span class="pill ${cls}">${label}</span><span>${esc(txt)}</span></div>` : "";
+  $("#ruleView").innerHTML = `
+    <div class="card" style="grid-column:1/-1"><h4>${rule} · ${esc(r.t)} · <span style="text-transform:none;letter-spacing:0">σοβαρότητα: ${esc(r.s)}</span></h4><p style="margin:0">${esc(r.what)}</p></div>
+    <div class="card"><h4>Πότε βγάζει τι</h4><div class="outcome">${row("fail", "Ένδειξη", r.fail)}${row("warn", "Προειδοποίηση", r.warn)}${row("pass", "Περνά", r.pass)}${row("skip", "Δεν ελέγχθηκε", r.skip)}</div></div>
+    <div class="card"><h4>Νομική βάση</h4><ul>${r.law.map(x => `<li>${esc(x)}</li>`).join("")}</ul><h4 style="margin-top:16px">Πώς διορθώνεται</h4><ul>${r.fix.map(x => `<li>${esc(x)}</li>`).join("")}</ul></div>`;
+}
+renderRule();
+
+/* not checked list (same as every report) */
+["σελίδες πίσω από login", "ό,τι εμφανίζεται μόνο μετά από click (μενού, modals, συνομιλία chat)", "ό,τι φορτώνει μετά το παράθυρο παρατήρησης (φόρτωση + αναμονή + ένα scroll + αναμονή)",
+ "trackers μέσω first-party proxy/server-side (μερική ευρετική μόνο)", "κριτήρια WCAG που απαιτούν ανθρώπινη κρίση (~60–70%)", "εικόνες AI χωρίς μεταδεδομένα C2PA/IPTC, κείμενο AI",
+ "η νομική βάση που επικαλείται ο ιστότοπος (έννομο συμφέρον κ.λπ.)", "ύπαρξη και περιεχόμενο πολιτικής απορρήτου (άρθρα 12-13 GDPR)",
+ "ύπαρξη/ισότιμη προβολή κουμπιού «Απόρριψη» στο banner (dark patterns): κρίνεται μόνο ό,τι συμβαίνει μετά την απόρριψη (P4)"]
+ .forEach(x => { const li = document.createElement("li"); li.textContent = x; $("#notChecked").appendChild(li); });
+
+/* glossary */
+const GLOSS = [
+  ["Ένδειξη παραβίασης", "Εύρημα με σκληρό αποδεικτικό και παραπομπή σε άρθρο. Όχι απόφαση: την παραβίαση την κρίνει η αρχή ή ο νομικός."],
+  ["Gate (πύλη)", "Έλεγχος που αποφασίζει αν μια αλλαγή μπορεί να δημοσιευτεί. Blocked = όχι, passed = ναι."],
+  ["Blocker", "Κανόνας του οποίου η ένδειξη μπλοκάρει το gate (exit 1)."],
+  ["CI (Continuous Integration)", "Αυτόματος έλεγχος σε κάθε αλλαγή κώδικα, π.χ. με GitHub Actions."],
+  ["Exit code", "Ο αριθμός που επιστρέφει ένα πρόγραμμα στο τέλος: 0 = εντάξει, 1 = ένδειξη, 2 = δεν αξιολογήθηκε."],
+  ["Cookie", "Μικρό αρχείο που γράφει ένας ιστότοπος στον browser. Τα tracking cookies αναγνωρίζουν τον επισκέπτη σε επόμενες επισκέψεις."],
+  ["Πρώτου / τρίτου μέρους", "Πρώτου μέρους: από το ίδιο το site. Τρίτου: από άλλο domain (π.χ. facebook.com)."],
+  ["Tracker", "Υπηρεσία που συλλέγει δεδομένα συμπεριφοράς (analytics, διαφήμιση), π.χ. Google Analytics, Meta Pixel."],
+  ["Tag manager", "Εργαλείο που φορτώνει άλλα scripts (π.χ. Google Tag Manager). Από μόνο του δεν είναι tracker, γι' αυτό βγάζει προειδοποίηση."],
+  ["CMP", "Consent Management Platform: η υπηρεσία που εμφανίζει το banner cookies και κρατά την επιλογή του επισκέπτη."],
+  ["Συναίνεση (συγκατάθεση)", "Ελεύθερη, ρητή επιλογή του επισκέπτη (GDPR 4(11)). Η σιωπή ή η συνέχεια περιήγησης δεν είναι συναίνεση."],
+  ["WCAG 2.1 AA", "Διεθνές πρότυπο προσβασιμότητας ιστοτόπων. Ενσωματώνεται στο ευρωπαϊκό EN 301 549."],
+  ["axe-core", "Ανοιχτή βιβλιοθήκη που ελέγχει αυτόματα κριτήρια WCAG. Πιάνει περίπου το 30–40% των προβλημάτων."],
+  ["EAA", "European Accessibility Act, Οδηγία 2019/882, στην Ελλάδα ν. 4994/2022. Ισχύει από 28.6.2025 για e-shops και άλλες υπηρεσίες."],
+  ["a11y_scope", "Δήλωση του ιδιοκτήτη για το ποιος είναι: public, eaa ή none. Καθορίζει αν το A11Y μπλοκάρει."],
+  ["AI Act άρθρο 50", "Υποχρεώσεις διαφάνειας για συστήματα AI: ενημέρωση ότι μιλάς με AI, σήμανση περιεχομένου AI, γνωστοποίηση deep fake. Ισχύει από 2.8.2026."],
+  ["C2PA / IPTC", "Πρότυπα μεταδεδομένων που καταγράφουν την προέλευση μιας εικόνας, και αν παράχθηκε με AI."],
+  ["Deep fake", "Περιεχόμενο AI που μοιάζει αληθινό και παριστάνει υπαρκτά πρόσωπα, αντικείμενα ή γεγονότα (AI Act 3(60))."],
+  ["Ντετερμινιστικός κανόνας", "Κανόνας που για την ίδια είσοδο δίνει πάντα το ίδιο αποτέλεσμα και εξηγεί γιατί."],
+  ["Chromium", "Ο ανοιχτός browser πάνω στον οποίο βασίζονται Chrome και Edge. Το εργαλείο τον χρησιμοποιεί για να ανοίξει τις σελίδες."],
+];
+$("#gloss").innerHTML = GLOSS.map(([t, d]) => `<dt>${esc(t)}</dt><dd>${esc(d)}</dd>`).join("");
+
+/* copy buttons */
+$$(".code .copy").forEach(b => b.onclick = async () => {
+  const txt = b.nextElementSibling.innerText.replace(/\n?GATE:.*$/m, "").trim();
+  try { await navigator.clipboard.writeText(txt); b.textContent = "Αντιγράφηκε ✓"; } catch { b.textContent = "Επίλεξε και αντίγραψε"; }
+  setTimeout(() => b.textContent = "Αντιγραφή", 1600);
+});
+
+/* before / after slider */
+const baR = $("#baRange"); const baSet = v => { $("#ba .after").style.clipPath = `inset(0 0 0 ${v}%)`; $("#baHandle").style.left = v + "%"; };
+baR.oninput = () => baSet(baR.value); baSet(50);
+
+/* active section in nav */
+const links = new Map($$("#side a").map(a => [a.getAttribute("href").slice(1), a]));
+const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { links.forEach(a => a.classList.remove("active")); const a = links.get(e.target.id); a && a.classList.add("active"); } }), {rootMargin: "-30% 0px -65% 0px"});
+$$("section.doc").forEach(s => io.observe(s));
+
+/* search: filter sections and nav, highlight hits */
+const norm = s => s.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase();
+function clearMarks(root) { root.querySelectorAll("mark.hit").forEach(m => m.replaceWith(document.createTextNode(m.textContent))); root.normalize(); }
+function mark(root, q) {
+  const w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, {acceptNode: n => n.parentElement.closest("script,style,svg,.code,button") ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT});
+  const nodes = []; while (w.nextNode()) nodes.push(w.currentNode);
+  nodes.forEach(n => { const t = n.textContent, i = t.toLowerCase().indexOf(q); if (i < 0) return;
+    const m = document.createElement("mark"); m.className = "hit"; const r = document.createRange(); r.setStart(n, i); r.setEnd(n, i + q.length); r.surroundContents(m); });
+}
+$("#q").addEventListener("input", () => {
+  const q = norm($("#q").value.trim()); let shown = 0;
+  $$("section.doc").forEach(s => { clearMarks(s); const hit = !q || norm(s.textContent).includes(q); s.classList.toggle("hide", !hit); links.get(s.id)?.classList.toggle("hide", !hit); if (hit) { shown++; if (q.length > 1) mark(s, $("#q").value.trim().toLowerCase()); } });
+  $("#noresult").style.display = shown ? "none" : "block"; $("#noq").textContent = $("#q").value;
+});
+addEventListener("keydown", e => { if (e.key === "/" && document.activeElement !== $("#q")) { e.preventDefault(); $("#q").focus(); } });
+</script>
+</body>
+</html>

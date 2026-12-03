@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="el">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Το Εργαστήριο · Αρχική</title>
+<style>
+  :root{color-scheme:light}
+  body{font-family:system-ui,Segoe UI,Roboto,sans-serif;margin:0;color:#1b1f23;background:#fff;line-height:1.5}
+  header{background:#15325b;color:#fff;padding:16px 24px}
+  header a{color:#fff;margin-right:18px}
+  main{max-width:820px;margin:0 auto;padding:24px}
+  figure{margin:16px 0}figcaption{font-size:.9rem;color:#444}
+  .skip{position:absolute;left:-999px;top:0;background:#fff;padding:8px}.skip:focus{left:8px}
+  #cb{position:fixed;bottom:0;left:0;right:0;background:#f3f4f6;border-top:1px solid #cfd4da;padding:16px 24px;display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+  #cb p{margin:0;flex:1 1 320px}
+  #cb button{font:inherit;padding:10px 18px;border-radius:6px;border:2px solid #15325b;cursor:pointer}
+  #accept{background:#15325b;color:#fff}#reject{background:#fff;color:#15325b}
+  footer{border-top:1px solid #e1e4e8;padding:16px 24px;font-size:.9rem;color:#444}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Μετάβαση στο περιεχόμενο</a>
+<header>
+  <nav aria-label="Κύριο μενού"><a href="index.html">Αρχική</a><a href="privacy.html">Απόρρητο</a></nav>
+</header>
+<main id="main">
+  <h1>Το Εργαστήριο</h1>
+  <p>Μια σελίδα-πρότυπο που περνά τον RuleGate GR: συναίνεση πριν από κάθε tracker, ισότιμη «Απόρριψη»,
+  προσβάσιμο περιεχόμενο, πολιτική απορρήτου από το banner, και χωρίς chatbot που κρύβει ότι είναι AI.</p>
+  <figure>
+    <svg role="img" aria-label="Σχηματικό λογότυπο: τρεις κύκλοι σε σειρά" width="240" height="80" viewBox="0 0 240 80">
+      <circle cx="40" cy="40" r="30" fill="#15325b"/><circle cx="120" cy="40" r="30" fill="#2b6cb0"/><circle cx="200" cy="40" r="30" fill="#63b3ed"/>
+    </svg>
+    <figcaption>Το λογότυπο σχεδιάστηκε με το χέρι, όχι με AI.</figcaption>
+  </figure>
+  <h2>Ωράριο</h2>
+  <p>Δευτέρα έως Παρασκευή, 09:00 έως 17:00. Επικοινωνία: <a href="mailto:info@ergastirio.example">info@ergastirio.example</a>.</p>
+  <form aria-labelledby="nl">
+    <h2 id="nl">Ενημερωτικό δελτίο</h2>
+    <label for="email">Email</label>
+    <input id="email" type="email" autocomplete="email">
+    <button type="submit">Εγγραφή</button>
+  </form>
+</main>
+<footer>© 2026 Το Εργαστήριο · <a href="privacy.html">Πολιτική απορρήτου και cookies</a></footer>
+
+<div id="cb" role="region" aria-label="Προτιμήσεις cookies">
+  <p>Χρησιμοποιούμε cookies για στατιστικά, μόνο αν το επιτρέψετε. Διαβάστε την
+  <a href="privacy.html">Πολιτική απορρήτου και cookies</a>.</p>
+  <button id="accept">Αποδοχή όλων</button>
+  <button id="reject">Απόρριψη όλων</button>
+</div>
+<script>
+  // Στατιστικά μόνο μετά από ρητή αποδοχή; η απόρριψη θυμάται για 12 μήνες και τηρείται στο reload.
+  const choice = (document.cookie.match(/rg_consent=(\w+)/) || [])[1];
+  const hide = () => document.getElementById("cb")?.remove();
+  const save = v => { document.cookie = "rg_consent=" + v + "; path=/; max-age=31536000; SameSite=Lax"; };
+  const analytics = () => { const s = document.createElement("script"); s.src = "https://www.googletagmanager.com/gtag/js?id=G-EXAMPLE"; document.head.appendChild(s); };
+  if (choice) hide();
+  if (choice === "all") analytics();
+  document.getElementById("accept")?.addEventListener("click", () => { save("all"); analytics(); hide(); });
+  document.getElementById("reject")?.addEventListener("click", () => { save("none"); hide(); });
+</script>
+</body>
+</html>

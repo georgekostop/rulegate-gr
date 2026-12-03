@@ -1,0 +1,57 @@
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+dist/
+build/
+*.egg-info/
+# scan outputs
+*.json
+!poetry.lock
+!rulegate_gr/data/lists/*.json
+!rulegate_gr/data/laws.json
+rulegate_gr/data/lists/tds.min.json   # Tracker Radar: non-commercial licence, local only
+rulegate_gr/data/lists/_raw/
+*.html
+!tests/fixtures/**/*.html
+!tests/golden/*.html
+!demo_repo/**/*.html
+!examples/**/*.html
+!rulegate_gr/webui/*.html
+!rulegate_gr/data/guide/*.html
+!rulegate_gr/data/demo/**/*.html
+# evaluation data: the labelled set, the per-site reports and the metrics are part of the thesis record;
+# screenshots/evidence and regenerable HTML stay out
+!evaluation/reports/*.json
+!evaluation/metrics.json
+!evaluation/cookie_origin.json
+!evaluation/census/summary.json
+!evaluation/ab/ab_results.json
+!evaluation/ab_settle/ab_results.json
+evaluation/ab_settle/A/
+evaluation/ab_settle/B/
+evaluation/ab/A/
+evaluation/ab/B/
+evaluation/ab/B2/
+evaluation/census/reports/
+evaluation/wec/
+
+# truth labeler evidence (screenshots, raw requests)
+evaluation/validation/evidence/
+evaluation/validation/reports_*/
+evaluation/census/sites_gr_cc_all.txt
+evaluation/census/reports_tail/
+evaluation/census/reports_cc/
+evaluation/census/reports_run1/
+!evaluation/census/summary_*.json
+# Excel lock files
+~$*
+# manual-round scans (the sample's JSON is copied into evaluation/reports by manual_pack.py)
+evaluation/reports_manual/
+evaluation/census/reports_prev/
+evaluation/census/reports_tail_prev/
+
+# cross-check 300: screenshots/JSON evidence (349 MB) stay local; partial labeler outputs are merged into truth_cross300.csv
+evaluation/validation/evidence_cross300/
+evaluation/validation/truth_cross300_part*.csv
+evaluation/census/reports_cc_prev/

@@ -1,0 +1,11 @@
+﻿url,rule,truth,note,why
+site-8b8b2b,P2,fail,d21y75miwcfqoq.cloudfront.net/a82e5fab είναι 1×1 PNG tracking pixel (EasyPrivacy)· ο labeler δεν έχει τη λίστα,πιθανό false positive
+site-8b8b2b,P4,fail,το ίδιο pixel φορτώνει και μετά την «Απόρριψη»,πιθανό false positive
+site-7d796b,P1,fail,"dtCookie (Dynatrace RUM, analytics) ορίζεται από auth.telekom.gr πριν τη συναίνεση σε 2 από 6 φορτώσεις (03:00 και 18:00)· διαλείπουσα (sampling) αλλά όταν γράφεται, γράφεται χωρίς συγκατάθεση· τα analytics δεν εξαιρούνται (ΑΠΔΠΧ 2020)",πιθανό false positive
+site-b87cec,P1,fail,"dtCookie (Dynatrace RUM, analytics) πριν τη συναίνεση",πιθανό false positive
+site-8b8b2b,T1,pass,launcher «Ψηφιακός βοηθός» (Moveo)· η λέξη «ψηφιακός βοηθός» είναι ρητή ένδειξη αυτοματοποιημένου συστήματος,χωρίς truth
+site-1fbb9e,T1,pass,"launcher με aria-label «Ψηφιακή βοηθός site-1fbb9e» και κείμενο «Είμαι η EVA, η ψηφιακή βοηθός της site-1fbb9e»",χωρίς truth
+site-66b6a0,P1,fail,"_vwo_sn/_vwo_ds (Visual Website Optimizer, A/B testing) και _ce.s/cebs (Crazy Egg, heatmaps) πριν τη συναίνεση· analytics χωρίς εξαίρεση",πιθανό false positive
+site-468b0a,P1,fail,"cookie «bi» γράφεται από pl-ping.contactpigeon.com (ContactPigeon, marketing automation), τρίτο μέρος, διάρκεια 365 ημέρες, τιμή-αναγνωριστικό· αποδεικτικά tracking παρότι το όνομα δεν είναι σε λίστα",πιθανό false positive
+site-ae76d9,P1,fail,"η ίδια η τράπεζα δηλώνει στο OneTrust τα uuid και WTPERSIST ως «Cookies στόχευσης και διαφήμισης» και το ORA_FPC ως «Cookies απόδοσης», και τα γράφει πριν τη συναίνεση· ο labeler δεν διαβάζει τη δήλωση του CMP",πιθανό false positive
+site-2eaf33,A11Y,fail,axe 4.14 label-content-name-mismatch (WCAG 2.5.3) σε 2 κουμπιά «Επιμέρους επιλογές: …» της αρχικής· ο labeler είδε άλλη παραλλαγή της αρχικής (περιστρεφόμενο περιεχόμενο) με 0 ευρήματα,πιθανό false positive

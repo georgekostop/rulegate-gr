@@ -1,0 +1,560 @@
+{
+ "generated": "2026-11-19T02:26:52",
+ "truth_sets": {
+  "round3": {
+   "pairs": 180,
+   "sites": 31,
+   "provenance": "173 αυτόματη συμφωνία εργαλείου και ανεξάρτητου labeler + 13 κρίση από τεκμήρια· καμία ανθρώπινη",
+   "rules": {
+    "P1": {
+     "A": {
+      "n": 30,
+      "tp": 7,
+      "fp": 7,
+      "fn": 2,
+      "tn": 14,
+      "accuracy": 0.7,
+      "accuracy_ci95": [
+       0.521,
+       0.833
+      ],
+      "precision": 0.5,
+      "recall": 0.778,
+      "f1": 0.609,
+      "kappa": 0.384
+     },
+     "B": {
+      "n": 30,
+      "tp": 8,
+      "fp": 1,
+      "fn": 1,
+      "tn": 20,
+      "accuracy": 0.933,
+      "accuracy_ci95": [
+       0.787,
+       0.982
+      ],
+      "precision": 0.889,
+      "recall": 0.889,
+      "f1": 0.889,
+      "kappa": 0.841
+     },
+     "only_A_right": 0,
+     "only_B_right": 7,
+     "mcnemar_p": 0.0156
+    },
+    "P2": {
+     "A": {
+      "n": 30,
+      "tp": 15,
+      "fp": 2,
+      "fn": 1,
+      "tn": 12,
+      "accuracy": 0.9,
+      "accuracy_ci95": [
+       0.744,
+       0.965
+      ],
+      "precision": 0.882,
+      "recall": 0.938,
+      "f1": 0.909,
+      "kappa": 0.798
+     },
+     "B": {
+      "n": 30,
+      "tp": 15,
+      "fp": 0,
+      "fn": 1,
+      "tn": 14,
+      "accuracy": 0.967,
+      "accuracy_ci95": [
+       0.833,
+       0.994
+      ],
+      "precision": 1.0,
+      "recall": 0.938,
+      "f1": 0.968,
+      "kappa": 0.933
+     },
+     "only_A_right": 0,
+     "only_B_right": 2,
+     "mcnemar_p": 0.5
+    },
+    "P4": {
+     "A": {
+      "n": 30,
+      "tp": 9,
+      "fp": 1,
+      "fn": 4,
+      "tn": 16,
+      "accuracy": 0.833,
+      "accuracy_ci95": [
+       0.664,
+       0.927
+      ],
+      "precision": 0.9,
+      "recall": 0.692,
+      "f1": 0.783,
+      "kappa": 0.651
+     },
+     "B": {
+      "n": 30,
+      "tp": 13,
+      "fp": 0,
+      "fn": 0,
+      "tn": 17,
+      "accuracy": 1.0,
+      "accuracy_ci95": [
+       0.886,
+       1.0
+      ],
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "kappa": 1.0
+     },
+     "only_A_right": 0,
+     "only_B_right": 5,
+     "mcnemar_p": 0.0625
+    },
+    "A11Y": {
+     "A": {
+      "n": 30,
+      "tp": 20,
+      "fp": 0,
+      "fn": 2,
+      "tn": 8,
+      "accuracy": 0.933,
+      "accuracy_ci95": [
+       0.787,
+       0.982
+      ],
+      "precision": 1.0,
+      "recall": 0.909,
+      "f1": 0.952,
+      "kappa": 0.842
+     },
+     "B": {
+      "n": 30,
+      "tp": 22,
+      "fp": 1,
+      "fn": 0,
+      "tn": 7,
+      "accuracy": 0.967,
+      "accuracy_ci95": [
+       0.833,
+       0.994
+      ],
+      "precision": 0.957,
+      "recall": 1.0,
+      "f1": 0.978,
+      "kappa": 0.911
+     },
+     "only_A_right": 1,
+     "only_B_right": 2,
+     "mcnemar_p": 1.0
+    },
+    "T1": {
+     "A": {
+      "n": 30,
+      "tp": 0,
+      "fp": 1,
+      "fn": 0,
+      "tn": 29,
+      "accuracy": 0.967,
+      "accuracy_ci95": [
+       0.833,
+       0.994
+      ],
+      "precision": 0.0,
+      "recall": null,
+      "f1": null,
+      "kappa": 0.0
+     },
+     "B": {
+      "n": 30,
+      "tp": 0,
+      "fp": 0,
+      "fn": 0,
+      "tn": 30,
+      "accuracy": 1.0,
+      "accuracy_ci95": [
+       0.886,
+       1.0
+      ],
+      "precision": null,
+      "recall": null,
+      "f1": null,
+      "kappa": null
+     },
+     "only_A_right": 0,
+     "only_B_right": 1,
+     "mcnemar_p": 1.0
+    },
+    "T2": {
+     "A": {
+      "n": 30,
+      "tp": 0,
+      "fp": 0,
+      "fn": 0,
+      "tn": 30,
+      "accuracy": 1.0,
+      "accuracy_ci95": [
+       0.886,
+       1.0
+      ],
+      "precision": null,
+      "recall": null,
+      "f1": null,
+      "kappa": null
+     },
+     "B": {
+      "n": 30,
+      "tp": 0,
+      "fp": 0,
+      "fn": 0,
+      "tn": 30,
+      "accuracy": 1.0,
+      "accuracy_ci95": [
+       0.886,
+       1.0
+      ],
+      "precision": null,
+      "recall": null,
+      "f1": null,
+      "kappa": null
+     },
+     "only_A_right": 0,
+     "only_B_right": 0,
+     "mcnemar_p": 1.0
+    },
+    "ALL": {
+     "A": {
+      "n": 180,
+      "tp": 51,
+      "fp": 11,
+      "fn": 9,
+      "tn": 109,
+      "accuracy": 0.889,
+      "accuracy_ci95": [
+       0.835,
+       0.927
+      ],
+      "precision": 0.823,
+      "recall": 0.85,
+      "f1": 0.836,
+      "kappa": 0.752
+     },
+     "B": {
+      "n": 180,
+      "tp": 58,
+      "fp": 2,
+      "fn": 2,
+      "tn": 118,
+      "accuracy": 0.978,
+      "accuracy_ci95": [
+       0.944,
+       0.991
+      ],
+      "precision": 0.967,
+      "recall": 0.967,
+      "f1": 0.967,
+      "kappa": 0.95
+     },
+     "only_A_right": 1,
+     "only_B_right": 17,
+     "mcnemar_p": 0.0001
+    }
+   }
+  },
+  "labels": {
+   "pairs": 191,
+   "sites": 34,
+   "provenance": "αυτόματος ανεξάρτητος labeler (192) + adjudication από τεκμήρια (11) + screenshots (2)· όχι ανθρώπινη",
+   "rules": {
+    "P1": {
+     "A": {
+      "n": 32,
+      "tp": 17,
+      "fp": 2,
+      "fn": 6,
+      "tn": 7,
+      "accuracy": 0.75,
+      "accuracy_ci95": [
+       0.579,
+       0.867
+      ],
+      "precision": 0.895,
+      "recall": 0.739,
+      "f1": 0.81,
+      "kappa": 0.455
+     },
+     "B": {
+      "n": 32,
+      "tp": 21,
+      "fp": 0,
+      "fn": 2,
+      "tn": 9,
+      "accuracy": 0.938,
+      "accuracy_ci95": [
+       0.799,
+       0.983
+      ],
+      "precision": 1.0,
+      "recall": 0.913,
+      "f1": 0.955,
+      "kappa": 0.855
+     },
+     "only_A_right": 0,
+     "only_B_right": 6,
+     "mcnemar_p": 0.0312
+    },
+    "P2": {
+     "A": {
+      "n": 32,
+      "tp": 23,
+      "fp": 1,
+      "fn": 4,
+      "tn": 4,
+      "accuracy": 0.844,
+      "accuracy_ci95": [
+       0.682,
+       0.931
+      ],
+      "precision": 0.958,
+      "recall": 0.852,
+      "f1": 0.902,
+      "kappa": 0.524
+     },
+     "B": {
+      "n": 32,
+      "tp": 27,
+      "fp": 0,
+      "fn": 0,
+      "tn": 5,
+      "accuracy": 1.0,
+      "accuracy_ci95": [
+       0.893,
+       1.0
+      ],
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "kappa": 1.0
+     },
+     "only_A_right": 0,
+     "only_B_right": 5,
+     "mcnemar_p": 0.0625
+    },
+    "P4": {
+     "A": {
+      "n": 32,
+      "tp": 8,
+      "fp": 0,
+      "fn": 13,
+      "tn": 11,
+      "accuracy": 0.594,
+      "accuracy_ci95": [
+       0.423,
+       0.745
+      ],
+      "precision": 1.0,
+      "recall": 0.381,
+      "f1": 0.552,
+      "kappa": 0.297
+     },
+     "B": {
+      "n": 32,
+      "tp": 21,
+      "fp": 0,
+      "fn": 0,
+      "tn": 11,
+      "accuracy": 1.0,
+      "accuracy_ci95": [
+       0.893,
+       1.0
+      ],
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "kappa": 1.0
+     },
+     "only_A_right": 0,
+     "only_B_right": 13,
+     "mcnemar_p": 0.0002
+    },
+    "A11Y": {
+     "A": {
+      "n": 31,
+      "tp": 26,
+      "fp": 0,
+      "fn": 4,
+      "tn": 1,
+      "accuracy": 0.871,
+      "accuracy_ci95": [
+       0.711,
+       0.949
+      ],
+      "precision": 1.0,
+      "recall": 0.867,
+      "f1": 0.929,
+      "kappa": 0.295
+     },
+     "B": {
+      "n": 31,
+      "tp": 29,
+      "fp": 0,
+      "fn": 1,
+      "tn": 1,
+      "accuracy": 0.968,
+      "accuracy_ci95": [
+       0.838,
+       0.994
+      ],
+      "precision": 1.0,
+      "recall": 0.967,
+      "f1": 0.983,
+      "kappa": 0.652
+     },
+     "only_A_right": 0,
+     "only_B_right": 3,
+     "mcnemar_p": 0.25
+    },
+    "T1": {
+     "A": {
+      "n": 32,
+      "tp": 0,
+      "fp": 1,
+      "fn": 0,
+      "tn": 31,
+      "accuracy": 0.969,
+      "accuracy_ci95": [
+       0.843,
+       0.994
+      ],
+      "precision": 0.0,
+      "recall": null,
+      "f1": null,
+      "kappa": 0.0
+     },
+     "B": {
+      "n": 32,
+      "tp": 0,
+      "fp": 0,
+      "fn": 0,
+      "tn": 32,
+      "accuracy": 1.0,
+      "accuracy_ci95": [
+       0.893,
+       1.0
+      ],
+      "precision": null,
+      "recall": null,
+      "f1": null,
+      "kappa": null
+     },
+     "only_A_right": 0,
+     "only_B_right": 1,
+     "mcnemar_p": 1.0
+    },
+    "T2": {
+     "A": {
+      "n": 32,
+      "tp": 0,
+      "fp": 0,
+      "fn": 0,
+      "tn": 32,
+      "accuracy": 1.0,
+      "accuracy_ci95": [
+       0.893,
+       1.0
+      ],
+      "precision": null,
+      "recall": null,
+      "f1": null,
+      "kappa": null
+     },
+     "B": {
+      "n": 32,
+      "tp": 0,
+      "fp": 0,
+      "fn": 0,
+      "tn": 32,
+      "accuracy": 1.0,
+      "accuracy_ci95": [
+       0.893,
+       1.0
+      ],
+      "precision": null,
+      "recall": null,
+      "f1": null,
+      "kappa": null
+     },
+     "only_A_right": 0,
+     "only_B_right": 0,
+     "mcnemar_p": 1.0
+    },
+    "ALL": {
+     "A": {
+      "n": 191,
+      "tp": 74,
+      "fp": 4,
+      "fn": 27,
+      "tn": 86,
+      "accuracy": 0.838,
+      "accuracy_ci95": [
+       0.779,
+       0.883
+      ],
+      "precision": 0.949,
+      "recall": 0.733,
+      "f1": 0.827,
+      "kappa": 0.679
+     },
+     "B": {
+      "n": 191,
+      "tp": 98,
+      "fp": 0,
+      "fn": 3,
+      "tn": 90,
+      "accuracy": 0.984,
+      "accuracy_ci95": [
+       0.955,
+       0.995
+      ],
+      "precision": 1.0,
+      "recall": 0.97,
+      "f1": 0.985,
+      "kappa": 0.969
+     },
+     "only_A_right": 0,
+     "only_B_right": 28,
+     "mcnemar_p": 0.0
+    }
+   }
+  }
+ },
+ "retest": {
+  "pairs": 384,
+  "agreement": 0.987,
+  "by_rule": {
+   "P1": 0.969,
+   "P2": 1.0,
+   "P4": 0.984,
+   "A11Y": 0.984,
+   "T1": 0.984,
+   "T2": 1.0
+  }
+ },
+ "run": {
+  "seed": 20261119,
+  "settle": 3000,
+  "settle_a": null,
+  "settle_b": null,
+  "a": "rg_v020",
+  "b": "rulegate-gr",
+  "finished": "2026-11-19T02:21:51",
+  "scans": 195,
+  "failed_scans": 4
+ }
+}

@@ -1,0 +1,39 @@
+# Runs RuleGate GR from source exactly as RUN_FROM_SOURCE.md says (plain pip + requirements.txt, no Poetry)
+# on Windows, macOS and Linux. Manual, or when the from-source files change: macOS minutes are expensive.
+name: Run from source (Windows / macOS / Linux)
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - requirements.txt
+      - RUN_FROM_SOURCE.md
+      - rulegate_gr/__main__.py
+      - .github/workflows/source-run.yml
+
+jobs:
+  run:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [windows-latest, macos-latest, ubuntu-latest]
+    runs-on: ${{ matrix.os }}
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python -m pip install -r requirements.txt
+      - run: python -m playwright install --with-deps chromium
+      - name: app starts (no window)
+        run: python -m rulegate_gr --selftest
+      - name: fixed test site passes the gate
+        run: python -m rulegate_gr.cli gate --demo after --settle 1500
+      - name: test site with errors is blocked (exit 1)
+        run: |
+          set +e
+          python -m rulegate_gr.cli gate --demo before --settle 1500
+          test $? -eq 1

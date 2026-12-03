@@ -1,0 +1,14 @@
+﻿url,rule,tool,labeler
+site-af5ae6,P2,fail,pass
+site-af5ae6,P4,fail,pass
+site-d5a1f7,P2,fail,pass
+site-d5a1f7,P4,fail,pass
+site-60ceef,A11Y,pass,fail
+site-3e603e,P2,fail,pass
+site-3e603e,P4,fail,pass
+site-3e603e,T1,pass,review
+site-794b5f,P1,fail,pass
+site-794b5f,P2,fail,pass
+site-794b5f,P4,fail,pass
+site-c0efb7,P4,skipped,review
+site-ae04d8,P4,skipped,fail

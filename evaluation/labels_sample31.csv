@@ -1,0 +1,187 @@
+﻿url,rule,truth,note
+site-5aec0f,P1,pass,"αυτόματη συμφωνία εργαλείου και ανεξάρτητου labeler (medium): κανένα γνωστό tracking cookie στη φόρτωση · άγνωστα: sbjs_current, sbjs_current_add, sbjs_first, sbjs_first_add, sbjs_mi"
+site-5aec0f,P2,pass,αυτόματη συμφωνία εργαλείου και ανεξάρτητου labeler (high): κανένα request σε tracker στη φόρτωση · GTM=ναι
+site-5aec0f,P4,pass,αυτόματη συμφωνία εργαλείου και ανεξάρτητου labeler (high): δεν υπάρχει κουμπί απόρριψης (καλύπτεται από P3)
+site-5aec0f,A11Y,fail,"αυτόματη συμφωνία εργαλείου και ανεξάρτητου labeler (high): serious:3 moderate:1 · color-contrast(serious,1), link-name(serious,9), listitem(serious,2)"
+site-5aec0f,T1,pass,αυτόματη συμφωνία εργαλείου και ανεξάρτητου labeler (high): δεν εντοπίστηκε chat widget
+site-5aec0f,T2,pass,αυτόματη συμφωνία εργαλείου και ανεξάρτητου labeler (high): χειροκίνητη εξαίρεση μόνο (εικόνα AI με σήμανση)
+site-af5ae6,P1,pass,αυτόματη συμφωνία εργαλείου και ανεξάρτητου labeler (medium): κανένα γνωστό tracking cookie στη φόρτωση · άγνωστα: _secret_product_expires_80a537a6d0e877810ff3ae034243a425d7a84e408f5
+site-af5ae6,P2,fail,"κρίση από τεκμήρια, όχι ανθρώπινη (31.10): go.linkwi.se/delivery/js/tl.js = tracking library του affiliate δικτύου Linkwise, φορτώνει πριν από κάθε κλικ· κενό της λίστας του labeler"
+site-af5ae6,P4,fail,"κρίση από τεκμήρια, όχι ανθρώπινη (31.10): το ίδιο tl.js του Linkwise ξαναφορτώνει μετά την «Απόρριψη» και το reload"
+site-af5ae6,A11Y,fail,"αυτόματη συμφωνία εργαλείου και ανεξάρτητου labeler (high): critical:1 serious:4 moderate:1 · aria-allowed-attr(critical,4), color-contrast(serious,4), frame-title(serious,1), link"
+site-af5ae6,T1,pass,αυτόματη συμφωνία εργαλείου και ανεξάρτητου labeler (high): δεν εντοπίστηκε chat widget
+site-af5ae6,T2,pass,αυτόματη συμφωνία εργαλείου και ανεξάρτητου labeler (high): χειροκίνητη εξαίρεση μόνο (εικόνα AI με σήμανση)
+site-677dee,P1,pass,"αυτόματη συμφωνία εργαλείου και ανεξάρτητου labeler (medium): κανένα γνωστό tracking cookie στη φόρτωση · άγνωστα: burst_uid, sbjs_current, sbjs_current_add, sbjs_first, sbjs_first_a"
+site-677dee,P2,pass,αυτόματη συμφωνία εργαλείου και ανεξάρτητου labeler (high): κανένα request σε tracker στη φόρτωση · GTM=όχι
+site-677dee,P4,pass,αυτόματη συμφωνία εργαλείου και ανεξάρτητου labeler (high): consent cookie: cookie_notice_accepted
+site-677dee,A11Y,fail,"αυτόματη συμφωνία εργαλείου και ανεξάρτητου labeler (high): critical:1 serious:3 · color-contrast(serious,2), image-alt(critical,3), label-content-name-mismatch(serious,1), link-na"
+site-677dee,T1,pass,αυτόματη συμφωνία εργαλείου και ανεξάρτητου labeler (high): δεν εντοπίστηκε chat widget
+site-677dee,T2,pass,αυτόματη συμφωνία εργαλείου και ανεξάρτητου labeler (high): χειροκίνητη εξαίρεση μόνο (εικόνα AI με σήμανση)
+site-b1955a,P1,pass,"αυτόματη συμφωνία εργαλείου και ανεξάρτητου labeler (medium): κανένα γνωστό tracking cookie στη φόρτωση · άγνωστα: sbjs_current, sbjs_current_add, sbjs_first, sbjs_first_add, sbjs_mi"
+site-b1955a,P2,fail,"αυτόματη συμφωνία εργαλείου και ανεξάρτητου labeler (high): trackers στη φόρτωση: AdSense, GA (3 requests) · GTM=ναι · gcs=G100"
+site-b1955a,P4,fail,"αυτόματη συμφωνία εργαλείου και ανεξάρτητου labeler (medium): μετά την απόρριψη+reload trackers: AdSense, DoubleClick, GA · cookies: _ga_FZG8XERZM3@site-b1955a, _ga@site-b1955a"
+site-b1955a,A11Y,fail,"αυτόματη συμφωνία εργαλείου και ανεξάρτητου labeler (high): critical:1 serious:3 moderate:1 · color-contrast(serious,14), image-alt(critical,1), label-content-name-mismatch(serious"
+site-b1955a,T1,pass,αυτόματη συμφωνία εργαλείου και ανεξάρτητου labeler (high): δεν εντοπίστηκε chat widget
+site-b1955a,T2,pass,αυτόματη συμφωνία εργαλείου και ανεξάρτητου labeler (high): χειροκίνητη εξαίρεση μόνο (εικόνα AI με σήμανση)
+site-d5a1f7,P1,pass,"αυτόματη συμφωνία εργαλείου και ανεξάρτητου labeler (medium): κανένα γνωστό tracking cookie στη φόρτωση · άγνωστα: sbjs_current, sbjs_current_add, sbjs_first, sbjs_first_add, sbjs_mi"
+site-d5a1f7,P2,fail,"κρίση από τεκμήρια, όχι ανθρώπινη (31.10): log.pinterest.com/?type=pidget&guid=…&event=init: beacon του Pinterest widget με guid πριν τη συναίνεση (social plugin, ΔΕΕ C-40/17 Fashion ID)· το log.cookieyes.com είναι καταγραφή του CMP και δεν μετρά (μένει WARN)"
+site-d5a1f7,P4,fail,"κρίση από τεκμήρια, όχι ανθρώπινη (31.10): ίδιο beacon log.pinterest.com μετά την «Απόρριψη όλων»"
+site-d5a1f7,A11Y,fail,"αυτόματη συμφωνία εργαλείου και ανεξάρτητου labeler (high): serious:1 moderate:1 · color-contrast(serious,35)"
+site-d5a1f7,T1,pass,αυτόματη συμφωνία εργαλείου και ανεξάρτητου labeler (high): δεν εντοπίστηκε chat widget
+site-d5a1f7,T2,pass,αυτόματη συμφωνία εργαλείου και ανεξάρτητου labeler (high): χειροκίνητη εξαίρεση μόνο (εικόνα AI με σήμανση)
+site-4993cb,P1,fail,αυτόματη συμφωνία εργαλείου και ανεξάρτητου labeler (high): cookies στη φόρτωση: _gcl_au@site-4993cb
+site-4993cb,P2,fail,αυτόματη συμφωνία εργαλείου και ανεξάρτητου labeler (high): trackers στη φόρτωση: DoubleClick (1 requests) · GTM=ναι
+site-4993cb,P4,pass,αυτόματη συμφωνία εργαλείου και ανεξάρτητου labeler (high): δεν υπάρχει κουμπί απόρριψης (καλύπτεται από P3)
+site-4993cb,A11Y,pass,αυτόματη συμφωνία εργαλείου και ανεξάρτητου labeler (high): 0 violations
+site-4993cb,T1,pass,αυτόματη συμφωνία εργαλείου και ανεξάρτητου labeler (high): δεν εντοπίστηκε chat widget
+site-4993cb,T2,pass,αυτόματη συμφωνία εργαλείου και ανεξάρτητου labeler (high): χειροκίνητη εξαίρεση μόνο (εικόνα AI με σήμανση)
+site-60ceef,P1,pass,αυτόματη συμφωνία εργαλείου και ανεξάρτητου labeler (high): κανένα γνωστό tracking cookie στη φόρτωση
+site-60ceef,P2,pass,αυτόματη συμφωνία εργαλείου και ανεξάρτητου labeler (high): κανένα request σε tracker στη φόρτωση · GTM=όχι
+site-60ceef,P4,pass,αυτόματη συμφωνία εργαλείου και ανεξάρτητου labeler (medium): δεν υπάρχει κουμπί απόρριψης (καλύπτεται από P3)
+site-60ceef,A11Y,fail,"κρίση από τεκμήρια, όχι ανθρώπινη (31.10): axe 4.14 βρίσκει scrollable-region-focusable (WCAG 2.1.1, επίπεδο A) στο body σε κάθε φόρτωση· το εργαλείο το έχανε γιατί έτρεχε το axe με τη σελίδα κυλισμένη κατά 70px μετά την αναζήτηση banner· διορθώθηκε (scanner.py), νέα σάρωση: FAIL"
+site-60ceef,T1,pass,αυτόματη συμφωνία εργαλείου και ανεξάρτητου labeler (high): δεν εντοπίστηκε chat widget
+site-60ceef,T2,pass,αυτόματη συμφωνία εργαλείου και ανεξάρτητου labeler (high): χειροκίνητη εξαίρεση μόνο (εικόνα AI με σήμανση)
+site-27678c,P1,pass,"αυτόματη συμφωνία εργαλείου και ανεξάρτητου labeler (medium): κανένα γνωστό tracking cookie στη φόρτωση · άγνωστα: ApplicationGatewayAffinity, ApplicationGatewayAffinityCORS"
+site-27678c,P2,pass,αυτόματη συμφωνία εργαλείου και ανεξάρτητου labeler (high): κανένα request σε tracker στη φόρτωση · GTM=ναι
+site-27678c,P4,pass,αυτόματη συμφωνία εργαλείου και ανεξάρτητου labeler (medium): consent cookie: cookieyes-consent · το banner ξαναεμφανίστηκε
+site-27678c,A11Y,fail,"αυτόματη συμφωνία εργαλείου και ανεξάρτητου labeler (high): serious:1 · link-name(serious,6)"
+site-27678c,T1,pass,αυτόματη συμφωνία εργαλείου και ανεξάρτητου labeler (high): δεν εντοπίστηκε chat widget
+site-27678c,T2,pass,αυτόματη συμφωνία εργαλείου και ανεξάρτητου labeler (high): χειροκίνητη εξαίρεση μόνο (εικόνα AI με σήμανση)
+site-bec6e1,P1,pass,αυτόματη συμφωνία εργαλείου και ανεξάρτητου labeler (high): κανένα γνωστό tracking cookie στη φόρτωση
+site-bec6e1,P2,pass,αυτόματη συμφωνία εργαλείου και ανεξάρτητου labeler (high): κανένα request σε tracker στη φόρτωση · GTM=όχι
+site-bec6e1,P4,pass,αυτόματη συμφωνία εργαλείου και ανεξάρτητου labeler (medium): δεν υπάρχει κουμπί απόρριψης (καλύπτεται από P3)
+site-bec6e1,A11Y,fail,"αυτόματη συμφωνία εργαλείου και ανεξάρτητου labeler (high): serious:2 · color-contrast(serious,1), nested-interactive(serious,6)"
+site-bec6e1,T1,pass,αυτόματη συμφωνία εργαλείου και ανεξάρτητου labeler (high): δεν εντοπίστηκε chat widget
+site-bec6e1,T2,pass,αυτόματη συμφωνία εργαλείου και ανεξάρτητου labeler (high): χειροκίνητη εξαίρεση μόνο (εικόνα AI με σήμανση)
+site-7f28c3,P1,fail,"αυτόματη συμφωνία εργαλείου και ανεξάρτητου labeler (high): cookies στη φόρτωση: _gcl_au@site-7f28c3, NID@.google.com, test_cookie@.doubleclick.net, _ga_PTB6MMW5LQ@site-7f28c3, _"
+site-7f28c3,P2,fail,"αυτόματη συμφωνία εργαλείου και ανεξάρτητου labeler (high): trackers στη φόρτωση: DoubleClick, Facebook, GA (8 requests) · GTM=ναι · gcs=G111"
+site-7f28c3,P4,pass,αυτόματη συμφωνία εργαλείου και ανεξάρτητου labeler (high): δεν υπάρχει κουμπί απόρριψης (καλύπτεται από P3)
+site-7f28c3,A11Y,fail,"αυτόματη συμφωνία εργαλείου και ανεξάρτητου labeler (high): critical:1 serious:3 · button-name(critical,1), color-contrast(serious,6), frame-title(serious,2), link-name(serious,24)"
+site-7f28c3,T1,pass,αυτόματη συμφωνία εργαλείου και ανεξάρτητου labeler (medium): chat (άγνωστος vendor) με ένδειξη 'ai' στο widget
+site-7f28c3,T2,pass,αυτόματη συμφωνία εργαλείου και ανεξάρτητου labeler (high): χειροκίνητη εξαίρεση μόνο (εικόνα AI με σήμανση)
+site-cef56c,P1,pass,αυτόματη συμφωνία εργαλείου και ανεξάρτητου labeler (medium): κανένα γνωστό tracking cookie στη φόρτωση · άγνωστα: CMSPreferredCulture
+site-cef56c,P2,fail,"αυτόματη συμφωνία εργαλείου και ανεξάρτητου labeler (high): trackers στη φόρτωση: AdSense, GA (4 requests) · GTM=ναι · gcs=G100"
+site-cef56c,P4,fail,"αυτόματη συμφωνία εργαλείου και ανεξάρτητου labeler (high): μετά την απόρριψη+reload trackers: AdSense, GA · gcs=G100 (consent mode: όλα denied) · consent cookie: CMSCsrfCookie, Co"
+site-cef56c,A11Y,fail,"αυτόματη συμφωνία εργαλείου και ανεξάρτητου labeler (high): critical:3 serious:3 · button-name(critical,1), color-contrast(serious,13), html-has-lang(serious,1), label(critical,2)"
+site-cef56c,T1,pass,αυτόματη συμφωνία εργαλείου και ανεξάρτητου labeler (medium): chat (άγνωστος vendor) με ένδειξη 'ai' στο widget
+site-cef56c,T2,pass,αυτόματη συμφωνία εργαλείου και ανεξάρτητου labeler (high): χειροκίνητη εξαίρεση μόνο (εικόνα AI με σήμανση)
+site-3e603e,P1,pass,αυτόματη συμφωνία εργαλείου και ανεξάρτητου labeler (medium): κανένα γνωστό tracking cookie στη φόρτωση · άγνωστα: SGPBShowingLimitationDomain443
+site-3e603e,P2,fail,"κρίση από τεκμήρια, όχι ανθρώπινη (31.10): events.jotform.com/form/…?ref=…&res=…&eventID=…: beacon μέτρησης προβολών της φόρμας Jotform, όχι αναγκαίο για τη λειτουργία της φόρμας· αναλυτικά τρίτου πριν τη συναίνεση"
+site-3e603e,P4,fail,"κρίση από τεκμήρια, όχι ανθρώπινη (31.10): ίδιο beacon events.jotform.com μετά την «Απόρριψη»"
+site-3e603e,A11Y,fail,"αυτόματη συμφωνία εργαλείου και ανεξάρτητου labeler (high): critical:1 serious:3 · frame-title(serious,1), image-alt(critical,3), label-content-name-mismatch(serious,1), link-name("
+site-3e603e,T1,pass,"κρίση από τεκμήρια, όχι ανθρώπινη (31.10): chat CrowdPolicy κλειστό στη φόρτωση· όταν ανοίγει γράφει «Είμαι ο ψηφιακός βοηθός του Δήμου» (ένδειξη υπάρχει, screenshot labeler)· το εργαλείο δεν το έβλεπε (holder visibility:hidden, launcher visible)· διορθώθηκε, νέα σάρωση: WARN"
+site-3e603e,T2,pass,αυτόματη συμφωνία εργαλείου και ανεξάρτητου labeler (high): χειροκίνητη εξαίρεση μόνο (εικόνα AI με σήμανση)
+site-6eda90,P1,fail,"αυτόματη συμφωνία εργαλείου και ανεξάρτητου labeler (high): cookies στη φόρτωση: _ga_8P3HL80HD6@site-6eda90, _ga@site-6eda90, VISITOR_INFO1_LIVE@.youtube.com, VISITOR_PRIVACY_METAD"
+site-6eda90,P2,fail,"αυτόματη συμφωνία εργαλείου και ανεξάρτητου labeler (high): trackers στη φόρτωση: AdSense, DoubleClick, GA (10 requests) · GTM=ναι"
+site-6eda90,P4,fail,"αυτόματη συμφωνία εργαλείου και ανεξάρτητου labeler (medium): μετά την απόρριψη+reload trackers: AdSense, DoubleClick, GA · cookies: _ga@site-6eda90, VISITOR_INFO1_LIVE@.youtube.com,"
+site-6eda90,A11Y,fail,"αυτόματη συμφωνία εργαλείου και ανεξάρτητου labeler (high): critical:1 serious:5 · color-contrast(serious,54), frame-title(serious,1), image-alt(critical,6), link-name(serious,22)"
+site-6eda90,T1,pass,αυτόματη συμφωνία εργαλείου και ανεξάρτητου labeler (high): δεν εντοπίστηκε chat widget
+site-6eda90,T2,pass,αυτόματη συμφωνία εργαλείου και ανεξάρτητου labeler (high): χειροκίνητη εξαίρεση μόνο (εικόνα AI με σήμανση)
+site-b4bdfb,P1,fail,αυτόματη συμφωνία εργαλείου και ανεξάρτητου labeler (high): cookies στη φόρτωση: _gcl_au@site-b4bdfb
+site-b4bdfb,P2,fail,"αυτόματη συμφωνία εργαλείου και ανεξάρτητου labeler (high): trackers στη φόρτωση: DoubleClick, GoogleAds (4 requests) · GTM=ναι"
+site-b4bdfb,P4,fail,"αυτόματη συμφωνία εργαλείου και ανεξάρτητου labeler (high): μετά την απόρριψη+reload trackers: DoubleClick, GoogleAds · cookies: _gcl_au@site-b4bdfb · consent cookie: cookiela"
+site-b4bdfb,A11Y,fail,"αυτόματη συμφωνία εργαλείου και ανεξάρτητου labeler (high): critical:1 serious:2 moderate:1 · color-contrast(serious,45), link-name(serious,22), select-name(critical,1)"
+site-b4bdfb,T1,pass,αυτόματη συμφωνία εργαλείου και ανεξάρτητου labeler (high): δεν εντοπίστηκε chat widget
+site-b4bdfb,T2,pass,αυτόματη συμφωνία εργαλείου και ανεξάρτητου labeler (high): χειροκίνητη εξαίρεση μόνο (εικόνα AI με σήμανση)
+site-575816,P1,fail,"αυτόματη συμφωνία εργαλείου και ανεξάρτητου labeler (high): cookies στη φόρτωση: _ga_Y0EZSG4FRB@site-575816, _ga@site-575816"
+site-575816,P2,fail,αυτόματη συμφωνία εργαλείου και ανεξάρτητου labeler (high): trackers στη φόρτωση: GA (1 requests) · GTM=ναι
+site-575816,P4,fail,"αυτόματη συμφωνία εργαλείου και ανεξάρτητου labeler (high): μετά την απόρριψη+reload trackers: GA · cookies: _ga@site-575816, _ga_Y0EZSG4FRB@site-575816 · consent cookie: essential"
+site-575816,A11Y,fail,"αυτόματη συμφωνία εργαλείου και ανεξάρτητου labeler (high): serious:1 · label-content-name-mismatch(serious,3)"
+site-575816,T1,pass,αυτόματη συμφωνία εργαλείου και ανεξάρτητου labeler (high): δεν εντοπίστηκε chat widget
+site-575816,T2,pass,αυτόματη συμφωνία εργαλείου και ανεξάρτητου labeler (high): χειροκίνητη εξαίρεση μόνο (εικόνα AI με σήμανση)
+site-794b5f,P1,fail,"κρίση από τεκμήρια, όχι ανθρώπινη (31.10): MOOSEND_USER_ID: μόνιμο αναγνωριστικό χρήστη του Moosend (email marketing), γράφεται από το script cdn.stat-track.com πριν τη συναίνεση· το εργαλείο κόβει για exitIntentFlag (γράφτηκε από tracker host), σωστό αποτέλεσμα"
+site-794b5f,P2,fail,"κρίση από τεκμήρια, όχι ανθρώπινη (31.10): Microsoft Clarity (clarity.ms/tag, n.clarity.ms/collect) και Moosend φορτώνουν μετά το scroll, πριν από κάθε κλικ· το scroll δεν είναι συγκατάθεση (EDPB 05/2020 §86)· ο labeler δεν έκανε scroll"
+site-794b5f,P4,fail,"κρίση από τεκμήρια, όχι ανθρώπινη (31.10): n.clarity.ms/collect μετά την «Απόρριψη όλων» (και ο labeler το είδε αμέσως μετά το κλικ)"
+site-794b5f,A11Y,fail,"αυτόματη συμφωνία εργαλείου και ανεξάρτητου labeler (high): serious:5 moderate:1 · color-contrast(serious,93), label-content-name-mismatch(serious,26), link-name(serious,2), listit"
+site-794b5f,T1,pass,αυτόματη συμφωνία εργαλείου και ανεξάρτητου labeler (high): δεν εντοπίστηκε chat widget
+site-794b5f,T2,pass,αυτόματη συμφωνία εργαλείου και ανεξάρτητου labeler (high): χειροκίνητη εξαίρεση μόνο (εικόνα AI με σήμανση)
+site-7ee9c9,P1,pass,"αυτόματη συμφωνία εργαλείου και ανεξάρτητου labeler (medium): κανένα γνωστό tracking cookie στη φόρτωση · άγνωστα: sbjs_current, sbjs_current_add, sbjs_first, sbjs_first_add, sbjs_mi"
+site-7ee9c9,P2,pass,αυτόματη συμφωνία εργαλείου και ανεξάρτητου labeler (high): κανένα request σε tracker στη φόρτωση · GTM=όχι
+site-7ee9c9,P4,pass,αυτόματη συμφωνία εργαλείου και ανεξάρτητου labeler (medium): δεν υπάρχει κουμπί απόρριψης (καλύπτεται από P3)
+site-7ee9c9,A11Y,fail,"αυτόματη συμφωνία εργαλείου και ανεξάρτητου labeler (high): serious:4 · aria-input-field-name(serious,2), frame-title(serious,1), list(serious,2), nested-interactive(serious,11)"
+site-7ee9c9,T1,pass,αυτόματη συμφωνία εργαλείου και ανεξάρτητου labeler (high): δεν εντοπίστηκε chat widget
+site-7ee9c9,T2,pass,αυτόματη συμφωνία εργαλείου και ανεξάρτητου labeler (high): χειροκίνητη εξαίρεση μόνο (εικόνα AI με σήμανση)
+site-c41d4a,P1,fail,"αυτόματη συμφωνία εργαλείου και ανεξάρτητου labeler (high): cookies στη φόρτωση: _gcl_au@site-c41d4a, _ttp@.tiktok.com, _ga_4HFQND6M1D@site-c41d4a, _ga@site-c41d4a, _fbp@.vigosh"
+site-c41d4a,P2,fail,"αυτόματη συμφωνία εργαλείου και ανεξάρτητου labeler (high): trackers στη φόρτωση: DoubleClick, Facebook, GA, Taboola, TikTok (17 requests) · GTM=ναι · gcs=G111"
+site-c41d4a,P4,fail,"αυτόματη συμφωνία εργαλείου και ανεξάρτητου labeler (high): μετά την απόρριψη+reload trackers: DoubleClick, Facebook, GA, Taboola, TikTok · cookies: _gcl_au@site-c41d4a, _ttp@.tik"
+site-c41d4a,A11Y,fail,"αυτόματη συμφωνία εργαλείου και ανεξάρτητου labeler (high): critical:2 serious:2 moderate:1 · button-name(critical,1), color-contrast(serious,18), image-alt(critical,22), link-name"
+site-c41d4a,T1,pass,αυτόματη συμφωνία εργαλείου και ανεξάρτητου labeler (high): δεν εντοπίστηκε chat widget
+site-c41d4a,T2,pass,αυτόματη συμφωνία εργαλείου και ανεξάρτητου labeler (high): χειροκίνητη εξαίρεση μόνο (εικόνα AI με σήμανση)
+site-c0efb7,P1,fail,"αυτόματη συμφωνία εργαλείου και ανεξάρτητου labeler (high): cookies στη φόρτωση: _ga_QHL2YPYT73@site-c0efb7, _ga@site-c0efb7"
+site-c0efb7,P2,fail,αυτόματη συμφωνία εργαλείου και ανεξάρτητου labeler (high): trackers στη φόρτωση: GA (1 requests) · GTM=ναι
+site-c0efb7,P4,pass,"κρίση από τεκμήρια, όχι ανθρώπινη (31.10): δεν υπάρχει κουμπί απόρριψης· ο labeler θεώρησε απόρριψη το link «Πολιτική απορρήτου» (η ρίζα «απορρ» πιάνει και το «απόρρητο»)· διορθώθηκε στον labeler· P4 SKIPPED σωστό"
+site-c0efb7,A11Y,fail,"αυτόματη συμφωνία εργαλείου και ανεξάρτητου labeler (high): serious:2 · color-contrast(serious,2), link-name(serious,3)"
+site-c0efb7,T1,pass,αυτόματη συμφωνία εργαλείου και ανεξάρτητου labeler (high): δεν εντοπίστηκε chat widget
+site-c0efb7,T2,pass,αυτόματη συμφωνία εργαλείου και ανεξάρτητου labeler (high): χειροκίνητη εξαίρεση μόνο (εικόνα AI με σήμανση)
+site-33ac50,P1,pass,"αυτόματη συμφωνία εργαλείου και ανεξάρτητου labeler (medium): κανένα γνωστό tracking cookie στη φόρτωση · άγνωστα: __Secure-next-auth.callback-url, g_state"
+site-33ac50,P2,fail,"αυτόματη συμφωνία εργαλείου και ανεξάρτητου labeler (high): trackers στη φόρτωση: AdSense, GA (2 requests) · GTM=ναι · gcs=G100"
+site-33ac50,P4,fail,"αυτόματη συμφωνία εργαλείου και ανεξάρτητου labeler (high): μετά την απόρριψη+reload trackers: AdSense, GA · gcs=G100 (consent mode: όλα denied) · consent cookie: cc_cookie"
+site-33ac50,A11Y,fail,"αυτόματη συμφωνία εργαλείου και ανεξάρτητου labeler (high): critical:3 serious:2 · button-name(critical,3), color-contrast(serious,26), image-alt(critical,2), label(critical,1)"
+site-33ac50,T1,pass,αυτόματη συμφωνία εργαλείου και ανεξάρτητου labeler (high): δεν εντοπίστηκε chat widget
+site-33ac50,T2,pass,αυτόματη συμφωνία εργαλείου και ανεξάρτητου labeler (high): χειροκίνητη εξαίρεση μόνο (εικόνα AI με σήμανση)
+site-7901c4,P1,fail,"αυτόματη συμφωνία εργαλείου και ανεξάρτητου labeler (high): cookies στη φόρτωση: _gcl_au@site-7901c4, _ga_Q2D0C75TK4@site-7901c4, _ga@site-7901c4"
+site-7901c4,P2,fail,"αυτόματη συμφωνία εργαλείου και ανεξάρτητου labeler (high): trackers στη φόρτωση: AdSense, DoubleClick, GA (7 requests) · GTM=ναι"
+site-7901c4,P4,fail,"αυτόματη συμφωνία εργαλείου και ανεξάρτητου labeler (high): μετά την απόρριψη+reload trackers: AdSense, GA, GoogleAds · cookies: _gcl_au@site-7901c4, _ga@site-7901c4, __eoi@."
+site-7901c4,A11Y,fail,"αυτόματη συμφωνία εργαλείου και ανεξάρτητου labeler (high): critical:1 serious:2 · color-contrast(serious,16), label(critical,1), link-name(serious,1)"
+site-7901c4,T1,pass,αυτόματη συμφωνία εργαλείου και ανεξάρτητου labeler (high): δεν εντοπίστηκε chat widget
+site-7901c4,T2,pass,αυτόματη συμφωνία εργαλείου και ανεξάρτητου labeler (high): χειροκίνητη εξαίρεση μόνο (εικόνα AI με σήμανση)
+site-ae04d8,P1,fail,"αυτόματη συμφωνία εργαλείου και ανεξάρτητου labeler (high): cookies στη φόρτωση: __utma@site-ae04d8, __utmc@site-ae04d8, __utmz@site-ae04d8, __utmb@site-ae04d8, _fbp@site-ae04d8"
+site-ae04d8,P2,fail,"αυτόματη συμφωνία εργαλείου και ανεξάρτητου labeler (high): trackers στη φόρτωση: Facebook, GA (8 requests) · GTM=όχι"
+site-ae04d8,P4,pass,"κρίση από τεκμήρια, όχι ανθρώπινη (31.10): το banner έχει μόνο «Το κατάλαβα»· ο labeler πάτησε το link «Πολιτική Απορρήτου» ως απόρριψη· P4 SKIPPED σωστό (το «συνεχίζοντας αποδέχεστε» είναι θέμα του P3 που αφαιρέθηκε)"
+site-ae04d8,A11Y,fail,"αυτόματη συμφωνία εργαλείου και ανεξάρτητου labeler (high): critical:2 serious:5 · color-contrast(serious,18), html-has-lang(serious,1), image-alt(critical,73), label(critical,1)"
+site-ae04d8,T1,pass,αυτόματη συμφωνία εργαλείου και ανεξάρτητου labeler (high): δεν εντοπίστηκε chat widget
+site-ae04d8,T2,pass,αυτόματη συμφωνία εργαλείου και ανεξάρτητου labeler (high): χειροκίνητη εξαίρεση μόνο (εικόνα AI με σήμανση)
+site-2344ce,P1,pass,αυτόματη συμφωνία εργαλείου και ανεξάρτητου labeler (high): κανένα γνωστό tracking cookie στη φόρτωση
+site-2344ce,P2,pass,αυτόματη συμφωνία εργαλείου και ανεξάρτητου labeler (high): κανένα request σε tracker στη φόρτωση · GTM=όχι
+site-2344ce,P4,pass,αυτόματη συμφωνία εργαλείου και ανεξάρτητου labeler (medium): δεν υπάρχει κουμπί απόρριψης (καλύπτεται από P3)
+site-2344ce,A11Y,pass,αυτόματη συμφωνία εργαλείου και ανεξάρτητου labeler (high): 0 violations
+site-2344ce,T1,pass,αυτόματη συμφωνία εργαλείου και ανεξάρτητου labeler (high): δεν εντοπίστηκε chat widget
+site-2344ce,T2,pass,αυτόματη συμφωνία εργαλείου και ανεξάρτητου labeler (high): χειροκίνητη εξαίρεση μόνο (εικόνα AI με σήμανση)
+site-e0cd30,P1,pass,αυτόματη συμφωνία εργαλείου και ανεξάρτητου labeler (medium): κανένα γνωστό tracking cookie στη φόρτωση · άγνωστα: c73f56d1ae932f46be93d71b5fa07d25
+site-e0cd30,P2,pass,αυτόματη συμφωνία εργαλείου και ανεξάρτητου labeler (high): κανένα request σε tracker στη φόρτωση · GTM=όχι
+site-e0cd30,P4,pass,αυτόματη συμφωνία εργαλείου και ανεξάρτητου labeler (medium): δεν υπάρχει κουμπί απόρριψης (καλύπτεται από P3)
+site-e0cd30,A11Y,pass,αυτόματη συμφωνία εργαλείου και ανεξάρτητου labeler (high): 0 violations
+site-e0cd30,T1,pass,αυτόματη συμφωνία εργαλείου και ανεξάρτητου labeler (high): δεν εντοπίστηκε chat widget
+site-e0cd30,T2,pass,αυτόματη συμφωνία εργαλείου και ανεξάρτητου labeler (high): χειροκίνητη εξαίρεση μόνο (εικόνα AI με σήμανση)
+site-80dd8f,P1,pass,αυτόματη συμφωνία εργαλείου και ανεξάρτητου labeler (high): κανένα γνωστό tracking cookie στη φόρτωση
+site-80dd8f,P2,pass,αυτόματη συμφωνία εργαλείου και ανεξάρτητου labeler (high): κανένα request σε tracker στη φόρτωση · GTM=όχι
+site-80dd8f,P4,pass,αυτόματη συμφωνία εργαλείου και ανεξάρτητου labeler (medium): δεν υπάρχει κουμπί απόρριψης (καλύπτεται από P3)
+site-80dd8f,A11Y,pass,αυτόματη συμφωνία εργαλείου και ανεξάρτητου labeler (high): 0 violations
+site-80dd8f,T1,pass,αυτόματη συμφωνία εργαλείου και ανεξάρτητου labeler (high): δεν εντοπίστηκε chat widget
+site-80dd8f,T2,pass,αυτόματη συμφωνία εργαλείου και ανεξάρτητου labeler (high): χειροκίνητη εξαίρεση μόνο (εικόνα AI με σήμανση)
+site-2d602e,P1,pass,αυτόματη συμφωνία εργαλείου και ανεξάρτητου labeler (high): κανένα γνωστό tracking cookie στη φόρτωση
+site-2d602e,P2,pass,αυτόματη συμφωνία εργαλείου και ανεξάρτητου labeler (high): κανένα request σε tracker στη φόρτωση · GTM=όχι
+site-2d602e,P4,pass,αυτόματη συμφωνία εργαλείου και ανεξάρτητου labeler (medium): δεν υπάρχει κουμπί απόρριψης (καλύπτεται από P3)
+site-2d602e,A11Y,pass,αυτόματη συμφωνία εργαλείου και ανεξάρτητου labeler (high): 0 violations
+site-2d602e,T1,pass,αυτόματη συμφωνία εργαλείου και ανεξάρτητου labeler (high): δεν εντοπίστηκε chat widget
+site-2d602e,T2,pass,αυτόματη συμφωνία εργαλείου και ανεξάρτητου labeler (high): χειροκίνητη εξαίρεση μόνο (εικόνα AI με σήμανση)
+site-ed05bf,P1,pass,αυτόματη συμφωνία εργαλείου και ανεξάρτητου labeler (high): κανένα γνωστό tracking cookie στη φόρτωση
+site-ed05bf,P2,pass,αυτόματη συμφωνία εργαλείου και ανεξάρτητου labeler (high): κανένα request σε tracker στη φόρτωση · GTM=όχι
+site-ed05bf,P4,pass,αυτόματη συμφωνία εργαλείου και ανεξάρτητου labeler (high): δεν υπάρχει κουμπί απόρριψης (καλύπτεται από P3)
+site-ed05bf,A11Y,pass,αυτόματη συμφωνία εργαλείου και ανεξάρτητου labeler (high): 0 violations
+site-ed05bf,T1,pass,αυτόματη συμφωνία εργαλείου και ανεξάρτητου labeler (high): δεν εντοπίστηκε chat widget
+site-ed05bf,T2,pass,αυτόματη συμφωνία εργαλείου και ανεξάρτητου labeler (high): χειροκίνητη εξαίρεση μόνο (εικόνα AI με σήμανση)
+site-59b21d,P1,pass,αυτόματη συμφωνία εργαλείου και ανεξάρτητου labeler (high): κανένα γνωστό tracking cookie στη φόρτωση
+site-59b21d,P2,pass,αυτόματη συμφωνία εργαλείου και ανεξάρτητου labeler (high): κανένα request σε tracker στη φόρτωση · GTM=όχι
+site-59b21d,P4,pass,αυτόματη συμφωνία εργαλείου και ανεξάρτητου labeler (medium): consent cookie: όχι · το banner ξαναεμφανίστηκε
+site-59b21d,A11Y,pass,αυτόματη συμφωνία εργαλείου και ανεξάρτητου labeler (high): 0 violations
+site-59b21d,T1,pass,αυτόματη συμφωνία εργαλείου και ανεξάρτητου labeler (high): δεν εντοπίστηκε chat widget
+site-59b21d,T2,pass,αυτόματη συμφωνία εργαλείου και ανεξάρτητου labeler (high): χειροκίνητη εξαίρεση μόνο (εικόνα AI με σήμανση)
+site-d98fcb,P1,pass,αυτόματη συμφωνία εργαλείου και ανεξάρτητου labeler (high): κανένα γνωστό tracking cookie στη φόρτωση
+site-d98fcb,P2,pass,αυτόματη συμφωνία εργαλείου και ανεξάρτητου labeler (high): κανένα request σε tracker στη φόρτωση · GTM=όχι
+site-d98fcb,P4,pass,αυτόματη συμφωνία εργαλείου και ανεξάρτητου labeler (high): δεν υπάρχει κουμπί απόρριψης (καλύπτεται από P3)
+site-d98fcb,A11Y,pass,αυτόματη συμφωνία εργαλείου και ανεξάρτητου labeler (high): 0 violations
+site-d98fcb,T1,pass,αυτόματη συμφωνία εργαλείου και ανεξάρτητου labeler (high): δεν εντοπίστηκε chat widget
+site-d98fcb,T2,pass,αυτόματη συμφωνία εργαλείου και ανεξάρτητου labeler (high): χειροκίνητη εξαίρεση μόνο (εικόνα AI με σήμανση)
+site-6c3685,P1,pass,"αυτόματη συμφωνία εργαλείου και ανεξάρτητου labeler (medium): κανένα γνωστό tracking cookie στη φόρτωση · άγνωστα: sbjs_current, sbjs_current_add, sbjs_first, sbjs_first_add, sbjs_mi"
+site-6c3685,P2,pass,αυτόματη συμφωνία εργαλείου και ανεξάρτητου labeler (high): κανένα request σε tracker στη φόρτωση · GTM=όχι
+site-6c3685,P4,pass,"αυτόματη συμφωνία εργαλείου και ανεξάρτητου labeler (high): consent cookie: cookielawinfo-checkbox-necessary, CookieLawInfoConsent, viewed_cookie_policy"
+site-6c3685,A11Y,fail,"αυτόματη συμφωνία εργαλείου και ανεξάρτητου labeler (high): critical:1 serious:2 · color-contrast(serious,1), label(critical,1), link-name(serious,1)"
+site-6c3685,T1,pass,αυτόματη συμφωνία εργαλείου και ανεξάρτητου labeler (high): δεν εντοπίστηκε chat widget
+site-6c3685,T2,pass,αυτόματη συμφωνία εργαλείου και ανεξάρτητου labeler (high): χειροκίνητη εξαίρεση μόνο (εικόνα AI με σήμανση)
+site-b0bee9,P1,pass,αυτόματη συμφωνία εργαλείου και ανεξάρτητου labeler (medium): κανένα γνωστό tracking cookie στη φόρτωση · άγνωστα: uid
+site-b0bee9,P2,fail,αυτόματη συμφωνία εργαλείου και ανεξάρτητου labeler (high): trackers στη φόρτωση: GA (1 requests) · GTM=ναι · gcs=G100
+site-b0bee9,P4,fail,"αυτόματη συμφωνία εργαλείου και ανεξάρτητου labeler (medium): μετά την απόρριψη+reload trackers: GA · gcs=G100 (consent mode: όλα denied) · consent cookie: cmplz_policy_id, cmplz_ban"
+site-b0bee9,A11Y,fail,"αυτόματη συμφωνία εργαλείου και ανεξάρτητου labeler (high): serious:2 · color-contrast(serious,9), link-name(serious,7)"
+site-b0bee9,T1,pass,αυτόματη συμφωνία εργαλείου και ανεξάρτητου labeler (high): δεν εντοπίστηκε chat widget
+site-b0bee9,T2,pass,αυτόματη συμφωνία εργαλείου και ανεξάρτητου labeler (high): χειροκίνητη εξαίρεση μόνο (εικόνα AI με σήμανση)
