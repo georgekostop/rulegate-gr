@@ -210,8 +210,8 @@ def main(argv: list[str] | None = None) -> int:
         sp.add_argument("--html", metavar="FILE", help="write self-contained HTML report to FILE")
         sp.add_argument("--anonymize", action="store_true",
                         help="do not name the scanned site in the output: its domain becomes --label, its name «site»")
-        sp.add_argument("--label", default="site.example", metavar="DOMAIN",
-                        help="with --anonymize: the pseudonym for the site's domain (default site.example)")
+        sp.add_argument("--label", default=None, metavar="DOMAIN",
+                        help="with --anonymize: the pseudonym for the site's domain (default: its type as the scan saw it, e.g. e-shop.example, else site.example)")
         sp.add_argument("--redact", action="append", metavar="WORD",
                         help="with --anonymize: one more name of the site to hide (its Greek name), or a domain of "
                              "its own (its CDN); repeatable")

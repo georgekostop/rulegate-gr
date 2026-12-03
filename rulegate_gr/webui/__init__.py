@@ -109,8 +109,9 @@ class Engine:
                 rep = scan(target, **kw)
             label = self.target
             if opts.get("anon"):   # the report, its file name and the history never name the site
-                from ..anonymize import Anonymizer, anonymize, label_for
-                a = Anonymizer(rep.final_url or rep.url, label_for(opts.get("anon_type")))
+                from ..anonymize import Anonymizer, anonymize, label_for, site_type
+                kind = opts.get("anon_type", "").strip() or site_type(rep.meta.get("scope"))
+                a = Anonymizer(rep.final_url or rep.url, label_for(kind))
                 label = a.text(label or "")
                 anonymize(rep, a.label)
             stamp = datetime.now().strftime("%Y%m%d-%H%M%S")

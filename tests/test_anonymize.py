@@ -47,7 +47,7 @@ def test_cli_flags_do_not_swallow_the_url():
     finally:
         cli._run = orig
     a = seen["a"]
-    assert a.anonymize and a.url == "https://www.shop-example.gr/" and a.label == "site.example" and a.redact == ["ΣΟΠ"]
+    assert a.anonymize and a.url == "https://www.shop-example.gr/" and a.label is None and a.redact == ["ΣΟΠ"]
 
 
 def test_redact_domain_is_another_own_domain():
@@ -80,3 +80,30 @@ def test_app_anonymous_report_names_only_the_type(tmp_path, monkeypatch):
     blob = "".join(p.read_text(encoding="utf-8") for p in files)
     assert "shop-example" not in blob.lower() and "www.e-shop.example" in blob
     assert webui.history()[0]["url"] == "www.e-shop.example"
+
+
+def test_site_type_from_the_scan():
+    from rulegate_gr.anonymize import site_type
+    assert site_type({"public": False, "eaa": ["ecommerce"]}) == "e-shop"
+    assert site_type({"public": False, "eaa": ["ecommerce", "banking"]}) == "τράπεζα"
+    assert site_type({"public": True, "eaa": []}) == "δημόσιος-φορέας"
+    assert site_type({"public": False, "eaa": []}) == site_type(None) == "site"
+
+
+def test_no_label_means_the_type_the_scan_saw(tmp_path, monkeypatch):
+    r = _report()
+    r.meta["scope"] = {"public": False, "eaa": ["ecommerce"], "why": []}
+    anonymize(r, label=None)
+    assert r.final_url == "https://www.e-shop.example/el/"
+    # and the app, with the type field left empty
+    import rulegate_gr.scanner as scanner
+    from rulegate_gr import webui
+    monkeypatch.setenv("RULEGATE_REPORTS_DIR", str(tmp_path))
+    r2 = _report()
+    r2.meta["scope"] = {"public": False, "eaa": ["banking"], "why": []}
+    monkeypatch.setattr(scanner, "scan", lambda url, **kw: r2)
+    eng = webui.Engine()
+    eng.target = "www.shop-example.gr"
+    eng._run("https://www.shop-example.gr/", None, None,
+             dict(pages=1, settle=0, mobile=False, subs=False, scope=None, anon=True, anon_type=""))
+    assert webui.history()[0]["url"] == "www.τράπεζα.example"

@@ -71,14 +71,32 @@ class Anonymizer:
         return v
 
 
+# the scanner's landing-page classification (scope.py) -> the word that replaces the site's name
+_TYPES = [("public", "δημόσιος-φορέας"), ("banking", "τράπεζα"), ("telecom", "τηλεπικοινωνίες"),
+          ("transport", "μεταφορές"), ("audiovisual", "οπτικοακουστικά"), ("ebook", "e-books"), ("ecommerce", "e-shop")]
+
+
+def site_type(scope: dict | None) -> str:
+    """What kind of site the scan saw, from the same signals as the accessibility hint: «e-shop», «τράπεζα»…;
+    «site» when it is none of them (a news site, a blog). A heuristic for a pseudonym, not a legal classification."""
+    scope = scope or {}
+    for key, word in _TYPES:
+        if (key == "public" and scope.get("public")) or key in (scope.get("eaa") or []):
+            return word
+    return "site"
+
+
 def label_for(kind: str | None) -> str:
     """«e-shop», «Ειδησεογραφικό site» -> e-shop.example, ειδησεογραφικό-site.example; empty -> site.example."""
     word = re.sub(r"[^\w-]+", "-", (kind or "").strip().lower()).strip("-_")[:30]
     return f"{word}.example" if word else DEFAULT_LABEL
 
 
-def anonymize(report, label: str = DEFAULT_LABEL, redact: list[str] | tuple = ()):
-    """Rewrite the report in place so that it does not name the scanned site; returns it."""
+def anonymize(report, label: str | None = DEFAULT_LABEL, redact: list[str] | tuple = ()):
+    """Rewrite the report in place so that it does not name the scanned site; returns it.
+    label None: the site's type as the scan classified it (e-shop.example, τράπεζα.example, site.example)."""
+    if not label:
+        label = label_for(site_type(report.meta.get("scope")))
     a = Anonymizer(report.final_url or report.url, label, redact)
     a.value(report)
     report.meta["anonymized"] = True
