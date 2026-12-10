@@ -13,6 +13,8 @@ from urllib.parse import urlparse
 
 from playwright.sync_api import Error as PWError
 
+from .frames import frame_eval
+
 AXE_PATH = Path(__file__).parent / "data" / "axe" / "axe.min.js"
 
 # WCAG 2.1 A + AA. Best-practice / experimental / AAA / 2.2 are not requested.
@@ -38,7 +40,7 @@ async (timeoutMs) => {
 
 def _inject(frame) -> bool:
     try:
-        if frame.evaluate("() => typeof window.axe !== 'undefined'"):
+        if frame_eval(frame, "() => typeof window.axe !== 'undefined'"):
             return True
         frame.add_script_tag(path=str(AXE_PATH))
         return True

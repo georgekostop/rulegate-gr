@@ -23,6 +23,8 @@ from __future__ import annotations
 
 from playwright.sync_api import Error as PWError
 
+from .frames import frame_eval
+
 # Patterns run on labels that are lower-cased and stripped of accents.
 DETECT_JS = r"""
 () => {
@@ -117,7 +119,7 @@ def detect(page) -> dict:
     best = None
     for frame in page.frames:
         try:
-            banners = frame.evaluate(DETECT_JS)
+            banners = frame_eval(frame, DETECT_JS)
         except PWError:
             continue  # detached / navigating frame
         for b in (banners or []):   # evaluate may return None (page tampered with serialisation)
@@ -163,7 +165,7 @@ def reveal(page, banner: dict, settings: dict) -> dict:
     try:
         for frame in page.frames:
             try:
-                layers = frame.evaluate(DETECT_JS)
+                layers = frame_eval(frame, DETECT_JS)
             except PWError:
                 continue
             seen_ids: set[str] = set()

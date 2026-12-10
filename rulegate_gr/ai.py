@@ -14,6 +14,8 @@ from urllib.parse import urlparse
 
 from playwright.sync_api import Error as PWError
 
+from .frames import frame_eval
+
 from .data import provenance
 from .data.chatbots import match_vendor
 
@@ -168,7 +170,7 @@ def detect_chat(page, requests: list[dict]) -> dict:
     widgets: list[dict] = []
     for frame in page.frames:
         try:
-            found = frame.evaluate(CHAT_JS)
+            found = frame_eval(frame, CHAT_JS)
         except PWError:
             continue
         for w in (found or []):
@@ -185,7 +187,7 @@ def detect_chat(page, requests: list[dict]) -> dict:
                 or any(k in frame.url.lower() for k in ("chat", "bot", "assistant", "messenger"))):
             continue
         try:
-            info = frame.evaluate(FRAME_TEXT_JS)
+            info = frame_eval(frame, FRAME_TEXT_JS)
         except PWError:
             continue
         if not info:

@@ -21,6 +21,8 @@ from urllib.parse import urlparse
 
 from playwright.sync_api import Error as PWError
 
+from .frames import frame_eval
+
 COOKIE_WRITER_JS = r"""
 (() => {
   if (window.__rg_cookie_writers) return;
@@ -102,7 +104,7 @@ def cookie_writers(page) -> dict[str, str]:
     out: dict[str, str] = {}
     for frame in page.frames:
         try:
-            for name, src in (frame.evaluate(READ_WRITERS_JS) or {}).items():
+            for name, src in (frame_eval(frame, READ_WRITERS_JS) or {}).items():
                 host = urlparse(src).hostname or ""
                 if host and name not in out:
                     out[name] = host

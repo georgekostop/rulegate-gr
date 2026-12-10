@@ -59,5 +59,6 @@ def check(ctx) -> tuple[str, list[Finding]]:
             f"Chatbot ({names}) ως κλειστό launcher χωρίς ένδειξη AI: η ενημέρωση οφείλεται το αργότερο στην πρώτη "
             "αλληλεπίδραση (άρθρο 50(5)); άνοιξε το chat και έλεγξε", detail)]
     return WARN, [Finding(
-        f"Chat widget ({names}) χωρίς ένδειξη AI: δεν διακρίνεται αν απαντά άνθρωπος ή bot, χρειάζεται έλεγχος",
+        f"Chat widget ({names}): δεν φαίνεται ένδειξη AI όσο το chat είναι κλειστό, ούτε αν απαντά άνθρωπος ή bot· "
+        "άνοιξε το chat και έλεγξε",
         detail)]
