@@ -5,6 +5,7 @@ and settle, with zero clicks. A request counts even if it failed, because
 the attempt itself transmits data (IP, user agent, referrer, cookies).
 
   request to a known tracker            -> FAIL (blocker)
+  Google hit with Consent Mode "denied" -> WARN (cookieless ping: whether 5(3) applies is interpretation)
   only a tag manager loaded             -> WARN (contested, needs review)
   no tracker requests                   -> PASS
 """
