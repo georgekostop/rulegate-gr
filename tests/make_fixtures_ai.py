@@ -144,6 +144,20 @@ def t1() -> None:
           '<article><h2>Νέα έκδοση</h2>'
           '<img class="imagefit wp-post-image" src="/wp-content/uploads/chatgpt-logo-new.jpg" alt="Λογότυπο" '
           'style="width:300px;height:200px"><p>Κείμενο άρθρου.</p></article>'))
+    # Regression (blind check, a news site): article cards whose title is a headline about chatbots or
+    # "συνομιλίες" (talks) are not chat widgets
+    write("t1_headline_mentions_chatbot", page("T1 PASS: τίτλοι άρθρων για chatbots",
+          '<div class="article" title="AI chatbots και προσωπικά δεδομένα: τι πρέπει να γνωρίζουν οι χρήστες" '
+          'style="width:300px;height:80px"><a href="/a1">AI chatbots και προσωπικά δεδομένα</a></div>'
+          '<div class="article" title="ΕΕ – Κίνα: συνομιλίες στο Πεκίνο για την αποφυγή εμπορικού πολέμου" '
+          'style="width:300px;height:80px"><a href="/a2">ΕΕ – Κίνα: συνομιλίες στο Πεκίνο</a></div>'))
+    # Regression (blind check, an e-shop): the chatbot renders inside an open shadow root
+    write("t1_shadow_bot_open_undisclosed", page("T1 FAIL: ανοιχτό παράθυρο συνομιλίας μέσα σε shadow DOM", "",
+          'const h = document.createElement("div"); h.style.cssText = "position:fixed;bottom:16px;right:16px";'
+          'document.body.appendChild(h); const r = h.attachShadow({mode: "open"});'
+          'r.innerHTML = \'<div id="chatbot" style="width:320px;background:#fff;border:1px solid #ccc;padding:12px">'
+          '<span>Καλησπέρα! Πώς μπορώ να βοηθήσω;</span><input type="text" placeholder="Γράψτε το μήνυμά σας" '
+          'style="width:100%"><button>Αποστολή</button></div>\';'))
     (ROOT / "_thirdparty" / "chat.html").write_text(
         '<!doctype html><html lang="el"><head><meta charset="utf-8"><title>Chat</title></head><body>'
         '<p>Ψηφιακός βοηθός με τεχνητή νοημοσύνη. Οι απαντήσεις παράγονται αυτόματα.</p>'

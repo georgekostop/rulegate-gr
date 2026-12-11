@@ -46,6 +46,20 @@ CHAT_JS = r"""
   const hintOf = el => norm([el.tagName, el.id, el.className && el.className.baseVal === undefined ? el.className : '',
                              el.getAttribute('aria-label'), el.getAttribute('title'),
                              el.getAttribute('data-testid'), el.getAttribute('src')].filter(Boolean).join(' '));
+  // label-only hint (aria-label/title) vs. structural hint (tag/id/class/testid/src): a news card whose
+  // title is a headline ("AI chatbots και προσωπικά δεδομένα…", "συνομιλίες στο Πεκίνο…") is not a widget
+  const structOf = el => norm([el.tagName, el.id, el.className && el.className.baseVal === undefined ? el.className : '',
+                               el.getAttribute('data-testid'), el.getAttribute('src')].filter(Boolean).join(' '));
+  const labelOf = el => norm([el.getAttribute('aria-label'), el.getAttribute('title')].filter(Boolean).join(' '));
+  const CARD = /article|post|card|teaser|story|news|headline/;
+  // every element, including those inside open shadow roots (some chatbots render there)
+  const allEls = (root, out = []) => {
+    for (const el of root.querySelectorAll('*')) {
+      out.push(el);
+      if (el.shadowRoot) allEls(el.shadowRoot, out);
+    }
+    return out;
+  };
   const seenText = el => norm((el.innerText || '') + ' ' + (el.getAttribute('aria-label') || '') + ' ' + (el.getAttribute('title') || ''));
 
   // Media and text-level elements are never a chat widget, whatever their src/class says
@@ -54,12 +68,14 @@ CHAT_JS = r"""
   const NOT_WIDGET = /^(img|picture|source|svg|video|audio|figure|figcaption|h[1-6]|p|em|strong|time|li|td|th|header|nav|footer|main|section|article|form|table|ul|ol)$/i;
   const EDITORIAL = /chat-?_?gpt|chatgpt|openai|\/(blog|news|article|wp-content)\//;
   const cands = [];
-  for (const el of document.querySelectorAll('*')) {
+  for (const el of allEls(document)) {
     if (NOT_WIDGET.test(el.tagName)) continue;
     if (!visible(el)) continue;
     const h = hintOf(el);
     if (!HINT.test(h)) continue;
     if (el === document.body || el === document.documentElement) continue;
+    const st = structOf(el);
+    if (!HINT.test(st) && (labelOf(el).length > 60 || CARD.test(st))) continue;   // headline, not a launcher
     if ((el.innerText || '').length > 1500) continue;   // a chat widget does not contain the site's whole menu
     if (el.tagName === 'A' && /\/(blog|news|chat-gpt|chatgpt)/.test(el.getAttribute('href') || '')) continue;
     // hint only matched because of editorial/ChatGPT wording and nothing widget-like

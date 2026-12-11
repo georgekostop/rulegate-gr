@@ -27,6 +27,8 @@ VENDORS: list[tuple[str, str, str]] = [
     ("ada.support", "Ada", "bot"),
     ("chatling.ai", "Chatling", "bot"),
     ("tiledesk.com", "Tiledesk", "bot"),
+    ("noeliq.ai", "Noeliq", "bot"),
+    ("joinsaga.com", "Saga AI", "bot"),
     # live chat / helpdesk widgets
     ("intercom.io", "Intercom", "livechat"),
     ("intercomcdn.com", "Intercom", "livechat"),

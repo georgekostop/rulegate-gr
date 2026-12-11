@@ -20,6 +20,8 @@ CASES = [
     ("t1_disclosure_in_iframe", "pass"),
     ("t1_article_mentions_ai", "warn"),      # the article's words are not a disclosure; launcher closed
     ("t1_article_image_chatgpt", "pass"),
+    ("t1_headline_mentions_chatbot", "pass"),   # news cards about chatbots are not widgets
+    ("t1_shadow_bot_open_undisclosed", "fail"), # a bot rendered in an open shadow root is still found
 ]
 
 
@@ -95,3 +97,8 @@ def test_match_vendor(url, expected):
 ])
 def test_same_url(src, frame_url, same):
     assert _same_url(src, frame_url) is same
+
+
+def test_t1_vendors_seen_in_blind_check():
+    assert match_vendor("https://app.noeliq.ai/widget.js") == ("Noeliq", "bot")
+    assert match_vendor("https://cdn.joinsaga.com/chat.js") == ("Saga AI", "bot")
