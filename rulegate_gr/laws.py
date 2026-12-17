@@ -286,6 +286,15 @@ def judge_finding(rule_id: str, status: str, f: dict, basis_ids: set[str]) -> di
                                  "τρέχουν μη απαραίτητοι ιχνηλάτες χωρίς επιλογή του επισκέπτη, ισχύει η επισημασμένη φράση.",
                        ["dpa_nochoice", "ep_exception"])
         dpa = "dpa_analytics" if cat == "analytics" else "dpa_ads" if cat in ("marketing", "advertising", "ads") else "dpa_any"
+        if d.get("consent_mode") == "denied":
+            # the rule already sent it to review (WARN): every hit declared Consent Mode "denied", i.e. cookieless;
+            # whether a cookieless ping still needs consent under 5(3) is interpretation (EDPB 2/2023)
+            when = "μετά την «Απόρριψη»" if after else "πριν από κάθε επιλογή"
+            return out("review", f"Ο browser έστειλε αιτήματα στο {vendor} ({host}) {when}, αλλά κάθε αίτημα δηλώνει Google "
+                                 "Consent Mode «χωρίς συναίνεση»: η Google λέει ότι στέλνονται χωρίς cookie ή αναγνωριστικό, "
+                                 "και αυτό το εργαλείο δεν μπορεί να το επαληθεύσει. Αν και τέτοια αποστολή θέλει συγκατάθεση "
+                                 "κατά το 5(3) είναι ερμηνεία (EDPB, Κατευθυντήριες Γραμμές 2/2023): το κρίνει άνθρωπος.",
+                       ["ep_consent", dpa])
         if after:
             return out("violation", f"Ο επισκέπτης πάτησε «Απόρριψη», κι όμως ο browser έστειλε δεδομένα στο {vendor} ({host}). "
                                     "Χωρίς συγκατάθεση η επεξεργασία δεν έχει αυτή τη νόμιμη βάση.",

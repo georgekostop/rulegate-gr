@@ -34,3 +34,16 @@ def test_denied_hits_are_review_not_blocker():
 def test_one_hit_without_denial_keeps_the_blocker():
     trackers, _, findings = tracker_findings([_req(GA.format("G100")), _req(GA.format("G1--"))], Ctx(), "πριν")
     assert trackers == 1 and "consent_mode" not in findings[0].detail
+
+
+def test_explanation_agrees_with_the_rule_for_denied_hits():
+    # the simple report sorts by judge_finding's verdict: a Consent Mode "denied" hit must not read as a violation
+    from rulegate_gr.laws import judge_finding
+    d = {"host": "region1.google-analytics.com", "vendor": "Google Analytics", "category": "analytics",
+         "consent_mode": "denied"}
+    for rid in ("P2", "P4"):
+        j = judge_finding(rid, "warn", {"message": "", "detail": d}, set())
+        assert j["verdict"] == "review"
+        assert "Consent Mode" in j["why"]
+    d2 = {k: v for k, v in d.items() if k != "consent_mode"}
+    assert judge_finding("P2", "fail", {"message": "", "detail": d2}, set())["verdict"] == "violation"
